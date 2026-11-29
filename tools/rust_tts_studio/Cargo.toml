@@ -1,0 +1,18 @@
+[package]
+name = "rust_tts_studio"
+version = "0.1.0"
+edition = "2021"
+description = "PDF / HTML / TXT to MP3 desktop app using Microsoft Edge TTS"
+
+[dependencies]
+anyhow = "1"
+eframe = "0.29.1"
+rfd = "0.15"
+# git master includes Sec-MS-GEC v2 (required since 2026-10; kothok-edge-tts 0.2.x still on v1 → 403)
+msedge-tts = { git = "https://github.com/hs-CN/msedge-tts", default-features = false, features = ["blocking"] }
+pdf-extract = "0.8"
+html2text = "0.12"
+encoding_rs = "0.8"
+regex = "1"
+rodio = { version = "0.19", features = ["mp3"] }
+crossbeam-channel = "0.5"
