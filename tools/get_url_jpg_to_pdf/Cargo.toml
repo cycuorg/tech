@@ -1,0 +1,17 @@
+[package]
+name = "get_pdf"
+version = "0.2.0"
+edition = "2021"
+description = "GUI tool to download sequential images and merge them into a single PDF"
+
+[[bin]]
+name = "get_pdf"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+eframe = "0.29"
+image = { version = "0.24", features = ["jpeg", "png"] }
+printpdf = { version = "0.7", features = ["embedded_images"] }
+reqwest = { version = "0.12", features = ["blocking", "rustls-tls"] }
+rfd = "0.15"
