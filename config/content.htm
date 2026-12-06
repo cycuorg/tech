@@ -13,6 +13,9 @@
 
 
 
+
+
+
 <p>all: <a href="https://cycu.org/all">https://cycu.org/all</a> (包羅萬象)</p>
 <p>health: <a href="https://cycu.org/health">https://cycu.org/health</a> (健康)</p>
 <p>history: <a href="https://cycu.org/history">https://cycu.org/history</a> (歷史)</p>
@@ -25,11 +28,20 @@
 <p>art: <a href="https://cycu.org/art">https://cycu.org/art</a> (藝術)</p>
 <p>易經: <a href="https://cycu.org/change">https://cycu.org/change</a> (易經)</p>
 <h2>jgp2pdf</h2>
+
+
+
 <p><a href="/downloads/get_url_jpg_to_pdf.7z">get_url_jpg_to_pdf.7z</a></p>
 <h1>Podcast</h1>
 
+
+
+
 <p><a href="https://open.spotify.com/episode/3AVbDpEiZqgYyqJSq9FXCY">Untold Story of SQLite</a></p>
 <h1>啟動</h1>
+
+
+
 
 
 
@@ -448,6 +460,9 @@ EXIT
 
 
 
+
+
+
 <p><a href="/downloads/md2html.7z">md2html.7z</a> 配合 rustcms 使用，將 Markdown 轉為 Html，並將 H1、H2、H3 標註一律轉為 H4。</p>
 <h1>代理</h1>
 
@@ -524,88 +539,850 @@ EXIT
 
 
 
+
+
+
 <p>議題:</p>
 <p style="padding-left: 30px;">如何使用近端 AI 代理整理 CMS 資料? 給定特定類別與主題，由 AI 代理自行尋找資料，整理納入 CMS 系統且自動提交推送到 Github 後回報結果。</p>
+<h2>Openworker</h2>
+<h4><strong>OpenWorker + LM Studio：Windows 11 本地 AI Agent 完整安裝與使用教學</strong></h4>
+<p>支援 Windows 10/11 x64</p>
+<p>本地模型</p>
+<p>AMD CPU/GPU</p>
+<p>先說結論：<strong>OpenWorker 可以與 LM Studio 搭配使用，而且不需要另外付費購買 OpenAI API。</strong> 可以讓 LM Studio 在 Windows 筆電上執行本地大型語言模型，再透過 OpenAI 相容 API，讓 OpenWorker 使用這個模型來執行工作。</p>
+<p>對只有 32GB RAM 的 AMD 筆電，建議先從 <strong>Qwen3 8B 或 Qwen3 14B 的 GGUF Q4_K_M 量化版本</strong>開始。</p>
+<p>如果筆電有 AMD Radeon 獨立顯示卡，或具有較強的 Radeon 780M／890M 等整合顯示晶片，還可以進一步調整 GPU Offload，改善執行速度。</p>
+<p>不過有一點要特別說明：</p>
+<ul>
+<li>32GB 是系統總記憶體，不代表全部都能分配給模型。</li>
+<li>AMD 筆電的 GPU 可能與 CPU 共用系統記憶體。</li>
+<li>模型越大、Context 越長、GPU 分配越多，記憶體消耗也會增加。</li>
+<li>OpenWorker 是 Agent，不只是一般聊天工具，因此模型的工具呼叫（Tool Calling）能力非常重要。</li>
+</ul>
+<p>以下會按照實際安裝、模型下載、連接、測試及實際工作案例的順序說明。</p>
+<h4><strong>一、OpenWorker 是什麼？它與 LM Studio 有什麼關係？</strong></h4>
+<p>官方 GitHub：<a href="https://github.com/andrewyng/openworker">https://github.com/andrewyng/openworker</a> </p>
+<p>OpenWorker 並不是另一個大型語言模型，而是一套 AI Agent 工作平台。</p>
+<p>它主要負責：</p>
+<ul>
+<li>接收使用者的工作指令。</li>
+<li>分析工作並拆解步驟。</li>
+<li>呼叫 AI 模型。</li>
+<li>使用檔案、資料夾、終端機及其他工具。</li>
+<li>執行工作並回報結果。</li>
+<li>在需要時要求使用者批准操作。</li>
+</ul>
+<p>它的 Desktop App 使用 Python Agent Engine，桌面介面使用原生桌面技術；另外還有獨立的 Harness SDK，讓開發者可以把 Agent 能力整合到自己的應用程式。</p>
+<h4><strong>OpenWorker 與 LM Studio 的分工</strong></h4>
+<p>使用者操作</p>
+<h4><strong>OpenWorker</strong></h4>
+<p>AI Agent 工作平台</p>
+<p>規劃工作、讀取檔案、呼叫工具、執行任務</p>
+<p>OpenAI 相容 API / HTTP</p>
+<h4><strong>LM Studio</strong></h4>
+<p>本地 AI 模型伺服器</p>
+<p>載入模型、處理推論、回傳模型結果</p>
+<h4><strong>Qwen3 / LLM</strong></h4>
+<p>在你的 AMD 筆電執行</p>
+<p>理解中文、推理、生成文字、工具呼叫</p>
+<p>簡單來說：</p>
+<table>
+<thead>
+<tr>
+<th>軟體</th>
+<th>主要工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenWorker</td>
+<td>指揮 AI、執行工作</td>
+</tr>
+<tr>
+<td>LM Studio</td>
+<td>執行本地 AI 模型</td>
+</tr>
+<tr>
+<td>Qwen3</td>
+<td>真正負責理解及推理的模型</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>提供 CPU、RAM、GPU 運算資源</td>
+</tr>
+</tbody>
+</table>
+<p>OpenWorker 官方文件明確支援 LM Studio、Ollama、llama.cpp、vLLM 等本地模型服務。</p>
+<p>這種組合最大的優點是：模型推論可以留在自己的電腦上，不必每次把問題傳送給雲端 AI 服務。</p>
+<h4><strong>二、32GB AMD 筆電應該下載哪個 AI 模型？</strong></h4>
+<p>這是整個安裝過程最重要的選擇。</p>
+<p>不建議一開始就下載 30B、32B 或 70B 模型。因為 OpenWorker 除了模型本身，還需要 Windows、LM Studio、Agent Engine、工作檔案及模型 Context 等額外記憶體。</p>
+<h4><strong>1. 建議模型比較</strong></h4>
+<p>以下針對 32GB RAM 的實用選擇。記憶體數字是規劃用的估算範圍，不是每台電腦都會得到相同的實際用量。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>量化版本</th>
+<th>模型檔案估計</th>
+<th>建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3 4B</td>
+<td>Q4_K_M</td>
+<td>約 2.5GB</td>
+<td>輕量、快速</td>
+</tr>
+<tr>
+<td>Qwen3 8B</td>
+<td>Q4_K_M</td>
+<td>約 5.2GB</td>
+<td>最適合入門</td>
+</tr>
+<tr>
+<td>Qwen3 14B</td>
+<td>Q4_K_M</td>
+<td>約 9GB</td>
+<td>較好的推理能力</td>
+</tr>
+<tr>
+<td>Qwen3 14B</td>
+<td>Q5_K_M</td>
+<td>約 10.5GB</td>
+<td>品質與記憶體折衷</td>
+</tr>
+<tr>
+<td>Qwen3 32B</td>
+<td>Q4_K_M</td>
+<td>約 20GB</td>
+<td>不建議 32GB 筆電入門</td>
+</tr>
+</tbody>
+</table>
+<p>實際下載大小會因模型版本、檔案發布方式而異。</p>
+<h4><strong>2. 第一推薦：Qwen3 8B Q4_K_M</strong></h4>
+<p><strong>Qwen3 8B</strong></p>
+<p>首選入門模型</p>
+<p>8 billion parameters · GGUF · Q4_K_M</p>
+<p>適合的工作：</p>
+<ul>
+<li>中文及英文對話。</li>
+<li>閱讀 PDF、TXT、Markdown。</li>
+<li>摘要及整理文件。</li>
+<li>產生報告。</li>
+<li>基本程式碼閱讀。</li>
+<li>簡單的 Agent 工具呼叫。</li>
+</ul>
+<p>優點：</p>
+<ol>
+<li>記憶體需求相對低。</li>
+<li>適合 AMD 整合式顯示晶片。</li>
+<li>不容易因為 Context 太大而耗盡記憶體。</li>
+<li>可以保留更多記憶體給 OpenWorker 和 Windows。</li>
+</ol>
+<h4><strong>3. 第二推薦：Qwen3 14B Q4_K_M</strong></h4>
+<p><strong>Qwen3 14B</strong></p>
+<p>品質優先</p>
+<p>14 billion parameters · GGUF · Q4_K_M</p>
+<p>如果你比較重視：</p>
+<ul>
+<li>複雜中文文件分析。</li>
+<li>長篇文章整理。</li>
+<li>程式碼修改與除錯。</li>
+<li>多步驟工作規劃。</li>
+<li>比較複雜的 Agent 任務。</li>
+</ul>
+<p>14B 是值得嘗試的選擇。</p>
+<p>不過要注意：14B 並不代表所有工作都一定比 8B 好，尤其是 Agent 的工具呼叫正確性，還會受到模型版本、Chat Template、提示詞及 OpenWorker 相容性的影響。</p>
+<p>官方模型：</p>
+<p><a href="https://huggingface.co/Qwen/Qwen3-14B-GGUF">https://huggingface.co/Qwen/Qwen3-14B-GGUF</a> </p>
+<h4><strong>4. 32GB RAM 的實際記憶體配置</strong></h4>
+<p>以 Qwen3 14B Q4_K_M 為例，可以先用下列配置估算：</p>
+<h4><strong>32GB RAM 配置參考</strong></h4>
+<p>Windows 11 與背景程式</p>
+<p>7 GB</p>
+<p>Qwen3 14B 模型權重</p>
+<p>9 GB</p>
+<p>Context / KV Cache / Runtime</p>
+<p>5 GB</p>
+<p>OpenWorker 與其他工作</p>
+<p>3 GB</p>
+<p>預留空間</p>
+<p>8 GB</p>
+<p><strong>總計</strong><br> <strong>32GB</strong></p>
+<p>這是預算配置示意，不是 LM Studio 的固定記憶體分配。實際用量依 Context、GPU Offload、背景程式及模型載入方式變動。</p>
+<p>建議：</p>
+<ul>
+<li>第一次先使用 Qwen3 8B Q4_K_M。</li>
+<li>確認 OpenWorker 的 Agent 工具呼叫正常後，再測試 14B。</li>
+<li>Context 先設定 8,192 tokens。</li>
+<li>如果穩定而且記憶體足夠，再增加到 16,384。</li>
+<li>不要一開始就設定 32K 或 64K Context。</li>
+</ul>
+<p><strong>特別提醒 AMD GPU：</strong> LM Studio 在 AMD Windows 電腦上可以使用 Vulkan 或支援的 AMD ROCm Runtime，但實際支援情形取決於 GPU 型號、驅動及 Runtime 版本。不要直接套用 NVIDIA CUDA 的設定。AMD 官方也有專門的 LM Studio 安裝及 GPU Offload 教學。</p>
+<h4><strong>三、安裝前需要準備哪些軟體？</strong></h4>
+<p><strong>1. LM Studio</strong></p>
+<p>下載及執行本地 AI 模型</p>
+<p>必要</p>
+<p><strong>2. OpenWorker</strong></p>
+<p>AI Agent 桌面應用程式</p>
+<p>必要</p>
+<p><strong>3. AMD 顯示卡驅動程式</strong></p>
+<p>確保 GPU 運算環境正常</p>
+<p>建議</p>
+<p>如果只是安裝 OpenWorker 桌面版，不需要自己編譯原始碼，也不需要先安裝 Python、Node.js 或 Rust。</p>
+<p>只有要從 GitHub 原始碼自行編譯，才需要另外準備開發環境。</p>
+<h4><strong>四、Windows 11 安裝步驟</strong></h4>
+<h4><strong>步驟 1：下載及安裝 LM Studio</strong></h4>
+<ol>
+<li>開啟 <a href="https://lmstudio.ai/?utm_source=chatgpt.com">LM Studio 官方網站</a>。</li>
+<li>點選 Download。</li>
+<li>選擇 Windows 版本。</li>
+<li>下載安裝檔。</li>
+<li>執行安裝程式。</li>
+<li>安裝完成後啟動 LM Studio。</li>
+</ol>
+<p>第一次開啟時，可以先檢查 Runtime。</p>
+<p>在 Windows 中按：</p>
+<p><code>Ctrl + Shift + R</code></p>
+<p>這會開啟 LM Studio 的 Runtime 管理功能。</p>
+<p>AMD 筆電建議：</p>
+<ul>
+<li>先確認是否有適用的 Vulkan Runtime。</li>
+<li>如果你的 Radeon GPU 有官方支援的 ROCm Runtime，也可以嘗試。</li>
+<li>先使用預設推薦 Runtime 測試，不必一開始就手動修改複雜設定。</li>
+</ul>
+<h4><strong>步驟 2：下載 Qwen3 8B 模型</strong></h4>
+<ol>
+<li>開啟 LM Studio。</li>
+<li>左側選擇 Discover。</li>
+<li>搜尋：</li>
+</ol>
+<pre><code>Qwen3 8B
+</code></pre>
+<ol start="4">
+<li>找到 GGUF 格式模型。</li>
+<li>選擇 Q4_K_M 量化版本。</li>
+<li>按 Download。</li>
+<li>等待模型下載完成。</li>
+</ol>
+<p>也可以使用以下官方模型頁面：</p>
+<p><a href="https://huggingface.co/Qwen">https://huggingface.co/Qwen</a> </p>
+<p><strong>選擇時要注意：</strong></p>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q4_K_M</td>
+<td>4-bit 量化，推薦</td>
+</tr>
+<tr>
+<td>Q5_K_M</td>
+<td>5-bit 量化，較大</td>
+</tr>
+<tr>
+<td>Q8_0</td>
+<td>8-bit 量化，記憶體需求更高</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>半精度原始權重，記憶體需求很大</td>
+</tr>
+</tbody>
+</table>
+<p>初次安裝不要選 F16。</p>
+<p>LM Studio 官方也建議根據硬體能力選擇 4-bit 或更高精度的模型。</p>
+<h4><strong>步驟 3：載入模型及設定記憶體</strong></h4>
+<p>下載完成後：</p>
+<ol>
+<li>點選左側 Chat。</li>
+<li>開啟模型載入器（Model Loader）。</li>
+<li>選擇剛才下載的 Qwen3 8B。</li>
+<li>調整以下設定。</li>
+</ol>
+<p><strong>建議初始設定：Qwen3 8B</strong></p>
+<table>
+<thead>
+<tr>
+<th>設定項目</th>
+<th>建議值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context Length</td>
+<td>8192</td>
+</tr>
+<tr>
+<td>GPU Offload</td>
+<td>Auto 或先使用預設</td>
+</tr>
+<tr>
+<td>Flash Attention</td>
+<td>開啟（若 Runtime 支援）</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>預設</td>
+</tr>
+<tr>
+<td>CPU Threads</td>
+<td>Auto</td>
+</tr>
+<tr>
+<td>Evaluation Batch Size</td>
+<td>依預設</td>
+</tr>
+</tbody>
+</table>
+<p>不同 LM Studio 版本的選項名稱可能略有差異。若 GPU Offload 後出現記憶體不足，先減少 GPU Layers。</p>
+<p><strong>AMD GPU 特別注意：</strong></p>
+<p>如果筆電是 Ryzen 7 7840HS、8845HS、Ryzen AI 9 HX 370 等機種，GPU 通常是整合式 Radeon 顯示晶片。</p>
+<p>這類機器的 GPU 會與 CPU 共用系統記憶體，因此不應將 32GB 全部視為 GPU 可用記憶體。</p>
+<p>建議先讓 LM Studio 自動決定 GPU Offload，再觀察：</p>
+<ul>
+<li>Windows 工作管理員的記憶體使用量。</li>
+<li>GPU 專用及共用記憶體。</li>
+<li>LM Studio 的模型載入狀態。</li>
+<li>回應速度及是否發生記憶體不足。</li>
+</ul>
+<p>如果模型能順利載入，先在 LM Studio Chat 裡測試：</p>
+<pre><code>請用繁體中文介紹你自己，
+並列出五種可以協助處理文件的工作。
+</code></pre>
+<p>確認可以正常回答，再繼續。</p>
+<h4><strong>步驟 4：啟動 LM Studio API Server</strong></h4>
+<p>這是連接 OpenWorker 的關鍵。</p>
+<p>操作方式：</p>
+<ol>
+<li>開啟 LM Studio。</li>
+<li>點選左側 Developer。</li>
+<li>找到 Server Settings。</li>
+<li>確認 Port 是 <code>1234</code>。</li>
+<li>開啟 Server Status。</li>
+<li>確認伺服器已經啟動。</li>
+</ol>
+<p>正常情況下，本機 API 位址是：</p>
+<pre><code>http://localhost:1234
+</code></pre>
+<p>OpenAI 相容 API 的完整路徑是：</p>
+<pre><code>http://localhost:1234/v1
+</code></pre>
+<p>LM Studio 官方提供 <code>/v1/models</code>、<code>/v1/chat/completions</code> 等 API。</p>
+<h4><strong>步驟 5：測試 API 是否正常</strong></h4>
+<p>在 Windows 開啟 PowerShell。</p>
+<p>輸入：</p>
+<pre><code>Invoke-RestMethod `
+  -Uri "http://localhost:1234/v1/models" `
+  -Method Get
+</code></pre>
+<p>如果正常，應該會看到模型資訊，例如：</p>
+<pre><code>data
+----
+{@{id=qwen/qwen3-8b; ...}}
+</code></pre>
+<p>這裡的 <code>qwen/qwen3-8b</code> 只是示意，實際 ID 必須以你的 LM Studio 顯示結果為準。</p>
+<p>接著測試聊天功能：</p>
+<pre><code>$body = @{
+    model = "你的模型ID"
+    messages = @(
+        @{
+            role = "user"
+            content = "請用繁體中文回答：1+1 等於多少？"
+        }
+    )
+    temperature = 0.6
+} | ConvertTo-Json -Depth 10
+
+Invoke-RestMethod `
+  -Uri "http://localhost:1234/v1/chat/completions" `
+  -Method Post `
+  -ContentType "application/json" `
+  -Body $body
+</code></pre>
+<p>把 <code>你的模型ID</code> 替換成 <code>/v1/models</code> 查到的實際名稱。</p>
+<p>測試成功的條件</p>
+<p>如果回傳的內容包含：</p>
+<pre><code>1+1 等於 2。
+</code></pre>
+<p>代表 LM Studio 的模型服務已經可以正常使用。</p>
+<h4><strong>五、安裝 OpenWorker Windows 桌面版</strong></h4>
+<h4><strong>步驟 1：下載安裝程式</strong></h4>
+<p>前往：</p>
+<p><a href="https://github.com/andrewyng/openworker/releases">https://github.com/andrewyng/openworker/releases</a> </p>
+<p>下載 Windows 安裝檔：</p>
+<pre><code>OpenWorker-windows-setup.exe
+</code></pre>
+<p>官方支援 Windows 10/11 x64。</p>
+<p>注意：目前官方說明 Windows 安裝程式尚未完成 Authenticode 數位簽章，因此第一次啟動可能會出現 Windows SmartScreen 警告。</p>
+<p>只有在確認下載來源是官方 GitHub Releases，且檔案可信任的情況下，才考慮選擇：</p>
+<pre><code>More info
+    ↓
+Run anyway
+</code></pre>
+<p>不要因為看到這個警告就直接執行來路不明的安裝檔。</p>
+<h4><strong>步驟 2：安裝 OpenWorker</strong></h4>
+<ol>
+<li>執行安裝程式。</li>
+<li>依照安裝精靈完成安裝。</li>
+<li>啟動 OpenWorker。</li>
+<li>進入主畫面。</li>
+<li>開啟 Settings。</li>
+</ol>
+<h4><strong>步驟 3：連接 LM Studio</strong></h4>
+<p>這裡是最重要的設定。</p>
+<p>進入：</p>
+<pre><code>Settings
+   ↓
+Models &amp; Keys
+   ↓
+On your own hardware
+   ↓
+LM Studio
+</code></pre>
+<p>依照下表設定：</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>設定值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td>LM Studio</td>
+</tr>
+<tr>
+<td>Base URL / Server URL</td>
+<td><code>http://localhost:1234</code></td>
+</tr>
+<tr>
+<td>API Key</td>
+<td>留空</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>從伺服器讀取實際模型 ID</td>
+</tr>
+</tbody>
+</table>
+<p>如果你的 LM Studio 有啟用 API Key 驗證，才需要填入對應的金鑰。</p>
+<p><strong>注意：這裡不要把 URL 誤填成 </strong><code>http://localhost:1234/v1</code><strong>。</strong></p>
+<p>OpenWorker 的 LM Studio 專用設定使用伺服器位址 <code>http://localhost:1234</code>，由程式處理 API 路徑。</p>
+<h4><strong>步驟 4：選擇模型</strong></h4>
+<p>如果連線正常，OpenWorker 就能讀取 LM Studio 提供的模型。</p>
+<p>選擇：</p>
+<pre><code>LM Studio
+   ↓
+qwen/qwen3-8b
+</code></pre>
+<p>再次提醒，模型 ID 以你自己的 <code>/v1/models</code> 結果為準。</p>
+<p>OpenWorker 官方有特別說明：本地模型除了能正常回應，還必須支援 Tool Calling，否則無法正常執行 Agent 工作。模型的 Chat Template 也必須正確。</p>
+<h4><strong>步驟 5：確認 OpenWorker 可以正常使用</strong></h4>
+<p>先不要急著執行複雜工作。</p>
+<p>在 OpenWorker 輸入：</p>
+<pre><code>你好，請用繁體中文回答。
+
+請列出你目前可以使用的工具，
+並簡單說明你能如何協助我處理
+Windows 電腦上的檔案。
+</code></pre>
+<p>確認模型可以正常回應後，再進行下一步。</p>
+<h4><strong>六、實際案例：讓 OpenWorker 自動整理資料夾內的文件</strong></h4>
+<p>接下來用一個實際案例說明 OpenWorker 與 LM Studio 結合後能做什麼。</p>
+<p>假設你的筆電有一個資料夾：</p>
+<pre><code>D:\AI_Work\Meeting
+</code></pre>
+<p>裡面有：</p>
+<pre><code>Meeting
+│
+├── 2026-11-01.md
+├── 2026-11-05.md
+├── 2026-11-10.md
+├── Project_A.txt
+└── Project_B.txt
+</code></pre>
+<p>你希望 AI：</p>
+<ol>
+<li>閱讀所有文件。</li>
+<li>分析重要事項。</li>
+<li>找出共同議題。</li>
+<li>整理未完成事項。</li>
+<li>建立一份總結報告。</li>
+<li>不修改原始文件。</li>
+</ol>
+<h4><strong>步驟 1：建立工作資料夾</strong></h4>
+<p>在 Windows 建立：</p>
+<pre><code>D:\AI_Work\Meeting
+</code></pre>
+<p>放入幾份測試文件。</p>
+<p>例如 <code>2026-11-01.md</code>：</p>
+<pre><code># 會議紀錄
+
+日期：2026-11-01
+
+討論事項：
+1. 新產品預計12月推出。
+2. 網站需要重新設計。
+3. 預算尚未核准。
+
+待辦事項：
+1. 王先生負責產品規格。
+2. 李小姐負責網站設計。
+3. 財務部確認預算。
+</code></pre>
+<p><code>2026-11-05.md</code>：</p>
+<pre><code># 會議紀錄
+
+日期：2026-11-05
+
+討論事項：
+1. 產品規格已完成初稿。
+2. 網站設計已完成首頁。
+3. 預算仍然尚未核准。
+
+待辦事項：
+1. 王先生修改產品規格。
+2. 李小姐完成網站內頁。
+3. 財務部於下次會議前確認預算。
+</code></pre>
+<h4><strong>步驟 2：在 OpenWorker 建立工作 Session</strong></h4>
+<p>選擇適當的 AI Coworker，建立新工作 Session。</p>
+<p>將工作目錄指定為：</p>
+<pre><code>D:\AI_Work\Meeting
+</code></pre>
+<p>確認 OpenWorker 已取得該資料夾的讀取權限。</p>
+<h4><strong>步驟 3：輸入工作指令</strong></h4>
+<p>以下是一個可以直接使用的完整指令：</p>
+<p>請協助整理目前工作資料夾內的所有會議紀錄。</p>
+<p>工作目錄：D:\AI_Work\Meeting</p>
+<p>請依照以下步驟執行：</p>
+<ol>
+<li>列出資料夾內所有 TXT、MD 文件。</li>
+<li>逐一讀取文件內容。</li>
+<li>按照日期排序。</li>
+<li>整理所有會議討論事項。</li>
+<li>找出已完成及尚未完成的工作。</li>
+<li>比較不同日期的會議紀錄，找出進度變化。</li>
+<li>整理每個待辦事項的負責人。</li>
+<li>如果沒有明確負責人，標記為「未指定」。</li>
+<li>列出尚未解決的問題。</li>
+<li>整理成一份繁體中文報告。</li>
+</ol>
+<p>請建立：</p>
+<p>Meeting_Summary.md</p>
+<p>報告內容必須包含：</p>
+<p>一、會議摘要<br> 二、重要決策<br> 三、工作進度<br> 四、未完成事項<br> 五、負責人及工作分配<br> 六、風險及待解決問題<br> 七、下一步建議</p>
+<p>重要限制：</p>
+<ul>
+<li>不得修改原始文件。</li>
+<li>不得刪除任何文件。</li>
+<li>新報告只允許建立在目前工作資料夾內。</li>
+<li>寫入檔案前請先向我確認。</li>
+</ul>
+<h4><strong>步驟 4：OpenWorker 如何完成工作？</strong></h4>
+<p>整個流程如下：</p>
+<ol>
+<li>
+<p><strong>讀取工作目錄</strong></p>
+<p>OpenWorker 使用檔案工具取得資料夾內容。</p>
+</li>
+<li>
+<p><strong>分析文件</strong></p>
+<p>將文件內容交給 LM Studio 的 Qwen3 模型處理。</p>
+</li>
+<li>
+<p><strong>分析工作進度</strong></p>
+<p>Qwen3 比較不同日期的紀錄，整理完成與未完成項目。</p>
+</li>
+<li>
+<p><strong>產生報告內容</strong></p>
+<p>模型提供報告文字，OpenWorker 負責安排檔案建立操作。</p>
+</li>
+<li>
+<p><strong>要求使用者核准</strong></p>
+<p>如果寫入操作需要批准，OpenWorker 會先要求確認。</p>
+</li>
+<li>
+<p><strong>建立報告</strong></p>
+<p>在指定資料夾產生 <code>Meeting_Summary.md</code>。</p>
+</li>
+</ol>
+<p>這裡要理解一件事情：</p>
+<p><strong>Qwen3 負責思考，OpenWorker 負責執行。</strong></p>
+<p>如果只是使用 LM Studio Chat，通常需要自己複製文件內容、貼上問題、再將結果存檔。</p>
+<p>但 OpenWorker 可以將讀取、分析、整理、建立檔案串成一個完整工作流程。</p>
+<h4><strong>七、第二個實際案例：自動檢查程式碼及修正錯誤</strong></h4>
+<p>OpenWorker 另一個非常有用的功能，就是協助程式開發。</p>
+<p>假設你有一個 Rust 專案：</p>
+<pre><code>D:\Projects\pdf_ocr_gui
+</code></pre>
+<p>裡面有：</p>
+<pre><code>pdf_ocr_gui
+│
+├── Cargo.toml
+├── Cargo.lock
+├── src
+│   ├── main.rs
+│   └── lib.rs
+└── README.md
+</code></pre>
+<p>你可以在 OpenWorker 輸入：</p>
+<p>請檢查目前工作目錄中的 Rust 專案。</p>
+<p>工作目錄：D:\Projects\pdf_ocr_gui</p>
+<p>請完成以下工作：</p>
+<ol>
+<li>閱讀 Cargo.toml。</li>
+<li>檢查 src 目錄內所有 Rust 原始碼。</li>
+<li>分析程式架構。</li>
+<li>檢查可能的編譯錯誤。</li>
+<li>檢查可能的執行錯誤。</li>
+<li>檢查不必要的程式碼及潛在問題。</li>
+<li>執行 cargo check，確認專案是否能編譯。</li>
+<li>如果發現問題，先說明錯誤原因。</li>
+<li>提出修正方案及修改內容。</li>
+</ol>
+<p>限制：</p>
+<ul>
+<li>不得直接刪除原始程式碼。</li>
+<li>修改前先備份相關檔案。</li>
+<li>修改前必須取得我的批准。</li>
+<li>修改後再次執行 cargo check。</li>
+<li>提供修改前後的差異。</li>
+<li>不要宣稱未實際執行的測試已經通過。</li>
+</ul>
+<p>最後產生一份繁體中文的程式碼檢查報告。</p>
+<p>這種工作就比較能展現 OpenWorker 的 Agent 能力。</p>
+<p>但是要注意：Qwen3 8B 可以進行基本程式碼分析，遇到複雜 Rust 專案、跨檔案修改或大型除錯工作，14B 通常值得測試；如果修改品質不夠穩定，不應讓它自行大量修改程式碼。</p>
+<h4><strong>八、AMD 32GB 筆電的最佳化設定</strong></h4>
+<p>建議採取兩階段策略。</p>
+<p><strong>第一階段：穩定運作</strong></p>
+<p>推薦起點</p>
+<h4><strong>Qwen3 8B</strong></h4>
+<p>Q4_K_M · Context 8192</p>
+<ul>
+<li>LM Studio 使用預設 Runtime。</li>
+<li>GPU Offload 使用 Auto。</li>
+<li>先不要同時執行其他大型 AI 模型。</li>
+<li>OpenWorker 保持一般權限及人工批准。</li>
+</ul>
+<p><strong>第二階段：提高分析品質</strong></p>
+<h4><strong>Qwen3 14B</strong></h4>
+<p>Q4_K_M · Context 8192 起步</p>
+<ul>
+<li>觀察實際 RAM 使用量。</li>
+<li>視情況調整 GPU Offload。</li>
+<li>測試複雜文件分析。</li>
+<li>測試多步驟 Agent 工作。</li>
+</ul>
+<h4><strong>建議使用情境</strong></h4>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>建議模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般中文問答</td>
+<td>8B</td>
+</tr>
+<tr>
+<td>短文件摘要</td>
+<td>8B</td>
+</tr>
+<tr>
+<td>多份文件整理</td>
+<td>8B / 14B</td>
+</tr>
+<tr>
+<td>複雜文件分析</td>
+<td>14B</td>
+</tr>
+<tr>
+<td>Rust 程式碼除錯</td>
+<td>14B</td>
+</tr>
+<tr>
+<td>大型專案重構</td>
+<td>建議更強的模型</td>
+</tr>
+<tr>
+<td>多步驟 Agent 操作</td>
+<td>優先測試 14B 的工具呼叫能力</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>AMD GPU 如何選擇 Runtime？</strong></h4>
+<p>AMD 筆電有不同的硬體架構，不能只看 Ryzen 7 或 Ryzen 9 就判斷效能。</p>
+<p>例如：</p>
+<ul>
+<li>Ryzen 7 7840HS + Radeon 780M</li>
+<li>Ryzen 7 8845HS + Radeon 780M</li>
+<li>Ryzen AI 9 HX 370 + Radeon 890M</li>
+<li>Ryzen 9 + Radeon 獨立顯示卡</li>
+</ul>
+<p>這些機器的 GPU 能力、記憶體頻寬及支援的運算 Runtime 都不同。</p>
+<p>建議先確認 LM Studio 的 Runtime Manager 是否提供適合該 GPU 的 Vulkan 或 ROCm 版本，再做實際測試。</p>
+<p>AMD 官方教學：</p>
+<p><a href="https://developer.amd.com/playbooks/lmstudio-rocm-llms/">https://developer.amd.com/playbooks/lmstudio-rocm-llms/</a> </p>
+<h4><strong>九、Windows 使用時的安全設定</strong></h4>
+<p>OpenWorker 不只是聊天機器人，它可以讀取檔案、使用終端機及執行操作。</p>
+<p>所以不要一開始就讓 AI 自動操作整個 C 槽。</p>
+<h4><strong>建議的安全設定</strong></h4>
+<table>
+<thead>
+<tr>
+<th>設定</th>
+<th>建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作資料夾</td>
+<td>獨立建立</td>
+</tr>
+<tr>
+<td>讀取權限</td>
+<td>只給工作需要的資料夾</td>
+</tr>
+<tr>
+<td>刪除檔案</td>
+<td>必須人工確認</td>
+</tr>
+<tr>
+<td>修改程式碼</td>
+<td>必須人工確認</td>
+</tr>
+<tr>
+<td>執行命令</td>
+<td>保留批准機制</td>
+</tr>
+<tr>
+<td>寄送郵件</td>
+<td>必須人工確認</td>
+</tr>
+<tr>
+<td>自動批准所有操作</td>
+<td>不建議</td>
+</tr>
+</tbody>
+</table>
+<p>OpenWorker 官方採用分層批准機制，並有操作紀錄。部分高風險及不可逆操作即使啟用自動批准，也仍然需要人工處理。</p>
+<h4><strong>Windows Sandbox 的注意事項</strong></h4>
+<p>OpenWorker 在 Windows 有不同的隔離機制：</p>
+<ul>
+<li>Windows 可透過隱藏的本機帳號限制 Agent 可讀取的檔案。</li>
+<li>OpenShell 則使用 Linux 容器隔離執行環境，需要 Docker 或 Docker Desktop。</li>
+<li>不應將 NVIDIA OpenShell 與 AMD GPU 的模型推論混為一談。</li>
+</ul>
+<p>你可以先使用一般模式測試，熟悉後再研究：</p>
+<p><code>Settings → Sandbox</code></p>
+<p>官方說明：</p>
+<p><a href="https://github.com/ikaijua/Awesome-AITools/discussions/1448">https://github.com/ikaijua/Awesome-AITools/discussions/1448</a> </p>
+<h4><strong>十、常見問題及解決方式</strong></h4>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>可能原因</th>
+<th>解決方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenWorker 找不到模型</td>
+<td>LM Studio Server 未啟動</td>
+<td>開啟 Developer Server</td>
+</tr>
+<tr>
+<td>Connection refused</td>
+<td>URL 或 Port 錯誤</td>
+<td>確認 1234</td>
+</tr>
+<tr>
+<td>Model not found</td>
+<td>模型 ID 不正確</td>
+<td>查詢 <code>/v1/models</code></td>
+</tr>
+<tr>
+<td>API Key 錯誤</td>
+<td>啟用了驗證</td>
+<td>輸入正確金鑰</td>
+</tr>
+<tr>
+<td>模型載入失敗</td>
+<td>RAM 不足</td>
+<td>改用 8B Q4</td>
+</tr>
+<tr>
+<td>回應非常慢</td>
+<td>GPU Offload 不適合</td>
+<td>調整 Runtime</td>
+</tr>
+<tr>
+<td>Agent 不會使用工具</td>
+<td>Tool Calling 不相容</td>
+<td>檢查模型 Chat Template</td>
+</tr>
+<tr>
+<td>回答到一半停止</td>
+<td>Context 不足</td>
+<td>降低輸入量或調整 Context</td>
+</tr>
+<tr>
+<td>中文回答品質不好</td>
+<td>模型能力或提示詞問題</td>
+<td>測試 14B</td>
+</tr>
+</tbody>
+</table>
+<p>另外，有兩個容易忽略的問題：</p>
+<p><strong>第一：模型可以聊天，不代表模型可以操作 Agent 工具。</strong></p>
+<p>這兩件事不一樣。一定要實際測試 OpenWorker 的檔案讀取及工具呼叫。</p>
+<p><strong>第二：本地模型不代表整個 OpenWorker 都完全離線。</strong></p>
+<p>模型推論可以在本機執行，但如果使用 Gmail、Google Calendar、GitHub 等外部整合，仍可能需要連線及 OAuth 授權。</p>
+<h4><strong>十一、最後整理：建議的完整安裝組合</strong></h4>
+<h4><strong>AMD 32GB 筆電推薦配置</strong></h4>
+<p><strong>Windows 11</strong></p>
+<p>作業系統</p>
+<p><strong>LM Studio</strong></p>
+<p>本地模型伺服器</p>
+<p><strong>Qwen3 8B Q4_K_M</strong></p>
+<p>第一個下載的模型</p>
+<p><strong>OpenWorker Desktop</strong></p>
+<p>Agent 工作平台</p>
+<p><strong>連接設定</strong></p>
+<p><a href="http://localhost:1234?utm_source=chatgpt.com">http://localhost:1234</a></p>
+<p>LM Studio 本地 API Server</p>
+<p>建議先以此組合完成第一次安裝</p>
+<h4><strong>十二、進一步選出最適合的模型</strong></h4>
+<p>目前最重要的是知道你的 AMD 筆電究竟是哪一顆處理器，以及有沒有獨立顯示卡。</p>
+<p>因為同樣是 32GB RAM：</p>
+<ul>
+<li>Ryzen 7 7840HS + 780M</li>
+<li>Ryzen AI 9 HX 370 + 890M</li>
+<li>Ryzen 9 + Radeon 獨立 GPU</li>
+</ul>
+<p>實際能跑的模型大小及速度可能差很多。</p>
 <h1>Git</h1>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <p>議題:</p>
 <p>git 少量多次推送與集合大量資料後少批推送的差別何在? 比較推薦哪種方式進行資料維護？</p>
 <h1>音訊</h1>
+
+
+
 
 
 
@@ -664,6 +1441,9 @@ EXIT
 <p><img src="/images/cd_to_flac.png" alt="" width="300" height="376"><br></p>
 <p><br></p>
 <h2>flac_mp3_player</h2>
+
+
+
 
 
 
@@ -2290,8 +3070,14 @@ playback_started: Option&lt;Instant&gt;,
 
 
 
+
+
+
 <p><a href="https://github.com/cycuorg/cd2flac">https://github.com/cycuorg/cd2flac</a> </p>
 <h2>txt2mp3</h2>
+
+
+
 
 
 
@@ -2310,6 +3096,9 @@ playback_started: Option&lt;Instant&gt;,
 <p><a href="/downloads/rust_tts_studio.7z">rust_tts_studio.7z</a></p>
 <p>上傳帶有文字內容的 pdf、txt 檔案，透過網際 Google 語音轉換系統轉為 mp3。</p>
 <h2>藍芽喇叭</h2>
+
+
+
 
 
 
@@ -2725,6 +3514,9 @@ playback_started: Option&lt;Instant&gt;,
 <h1>定時澆水</h1>
 
 
+
+
+
 <p><img src="/images/山綿羊自動澆水器.png" alt="" width="300" height="297"><br></p>
 <p>鍊式水栓用四分牙接頭 (適合無螺牙水龍頭)</p>
 <p><img src="/images/鍊式水栓用四分牙接頭.png" alt="" width="300" height="252"></p>
@@ -2733,6 +3525,9 @@ playback_started: Option&lt;Instant&gt;,
 <p>管材與接頭</p>
 <p><img src="/images/管材與接頭.png" alt="" width="300" height="207"></p>
 <h1>小行星</h1>
+
+
+
 
 
 
