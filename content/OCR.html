@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="head" content="H1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>OCR</title>
+
+<link rel="stylesheet" href="./../static/chimper/fonts/icomoon/style.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/magnific-popup.css">
+<link rel="stylesheet" href="./../static/chimper/css/jquery-ui.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.carousel.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.theme.default.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap-datepicker.css">
+<link rel="stylesheet" href="./../static/chimper/fonts/flaticon/font/flaticon.css">
+<link rel="stylesheet" href="./../static/chimper/css/aos.css">
+<link rel="stylesheet" href="./../static/chimper/css/style.css">
+<link rel="shortcut icon" href="./../static/favicons.png">
+
+<style type="text/css">
+.site-section { background-color: #FFFF; padding: 40px 40px; }
+body > div > div.dropdown.open { display: block; }
+img.add_border { border: 3px solid blue; }
+
+.page-navigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 20px;
+    margin: 24px 0;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.page-navigation .previous {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-right: auto;
+    text-align: left;
+}
+
+.page-navigation .next {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-left: auto;
+    text-align: right;
+}
+
+.page-navigation a {
+    display: inline-block;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.page-navigation a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script src="./../static/chimper/js/jquery-3.3.1.min.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/normalize.min.css">
+<script src="./../static/tipuesearch/tipuesearch_set.js"></script>
+<script src="tipuesearch_content.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/tipuesearch.css">
+<script src="./../static/tipuesearch/tipuesearch.js"></script>
+
+<script>
+function doSearch() {
+    if (window.jQuery && jQuery.fn.tipuesearch) {
+        jQuery('#tipue_search_input').tipuesearch({
+            newWindow: true,
+            minimumLength: 2,
+            wholeWords: false
+        });
+    }
+}
+
+if (window.jQuery) {
+    jQuery(document).ready(doSearch);
+}
+</script>
+
+<script type="text/javascript" src="./../static/syntaxhighlighter/shCore.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushBash.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDiff.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJScript.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJava.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPython.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushSql.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushHaxe.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushXml.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPhp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPowerShell.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushLua.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushMojo.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushWbt.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCpp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCss.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCSharp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDart.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushRust.js"></script>
+<link type="text/css" rel="stylesheet" href="./../static/syntaxhighlighter/css/shCoreDefault.css">
+<style>
+pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line {
+  white-space: pre !important; word-wrap: normal !important; word-break: normal !important;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="site-wrap">
+
+<div class="site-mobile-menu">
+  <div class="site-mobile-menu-header">
+    <div class="site-mobile-menu-close mt-3">
+      <span class="icon-close2 js-menu-toggle"></span>
+    </div>
+  </div>
+  <div class="site-mobile-menu-body"></div>
+</div>
+
+<header class="site-navbar py-4 bg-white" role="banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <h1>Tech</h1>
+
+      <div class="pl-4">
+        <form action="#" onsubmit="return false;">
+          <input type="text"
+                 placeholder="Search"
+                 name="q"
+                 id="tipue_search_input"
+                 pattern=".{2,}"
+                 title="At least 2 characters">
+        </form>
+      </div>
+
+      <div class="col-12 col-md-10 d-none d-xl-block">
+        <nav class="site-navigation position-relative text-right" role="navigation">
+          <ul class="site-menu js-clone-nav mr-auto d-none d-lg-block">
+<li class="active has-children">
+<a href="index.html">Home</a>
+<ul class="dropdown">
+<li><a href="sitemap.html">SMap</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="About.html">About</a><ul class="dropdown">
+<li><a href="jgp2pdf.html">jgp2pdf</a></li>
+<li><a href="OCR.html">OCR</a></li>
+<li><a href="math_eq.html">math_eq</a></li>
+</ul>
+</li>
+<li><a href="Podcast.html">Podcast</a></li>
+<li class="has-children"><a href="啟動.html">啟動</a><ul class="dropdown">
+<li><a href="轉檔.html">轉檔</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="代理.html">代理</a><ul class="dropdown">
+<li><a href="Openworker.html">Openworker</a></li>
+<li><a href="Kozuchi.html">Kozuchi</a></li>
+</ul>
+</li>
+<li><a href="Git.html">Git</a></li>
+<li class="has-children"><a href="音訊.html">音訊</a><ul class="dropdown">
+<li><a href="flac_mp3_player.html">flac_mp3_player</a></li>
+<li><a href="cd2flac.html">cd2flac</a></li>
+<li><a href="txt2mp3.html">txt2mp3</a></li>
+<li><a href="藍芽喇叭.html">藍芽喇叭</a></li>
+</ul>
+</li>
+<li><a href="定時澆水.html">定時澆水</a></li>
+<li><a href="小行星.html">小行星</a></li>
+</ul>
+
+        </nav>
+      </div>
+
+      <div class="d-inline-block d-xl-none ml-md-0 mr-auto py-3"
+           style="position: relative; top: 3px;">
+        <a href="#" class="site-menu-toggle js-menu-toggle text-black">
+          <span class="icon-menu h3"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="tipue_search_content">
+<h1>OCR</h1>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="jgp2pdf.html">Previous: jgp2pdf</a></div>
+<div class="next"><a href="math_eq.html">Next: math_eq</a> &gt;&gt;</div>
+</nav>
+
+
+
+
+
+
+
+<p>Python 繁體中文／簡體中文 <strong>OCR 影像與 PDF 辨識轉檔工具開發</strong>需求</p>
+<p>一、開發目標</p>
+<p>使用 Python 開發一套完整、可獨立執行的桌面 GUI 應用程式，專門用於辨識包含繁體中文或簡體中文的影像檔案，以及掃描版 PDF 電子書。</p>
+<p>本軟體的主要功能是利用目前辨識效果優良、免費且開源的 OCR（光學字元辨識）技術，將影像或掃描版 PDF 中的中文文字辨識出來，並轉換成可以編輯、搜尋及保存的 TXT 與 PDF 文件。</p>
+<p>請以實際可執行的完整軟體為開發目標，而非僅提供程式碼範例或概念展示。</p>
+<p>二、OCR 引擎選擇與整合</p>
+<p>請研究並選擇目前適合中文辨識、辨識準確率高、免費且開源的 OCR 引擎。</p>
+<p>優先評估以下技術：</p>
+<p>PaddleOCR RapidOCR EasyOCR 其他具有更佳繁體中文及簡體中文辨識能力的開源 OCR 技術。</p>
+<p>選擇時請考量：</p>
+<p>繁體中文辨識準確率。 簡體中文辨識準確率。 中英文混合文字辨識能力。 直排及橫排文字辨識能力。 對低解析度、模糊、傾斜及掃描品質不佳文件的處理能力。 多頁 PDF 批次辨識能力。 CPU 執行能力，以及是否支援 GPU 加速。 開源授權條款及商業使用限制。 安裝難度、執行穩定性與資源需求。</p>
+<p>請根據實際技術能力選擇最適合的 OCR 引擎，不要單純因為某個工具知名度高就直接採用。</p>
+<p>優先使用免費、可在本機執行、不需要 API Key、不需要付費雲端服務的方案。</p>
+<p>請將 OCR 引擎整合至本套件，並確保使用者安裝後可以依照操作說明直接使用。</p>
+<p>三、GUI 使用者介面</p>
+<p>請使用 Python GUI 框架開發完整的桌面操作介面，優先考慮 PySide6 或其他穩定、易於維護的 GUI 技術。</p>
+<p>介面應採用繁體中文，操作簡單、清楚且直覺。</p>
+<p>GUI 必須包含以下功能：</p>
+<ol>
+<li>檔案上傳區域 提供檔案選擇按鈕。 支援 JPG、JPEG、PNG、TIF、TIFF 影像格式。 支援一般 PDF 及掃描版 PDF。 支援一次選擇多個檔案。 顯示已選取的檔案名稱、數量及檔案路徑。 提供移除檔案及清空檔案清單功能。 支援將檔案拖曳至 GUI 視窗。</li>
+<li>OCR 辨識設定</li>
+</ol>
+<p>提供以下可調整選項</p>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="jgp2pdf.html">Previous: jgp2pdf</a></div>
+<div class="next"><a href="math_eq.html">Next: math_eq</a> &gt;&gt;</div>
+</nav>
+<script>
+(function(){
+  function restorePreNewlines(){
+    var nodes=document.querySelectorAll('pre');
+    for(var i=0;i<nodes.length;i++){
+      var pre=nodes[i], html=pre.innerHTML;
+      if(!html) continue;
+      var fixed=html.replace(/<br\s*\/?\s*(?:\s[^>]*)?>/gi,'\n').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+      if(fixed!==html) pre.innerHTML=fixed;
+    }
+  }
+  function run(){
+    restorePreNewlines();
+    if(!window.SyntaxHighlighter) return;
+    try{
+      if(SyntaxHighlighter.config){ SyntaxHighlighter.config.bloggerMode=true; SyntaxHighlighter.config.stripBrs=false; }
+      if(typeof SyntaxHighlighter.all==='function') SyntaxHighlighter.all();
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  else run();
+})();
+</script>
+</div><!-- /tipue_search_content -->
+
+<div class="container">
+  <div class="row pt-3 mx-auto">
+    <p>
+      Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+      All rights reserved |
+      <i class="icon-heart" aria-hidden="true"></i>
+      by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+    </p>
+  </div>
+</div>
+
+</div><!-- /site-wrap -->
+
+<script src="./../static/chimper/js/jquery-migrate-3.0.1.min.js"></script>
+<script src="./../static/chimper/js/jquery-ui.js"></script>
+<script src="./../static/chimper/js/popper.min.js"></script>
+<script src="./../static/chimper/js/bootstrap.min.js"></script>
+<script src="./../static/chimper/js/owl.carousel.min.js"></script>
+<script src="./../static/chimper/js/jquery.stellar.min.js"></script>
+<script src="./../static/chimper/js/jquery.countdown.min.js"></script>
+<script src="./../static/chimper/js/jquery.magnific-popup.min.js"></script>
+<script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
+<script src="./../static/chimper/js/aos.js"></script>
+<script src="./../static/chimper/js/main.js"></script>
+</body>
+</html>
