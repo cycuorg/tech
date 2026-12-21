@@ -1,32 +1,4 @@
 <h1>About</h1>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p>all: <a href="https://cycu.org/all">https://cycu.org/all</a> (包羅萬象)</p>
 <p>health: <a href="https://cycu.org/health">https://cycu.org/health</a> (健康)</p>
 <p>history: <a href="https://cycu.org/history">https://cycu.org/history</a> (歷史)</p>
@@ -38,31 +10,12 @@
 <p>tech: <a href="https://cycu.org/tech">https://cycu.org/tech</a> (科技)</p>
 <p>art: <a href="https://cycu.org/art">https://cycu.org/art</a> (藝術)</p>
 <p>易經: <a href="https://cycu.org/change">https://cycu.org/change</a> (易經)</p>
+<h2>Git</h2>
+<p>議題:</p>
+<p>git 少量多次推送與集合大量資料後少批推送的差別何在? 比較推薦哪種方式進行資料維護？</p>
 <h2>jgp2pdf</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><a href="/downloads/get_url_jpg_to_pdf.7z">get_url_jpg_to_pdf.7z</a></p>
 <h2>OCR</h2>
-
-
-
-
-
-
-
-
 <p>Python 繁體中文／簡體中文 <strong>OCR 影像與 PDF 辨識轉檔工具開發</strong>需求</p>
 <p>一、開發目標</p>
 <p>使用 Python 開發一套完整、可獨立執行的桌面 GUI 應用程式，專門用於辨識包含繁體中文或簡體中文的影像檔案，以及掃描版 PDF 電子書。</p>
@@ -87,10 +40,6 @@
 </ol>
 <p>提供以下可調整選項</p>
 <h2>math_eq</h2>
-
-
-
-
 <pre class="brush:html;auto-links:false;toolbar:false" contenteditable="false">&lt;!-- MathJax Configuration --&gt;
 &lt;script&gt;
 window.MathJax = {
@@ -109,48 +58,10 @@ window.MathJax = {
 &lt;script defer
 src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 &lt;/script&gt;</pre>
-<p></p>
+<p><br></p>
 <h1>Podcast</h1>
-
-
-
-
-
 <p><a href="https://open.spotify.com/episode/3AVbDpEiZqgYyqJSq9FXCY">Untold Story of SQLite</a></p>
 <h1>啟動</h1>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><a href="https://drive.google.com/file/d/1WZp3pJY7NpLk16F-EdHH9Vx2eqfiUcES/view?usp=sharing">portable_rust</a> (Online TW) 啟動 startup.bat:</p>
 <p><a href="https://drive.google.com/file/d/1a-D5q706FasoWD4jxYQTBgwSwqyQtQFs/view?usp=sharing">portable rust</a> (E Water)</p>
 <pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">@echo off
@@ -477,197 +388,11 @@ EXIT
 </pre>
 <p><br></p>
 <h2>轉檔</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><a href="/downloads/md2html.7z">md2html.7z</a> 配合 rustcms 使用，將 Markdown 轉為 Html，並將 H1、H2、H3 標註一律轉為 H4。</p>
 <h1>代理</h1>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p>議題:</p>
 <p style="padding-left: 30px;">如何使用近端 AI 代理整理 CMS 資料? 給定特定類別與主題，由 AI 代理自行尋找資料，整理納入 CMS 系統且自動提交推送到 Github 後回報結果。</p>
 <h2>Openworker</h2>
-
-
-
-
-
-
-
-
-
-
-
 <h4><strong>OpenWorker + LM Studio：Windows 11 本地 AI Agent 完整安裝與使用教學</strong></h4>
 <p>支援 Windows 10/11 x64</p>
 <p>本地模型</p>
@@ -1498,11 +1223,9 @@ Windows 電腦上的檔案。
 </ul>
 <p>實際能跑的模型大小及速度可能差很多。</p>
 <h2>Kozuchi</h2>
-
-
 <!-- MathJax Configuration -->
 <p>
-<script>
+<script>// <![CDATA[
 window.MathJax = {
     tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
@@ -1513,13 +1236,13 @@ window.MathJax = {
         typeset: true
     }
 };
-</script>
+// ]]></script>
 </p>
 <!-- MathJax Loader -->
 <p>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">// <![CDATA[
 
-</script>
+// ]]></script>
 </p>
 <h4><strong>Fujitsu Kozuchi PHOTON 35B A3B 深度解析：日本富士通的新一代 AI 模型，是否可能成為 Transformer 架構之外的重要競爭者？</strong></h4>
 <p><em>——從模型架構、參數設計、推論效率、Benchmark、企業應用及全球 AI 競爭格局進行比較研究</em></p>
@@ -2331,77 +2054,7 @@ window.MathJax = {
 <p>對富士通而言，真正的機會不在於短期內超越 OpenAI 或 Google 的全部模型能力，而是找到一個具有技術差異、企業需求及日本產業優勢的切入點。</p>
 <p>對全球 AI 產業而言，PHOTON 是值得持續觀察的技術，但目前仍處於從研究與企業概念驗證走向可廣泛採用產品的階段。</p>
 <p><strong>初步評價是：Kozuchi PHOTON 35B A3B 的模型能力尚未得到足夠的獨立驗證，但 PHOTON 所代表的階層式資訊處理與推論效率研究，具有比單一模型排名更值得重視的長期價值。</strong></p>
-<h1>Git</h1>
-
-
-
-
-
-
-
-<p>議題:</p>
-<p>git 少量多次推送與集合大量資料後少批推送的差別何在? 比較推薦哪種方式進行資料維護？</p>
 <h1>音訊</h1>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p>利用電腦播放 mp3 音樂，可以透過 <a href="https://vb-audio.com/Voicemeeter/banana.htm">Voicemeeter Banana</a> 軟體，將音訊同時送到兩個藍芽喇叭。</p>
 <p><a href="https://vb-audio.com/Voicemeeter/banana.htm">Voicemeeter Banana</a> 安裝後，C:\Program Files (x86)\VB\Voicemeeter\voicemeeter_x64.exe 為 standard 版，而 C:\Program Files (x86)\VB\Voicemeeter\voicemeeterpro_x64.exe 則為 pro 版。</p>
 <p>以 voicemeeterpro_x64.exe 為例，最右上方的 Hardware Out 可透過 A1、A2 與 A3 選擇後，分別對應到電腦已經連線的實體 Speaker、藍芽喇叭、藍芽耳機或實體耳機，上方 Hardware Out 左邊的 Virtual Input 則可透過電腦的設定 - 音訊 - 輸出 選擇 Voicemeeter Input。之後所有電腦的音訊輸出都會經過 Voicemeeter Input 進行轉訊，然後再由 Voicemeeter 設定的 A1、A2 與 A3 同時播放。</p>
@@ -2414,59 +2067,6 @@ window.MathJax = {
 <p><img src="/images/cd_to_flac.png" alt="" width="300" height="376"><br></p>
 <p><br></p>
 <h2>flac_mp3_player</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><a href="https://github.com/cycuorg/flac_mp3_player">https://github.com/cycuorg/flac_mp3_player</a> </p>
 <h4><strong>Rust </strong><code>src/main.rs</code><strong> 完整語法與程式設計解析</strong></h4>
 <p><code>main.rs</code> 是一個使用 Rust 開發的 <strong>MP3 / FLAC 多裝置同步音樂播放器</strong>。此一音樂播放程式整合了 Windows 系統音量控制、串流解碼、10 段參數式等化器（PEQ）、多個音訊輸出裝置同步播放、播放定位，以及多種 GUI 色彩主題。</p>
@@ -4017,122 +3617,11 @@ playback_started: Option&lt;Instant&gt;,
 </table>
 <p>| Option</p>
 <h2>cd2flac</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><a href="https://github.com/cycuorg/cd2flac">https://github.com/cycuorg/cd2flac</a> </p>
 <h2>txt2mp3</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><a href="/downloads/rust_tts_studio.7z">rust_tts_studio.7z</a></p>
 <p>上傳帶有文字內容的 pdf、txt 檔案，透過網際 Google 語音轉換系統轉為 mp3。</p>
 <h2>藍芽喇叭</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p>音瀚 40mm 4 歐姆全音域小喇叭單體兩個</p>
 <p>藍芽擴音卡一片 (XH-A158（PAM8403 晶片）藍牙 5.0 雙聲道 5W 功放板)</p>
 <p>USB 充電裸線一條</p>
@@ -4529,22 +4018,6 @@ playback_started: Option&lt;Instant&gt;,
 <p>TPU 軟料減震腳墊：若有多色／多材質列印機，或另印四顆 TPU 95A 軟料腳墊 黏在底部四角，可徹底阻絕立方體把震動傳導到桌面上。 如果你想進一步精算結構尺寸，可以告訴我：</p>
 <p>• 預期的立方體邊長大小（例如 8cm、10cm 或 12cm）</p>
 <h1>定時澆水</h1>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <p><img src="/images/山綿羊自動澆水器.png" alt="" width="300" height="297"><br></p>
 <p>鍊式水栓用四分牙接頭 (適合無螺牙水龍頭)</p>
 <p><img src="/images/鍊式水栓用四分牙接頭.png" alt="" width="300" height="252"></p>
@@ -4552,8 +4025,8 @@ playback_started: Option&lt;Instant&gt;,
 <p><img src="/images/止漏帶.png" alt="" width="300" height="264"></p>
 <p>管材與接頭</p>
 <p><img src="/images/管材與接頭.png" alt="" width="300" height="207"></p>
+<h1>無鉛汽油</h1>
 <h1>航太</h1>
-
 <h2>BlueOrigin</h2>
 <h4><strong>Blue Origin 因 New Glenn 災難性事故而脫胎換骨？與 SpaceX 的競爭、技術路線及未來太空產業格局</strong></h4>
 <p>這篇 Ars Technica 於 <strong>2026 年 12 月 9 日</strong>刊出的<a href="https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/">報導</a>，值得重視的地方，不只是 Blue Origin 如何從一次重大火箭事故中恢復，而是它可能揭示了這家公司正在發生一場深層的組織變革。</p>
@@ -4927,7 +4400,7 @@ playback_started: Option&lt;Instant&gt;,
 <p>另一方面，Blue Origin 使用的 BE-3U 氫氧上面級，在特定高性能任務中也具有相當好的性能。</p>
 <p>因此，不能只根據推進劑種類判定哪家公司技術比較優秀，還要看整個系統的成本、可靠度及維護效率。</p>
 <h4><strong>五、真正的技術分水嶺：誰能率先實現完整且快速的火箭重複使用？</strong></h4>
-<p>我認為，這是未來五至十年兩家公司競爭最重要的問題。</p>
+<p>這是未來五至十年兩家公司競爭最重要的問題。</p>
 <p>目前兩家公司都已經跨過第一節火箭回收的門檻，但真正的商業價值，還要看整枚火箭能否快速再次飛行。</p>
 <h4><strong>1. 第一節回收已經不是決定勝負的唯一因素</strong></h4>
 <p>SpaceX 已經證明 Falcon 9 的第一節可以反覆使用。</p>
@@ -5030,7 +4503,7 @@ playback_started: Option&lt;Instant&gt;,
 </tr>
 </tbody>
 </table>
-<p>我認為，這個領域 SpaceX 仍然具有非常大的領先優勢。</p>
+<p>這個領域 SpaceX 仍然具有非常大的領先優勢。</p>
 <p>Blue Origin 即使擁有足夠資金，也需要時間建立衛星製造、地面站、終端設備、通訊頻譜及全球服務網路。</p>
 <h4><strong>2. 太空資料中心：兩家公司可能展開更大的競爭</strong></h4>
 <p>這是值得特別注意的新興市場。</p>
@@ -5058,7 +4531,7 @@ playback_started: Option&lt;Instant&gt;,
 </ul>
 <p>尤其散熱問題很容易被低估。</p>
 <p>太空中沒有空氣可以進行一般的對流散熱，必須透過輻射散熱器將熱能排出。</p>
-<p>所以我認為，太空資料中心可能成為未來產業，但距離大規模經濟化仍有相當長的技術路程。</p>
+<p>所以，太空資料中心可能成為未來產業，但距離大規模經濟化仍有相當長的技術路程。</p>
 <h4><strong>3. 月球經濟：Blue Origin 不一定處於劣勢</strong></h4>
 <p>這個領域兩家公司都有重要角色。</p>
 <p>Blue Origin 的 Blue Moon 月球著陸器，是 NASA 月球探索計畫的重要技術之一。</p>
@@ -5106,7 +4579,7 @@ playback_started: Option&lt;Instant&gt;,
 <p>而 SpaceX 則希望利用同一套 Starship 系統，完成衛星運輸、月球運輸及火星任務。</p>
 <p>這兩種策略都具有合理性，但技術風險及資本需求不同。</p>
 <h4><strong>七、未來五年的競爭預測：誰比較有機會超越對方？</strong></h4>
-<p>我把競爭分成五個領域。</p>
+<p>在此可將競爭分成五個領域。</p>
 <p>以下是根據目前已公開的技術成果、商業模式及執行能力所做的質化判斷，不是統計模型得出的成功機率。</p>
 <p><strong>未來五年競爭力評估</strong></p>
 <p>截至 2026 年 12 月，依現有實績與技術成熟度判斷。</p>
@@ -5215,7 +4688,7 @@ playback_started: Option&lt;Instant&gt;,
 <p>Blue Origin 約有 15,000 名員工。</p>
 <p>大型組織的問題是，員工增加不一定代表生產效率提高。</p>
 <p>如果內部決策流程、部門協調及責任制度沒有改善，增加資金與人力反而可能提高管理成本。</p>
-<p>Dave Limp 能否將這次危機期間的效率，轉變成持續性的企業文化，是我認為比重建發射台更困難的事情。</p>
+<p>Dave Limp 能否將這次危機期間的效率，轉變成持續性的企業文化，是比重建發射台更困難的事情。</p>
 <h4><strong>5. 不能讓衛星與資料中心計畫分散 New Glenn 的資源</strong></h4>
 <p>Blue Origin 同時想做：</p>
 <ul>
@@ -5378,7 +4851,6 @@ playback_started: Option&lt;Instant&gt;,
 <p><strong>未來太空產業最值得觀察的，不是 Bezos 能不能追上 Musk，而是兩家公司能不能共同把太空運輸從昂貴、稀少的特殊任務，轉變成可大量使用的基礎建設。</strong></p>
 <p>當這件事情真正實現時，人類的產業活動、能源供應、通訊、AI 運算，甚至月球及火星的經濟發展，都可能因此進入全新的階段。</p>
 <h2>小行星</h2>
-
 <p>一般人只要具備適當的天文觀測設備、掌握小行星搜尋技術，並依照國際天文學界的規範提交觀測資料，確實有機會成為小行星的發現者，甚至取得為小行星提出正式名稱的資格。</p>
 <p>這件事有一個非常有意思的地方：<strong>小行星的發現並不是大型天文機構的專利，業餘天文愛好者也曾經發現數百顆小行星，並且獲得國際天文學聯合會正式承認。</strong></p>
 <p>不過，要先區分三個不同的數字：</p>
