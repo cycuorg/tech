@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="head" content="H1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>二手煙害</title>
+
+<link rel="stylesheet" href="./../static/chimper/fonts/icomoon/style.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/magnific-popup.css">
+<link rel="stylesheet" href="./../static/chimper/css/jquery-ui.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.carousel.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.theme.default.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap-datepicker.css">
+<link rel="stylesheet" href="./../static/chimper/fonts/flaticon/font/flaticon.css">
+<link rel="stylesheet" href="./../static/chimper/css/aos.css">
+<link rel="stylesheet" href="./../static/chimper/css/style.css">
+<link rel="shortcut icon" href="./../static/favicons.png">
+
+<style type="text/css">
+.site-section { background-color: #FFFF; padding: 40px 40px; }
+body > div > div.dropdown.open { display: block; }
+img.add_border { border: 3px solid blue; }
+
+.page-navigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 20px;
+    margin: 24px 0;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.page-navigation .previous {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-right: auto;
+    text-align: left;
+}
+
+.page-navigation .next {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-left: auto;
+    text-align: right;
+}
+
+.page-navigation a {
+    display: inline-block;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.page-navigation a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script src="./../static/chimper/js/jquery-3.3.1.min.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/normalize.min.css">
+<script src="./../static/tipuesearch/tipuesearch_set.js"></script>
+<script src="tipuesearch_content.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/tipuesearch.css">
+<script src="./../static/tipuesearch/tipuesearch.js"></script>
+
+<script>
+function doSearch() {
+    if (window.jQuery && jQuery.fn.tipuesearch) {
+        jQuery('#tipue_search_input').tipuesearch({
+            newWindow: true,
+            minimumLength: 2,
+            wholeWords: false
+        });
+    }
+}
+
+if (window.jQuery) {
+    jQuery(document).ready(doSearch);
+}
+</script>
+
+<script type="text/javascript" src="./../static/syntaxhighlighter/shCore.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushBash.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDiff.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJScript.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJava.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPython.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushSql.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushHaxe.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushXml.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPhp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPowerShell.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushLua.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushMojo.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushWbt.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCpp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCss.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCSharp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDart.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushRust.js"></script>
+<link type="text/css" rel="stylesheet" href="./../static/syntaxhighlighter/css/shCoreDefault.css">
+<style>
+pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line {
+  white-space: pre !important; word-wrap: normal !important; word-break: normal !important;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="site-wrap">
+
+<div class="site-mobile-menu">
+  <div class="site-mobile-menu-header">
+    <div class="site-mobile-menu-close mt-3">
+      <span class="icon-close2 js-menu-toggle"></span>
+    </div>
+  </div>
+  <div class="site-mobile-menu-body"></div>
+</div>
+
+<header class="site-navbar py-4 bg-white" role="banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <h1>Tech</h1>
+
+      <div class="pl-4">
+        <form action="#" onsubmit="return false;">
+          <input type="text"
+                 placeholder="Search"
+                 name="q"
+                 id="tipue_search_input"
+                 pattern=".{2,}"
+                 title="At least 2 characters">
+        </form>
+      </div>
+
+      <div class="col-12 col-md-10 d-none d-xl-block">
+        <nav class="site-navigation position-relative text-right" role="navigation">
+          <ul class="site-menu js-clone-nav mr-auto d-none d-lg-block">
+<li class="active has-children">
+<a href="index.html">Home</a>
+<ul class="dropdown">
+<li><a href="sitemap.html">SMap</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="About.html">About</a><ul class="dropdown">
+<li><a href="Git.html">Git</a></li>
+<li><a href="jgp2pdf.html">jgp2pdf</a></li>
+<li><a href="OCR.html">OCR</a></li>
+<li><a href="math_eq.html">math_eq</a></li>
+</ul>
+</li>
+<li><a href="Podcast.html">Podcast</a></li>
+<li class="has-children"><a href="啟動.html">啟動</a><ul class="dropdown">
+<li><a href="轉檔.html">轉檔</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="代理.html">代理</a><ul class="dropdown">
+<li><a href="Openworker.html">Openworker</a></li>
+<li><a href="Kozuchi.html">Kozuchi</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="音訊.html">音訊</a><ul class="dropdown">
+<li><a href="flac_mp3_player.html">flac_mp3_player</a></li>
+<li><a href="cd2flac.html">cd2flac</a></li>
+<li><a href="txt2mp3.html">txt2mp3</a></li>
+<li><a href="藍芽喇叭.html">藍芽喇叭</a></li>
+</ul>
+</li>
+<li><a href="二手煙害.html">二手煙害</a></li>
+<li><a href="定時澆水.html">定時澆水</a></li>
+<li><a href="無鉛汽油.html">無鉛汽油</a></li>
+<li class="has-children"><a href="航太.html">航太</a><ul class="dropdown">
+<li><a href="BlueOrigin.html">BlueOrigin</a></li>
+<li><a href="小行星.html">小行星</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+
+      <div class="d-inline-block d-xl-none ml-md-0 mr-auto py-3"
+           style="position: relative; top: 3px;">
+        <a href="#" class="site-menu-toggle js-menu-toggle text-black">
+          <span class="icon-menu h3"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="tipue_search_content">
+<h1>二手煙害</h1>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="藍芽喇叭.html">Previous: 藍芽喇叭</a></div>
+<div class="next"><a href="定時澆水.html">Next: 定時澆水</a> &gt;&gt;</div>
+</nav>
+
+<!-- MathJax Configuration -->
+<p>
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+    },
+    startup: {
+        typeset: true
+    }
+};
+</script>
+</p>
+<!-- MathJax Loader -->
+<p>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+
+</script>
+</p>
+<h4><strong>高密度公寓住宅中的二手菸防堵：如何以最簡便、有效的方式，維持家居清淨空氣</strong></h4>
+<h4><strong>一、現代公寓住宅的隱形空氣污染：二手菸為什麼如此難以防範？</strong></h4>
+<p>在現代都市生活中，住宅建築逐漸朝向高密度、高樓層及集合式住宅發展。公寓、大樓、電梯住宅及連棟住宅雖然有效利用土地，也提供相對便利的生活環境，卻產生了一個長期受到忽略的居家健康問題：<strong>每一戶家庭所產生的空氣污染，並不一定侷限在自己的住宅範圍內。</strong></p>
+<p>其中，二手菸（Secondhand Smoke）就是最典型、也最容易引起鄰里糾紛的污染來源。</p>
+<p>一個人在自家陽台、廚房、浴室、窗戶旁，甚至室內抽菸，可能認為這是自己的私人生活行為。但是，煙霧會隨著空氣流動、建築物內外的壓力差，以及公共管道的氣流移動，進入其他住戶的生活空間。</p>
+<p>因此，對於高密度住宅而言，二手菸問題並不只是抽菸者與非抽菸者之間的生活習慣衝突，而是涉及：</p>
+<ol>
+<li>建築物的空氣流動與壓力分布。</li>
+<li>門窗、管線及牆壁縫隙的密閉程度。</li>
+<li>浴室、廚房及排氣管道的設計。</li>
+<li>室內空氣過濾設備的能力。</li>
+<li>社區管理及住戶共同遵守的生活規範。</li>
+</ol>
+<p>最重要的是，<strong>不能只依賴開窗通風來解決二手菸問題。</strong> 如果外面的空氣本身就是受到香菸污染的空氣，開窗反而可能使污染物大量進入家中。</p>
+<p>真正有效的方法，應該是<strong>建立一套由「阻止污染進入、控制空氣流向、過濾已進入的污染物、監測空氣品質」所構成的家庭防護機制</strong>。</p>
+<h4><strong>二、了解二手菸：為什麼看不見煙霧，不代表空氣安全？</strong></h4>
+<p>二手菸並不是單純的煙霧氣味，而是由多種氣體及懸浮微粒組成的複合污染物。</p>
+<p>主要來源包括：</p>
+<ul>
+<li>抽菸者呼出的煙霧。</li>
+<li>香菸燃燒時直接散發的煙霧。</li>
+<li>香菸燃燒後附著在衣物、家具、牆壁及地板上的殘留物。</li>
+</ul>
+<p>二手菸包含細懸浮微粒、尼古丁、一氧化碳、揮發性有機化合物及多種有害化學物質。</p>
+<p>其中值得特別注意的是 PM2.5。</p>
+<p>PM2.5 是空氣動力學直徑小於或等於 2.5 微米的懸浮微粒。這些微粒非常細小，能夠深入人體呼吸道，部分甚至進入肺部深處。</p>
+<p>所以，即使已經看不到煙霧，室內仍然可能存在污染物。</p>
+<h4><strong>二手菸與三手菸的差異</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>類別</th>
+<th>形成方式</th>
+<th>主要問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一手菸</td>
+<td>抽菸者直接吸入</td>
+<td>直接吸入燃燒產生的污染物</td>
+</tr>
+<tr>
+<td>二手菸</td>
+<td>非抽菸者吸入周遭煙霧</td>
+<td>受到其他人的吸菸行為影響</td>
+</tr>
+<tr>
+<td>三手菸</td>
+<td>煙霧殘留在物體表面及灰塵中</td>
+<td>可能經由接觸、吸入或再釋放而暴露</td>
+</tr>
+</tbody>
+</table>
+<p>三手菸尤其值得注意。</p>
+<p>例如，鄰居經常在公共走廊抽菸，煙霧中的化學物質可能附著在牆壁、地板、門窗及其他表面。<strong>即使煙霧散去，部分殘留物仍然存在</strong>。</p>
+<p>因此，家庭防護不能只考慮眼前看得見的煙霧，也必須考慮長期污染累積。</p>
+<h4><strong>三、二手菸究竟如何進入其他住戶？</strong></h4>
+<p>這是解決問題最重要的一個環節。</p>
+<p>如果不了解煙霧從什麼地方進來，就算購買昂貴的空氣清淨機，也可能只是持續處理已經進入室內的污染物，而沒有真正解決污染來源。</p>
+<p>高密度住宅常見的煙霧傳播途徑有以下幾種。</p>
+<h4><strong>1. 門縫及大門周圍</strong></h4>
+<p>這是最容易被忽略的來源之一。</p>
+<p>當鄰居在走廊、樓梯間或自家門口抽菸時，煙霧會隨著公共空間的氣流移動。</p>
+<p>如果住宅大門下方有較大的縫隙，或門框四周沒有良好的氣密條，煙霧便可能直接進入室內。</p>
+<p>尤其當室內排風扇運作，使室內氣壓低於走廊時，煙霧更容易被吸入。</p>
+<h4><strong>2. 浴室及廚房排氣管道</strong></h4>
+<p>這是集合式住宅中特別值得注意的問題。</p>
+<p>許多公寓的浴室及廚房設有共同排氣管道。如果不同樓層的排氣系統沒有完善的逆止裝置，或者管道內壓力分布不正常，就可能出現氣流逆流。</p>
+<p>例如：</p>
+<ul>
+<li>樓上住戶在浴室抽菸。</li>
+<li>煙霧進入共同排氣管道。</li>
+<li>管道內壓力改變。</li>
+<li>煙霧經由其他住戶的排氣口進入浴室。</li>
+</ul>
+<p>這種情況並不一定每天發生，而可能只在特定風向、排風設備運作或氣壓條件下出現。</p>
+<h4><strong>3. 窗戶及陽台</strong></h4>
+<p>如果鄰居在陽台抽菸，煙霧可能受到風向及建築物外牆氣流影響，進入其他住戶的窗戶。</p>
+<p>特別是上下樓層陽台相鄰、建築物採用內凹式陽台，或窗戶彼此距離很近的情況。</p>
+<p>因此，即使住戶完全沒有在家中抽菸，也可能長期受到鄰居的煙霧干擾。</p>
+<h4><strong>4. 冷氣孔、管線孔及牆壁縫隙</strong></h4>
+<p>住宅中常見的空氣滲透位置包括：</p>
+<ul>
+<li>冷氣管線穿牆處。</li>
+<li>電線及網路線穿牆孔。</li>
+<li>水管穿牆處。</li>
+<li>天花板與牆壁接縫。</li>
+<li>地板及踢腳板縫隙。</li>
+</ul>
+<p>這些地方通常不是肉眼容易注意的地方，卻可能成為空氣污染物進出的通道。</p>
+<h4><strong>5. 電梯、樓梯間及公共走廊</strong></h4>
+<p>公共空間往往連接不同樓層，空氣流動方向也會受到電梯運作、樓梯間壓差及外部風壓影響。</p>
+<p>所以，某一樓層的煙霧可能經由公共空間擴散到其他樓層。</p>
+<p><strong>結論：二手菸防堵的核心不是單純把門窗關起來，而是找出住宅空氣交換的路徑，並控制空氣流動方向。</strong></p>
+<h4><strong>四、最簡便而有效的家庭防堵方法：從五個層次建立防護</strong></h4>
+<p>家庭防堵二手菸，不一定需要重新裝修，也不必一開始就購買昂貴的空氣處理設備。</p>
+<p>比較合理的做法，是先從成本最低、最容易執行的措施開始，再視實際污染情況增加設備。</p>
+<h4><strong>第一層：先封閉煙霧進入的通道</strong></h4>
+<p>這是最值得優先處理的部分。</p>
+<p>因為空氣清淨機只能處理進入室內的部分污染物，而密封措施可以直接減少污染物進入的機會。</p>
+<p>建議依照以下順序處理：</p>
+<table border="1">
+<thead>
+<tr>
+<th>位置</th>
+<th>建議方法</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大門底部</td>
+<td>安裝自動升降式門底密封條或橡膠門縫條</td>
+<td>低</td>
+</tr>
+<tr>
+<td>大門四周</td>
+<td>安裝氣密泡棉或橡膠密封條</td>
+<td>低</td>
+</tr>
+<tr>
+<td>冷氣管線孔</td>
+<td>使用適合建材的填縫材料</td>
+<td>低</td>
+</tr>
+<tr>
+<td>窗戶縫隙</td>
+<td>更換老化的窗框氣密條</td>
+<td>低</td>
+</tr>
+<tr>
+<td>管線穿牆孔</td>
+<td>使用適當的防火、防煙填塞材料</td>
+<td>低至中</td>
+</tr>
+<tr>
+<td>浴室排氣口</td>
+<td>檢查逆止閥及管道是否逆流</td>
+<td>低至中</td>
+</tr>
+</tbody>
+</table>
+<p>其中，最值得優先安裝的是<strong>大門四周及底部的氣密設施</strong>。</p>
+<p>例如，住戶在走廊抽菸，煙霧容易隨著走廊空氣進入室內。將門縫封閉，通常比單純在門口放置空氣清淨機更直接。</p>
+<p>但要特別注意：</p>
+<ul>
+<li>不可封閉必要的燃氣設備通風口。</li>
+<li>不可任意堵住浴室或廚房必要的排氣管。</li>
+<li>不可封閉消防設備、排煙系統或法定通風設施。</li>
+<li>共用排氣管道的修改應由專業人員檢查。</li>
+</ul>
+<p><strong>基本原則：封閉不必要的空氣滲透通道，但不能破壞住宅必要的換氣及消防安全。</strong></p>
+<h4><strong>第二層：控制室內氣壓，避免外面的污染空氣被吸進來</strong></h4>
+<p>這個方法比一般人想像的重要得多。</p>
+<p>空氣會由壓力較高的地方流向壓力較低的地方。</p>
+<p>假設：</p>
+<ul>
+<li>走廊氣壓為 0。</li>
+<li>家中氣壓為 -5 Pa。</li>
+<li>大門有縫隙。</li>
+</ul>
+<p>此時，走廊空氣就容易經由門縫進入家中。</p>
+<p>如果走廊存在二手菸，室內負壓就可能使煙霧更容易被吸入。</p>
+<p>因此，可以考慮使用一種稱為「微正壓」的空氣管理方式。</p>
+<p>其原理如下：</p>
+<ol>
+<li>從沒有受到二手菸污染的室外位置取得新鮮空氣。</li>
+<li>先讓新鮮空氣通過適當的過濾設備。</li>
+<li>使用小型送風機將過濾後的空氣送入室內。</li>
+<li>使室內氣壓略高於走廊。</li>
+<li>讓室內空氣經由適當設計的排氣路徑流出，而不是讓走廊的空氣滲入。</li>
+</ol>
+<p>這種方式稱為<strong>正壓通風</strong>（Positive Pressure Ventilation）。</p>
+<p>其優點是可以從空氣流動方向著手，降低外部未過濾空氣進入住宅的機會。</p>
+<p>不過，有三個條件必須成立：</p>
+<ul>
+<li>室外進氣口本身不能位於鄰居的吸菸區附近。</li>
+<li><strong>進氣必須經過適當過濾</strong>。</li>
+<li>室內必須有受控制的排氣路徑。</li>
+</ul>
+<p>如果只是把一台風扇對著室內吹，並不等於建立了有效的正壓系統。</p>
+<p>此外，若鄰居在陽台抽菸，室外進氣口又設在受煙霧影響的陽台附近，反而可能將污染物主動送入住宅。</p>
+<p>因此，<strong>正壓系統應以實際氣流測試及壓力測量確認效果，尤其要避免造成浴室、廚房或燃氣設備排氣逆流</strong>。</p>
+<h4><strong>第三層：選擇真正有效的空氣清淨設備</strong></h4>
+<p>如果二手菸已經進入室內，就需要空氣清淨設備協助降低污染物濃度。</p>
+<p>但是，並不是所有空氣清淨機都能有效處理二手菸。</p>
+<p>最值得注意的是濾網種類。</p>
+<p><strong>A. HEPA 高效率微粒空氣濾網</strong></p>
+<p>HEPA 濾網主要處理：</p>
+<ul>
+<li>PM2.5。</li>
+<li>煙霧懸浮微粒。</li>
+<li>灰塵。</li>
+<li>部分空氣中的過敏原。</li>
+</ul>
+<p>選購時應注意整機的實際潔淨空氣輸出率（CADR），而不是只看廠商標示的適用坪數。</p>
+<p>CADR 越高，在相同條件下，每小時能提供的潔淨空氣量越大。</p>
+<p><strong>B. 活性碳濾網</strong></p>
+<p>活性碳主要用來吸附部分氣態污染物及異味。</p>
+<p>二手菸除了懸浮微粒，也包含氣態化學物質，因此只有 HEPA 濾網並不足以完整處理所有污染物。</p>
+<p>應選擇具有足量活性碳吸附材料的設備，而不是只有一層薄薄的黑色碳布。</p>
+<p>活性碳也有吸附飽和問題，必須依污染程度及廠商建議更換。</p>
+<p><strong>C. HEPA 加活性碳的雙重過濾</strong></p>
+<p>建議優先選擇</p>
+<table border="1">
+<thead>
+<tr>
+<th>濾材</th>
+<th>主要功能</th>
+<th>能否取代另一種</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HEPA</td>
+<td>過濾煙霧微粒</td>
+<td>不能取代活性碳</td>
+</tr>
+<tr>
+<td>活性碳</td>
+<td>吸附部分氣態污染物及異味</td>
+<td>不能取代 HEPA</td>
+</tr>
+<tr>
+<td>HEPA＋活性碳</td>
+<td>同時降低微粒及部分氣態污染物</td>
+<td>較完整的家用配置</td>
+</tr>
+</tbody>
+</table>
+<p>必須強調：活性碳對不同氣體的吸附能力差異很大，並不是所有二手菸中的氣態污染物都能被有效去除。</p>
+<p>因此，即使使用高級空氣清淨機，也不能宣稱已經完全消除二手菸危害。</p>
+<p>美國環保署也明確指出，通風、過濾及空氣清淨技術可以降低室內二手菸暴露，但無法完全消除。</p>
+<h4><strong>第四層：建立室內空氣品質監測機制</strong></h4>
+<p>這是一項成本不高，卻非常值得投資的措施。</p>
+<p>因為二手菸問題最麻煩的地方，就是住戶往往不知道污染何時發生。</p>
+<p>建議考慮購買具備以下功能的室內空氣品質監測器：</p>
+<table border="1">
+<thead>
+<tr>
+<th>監測項目</th>
+<th>用途</th>
+<th>注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PM2.5</td>
+<td>觀察煙霧微粒變化</td>
+<td>不能單獨證明微粒來自香菸</td>
+</tr>
+<tr>
+<td>PM1.0</td>
+<td>觀察較細微的懸浮微粒</td>
+<td>屬於輔助指標</td>
+</tr>
+<tr>
+<td>TVOC</td>
+<td>觀察部分揮發性有機物變化</td>
+<td>不能辨識特定化學物質</td>
+</tr>
+<tr>
+<td>CO₂</td>
+<td>觀察室內換氣狀況</td>
+<td>不是二手菸偵測器</td>
+</tr>
+<tr>
+<td>溫度、濕度</td>
+<td>了解室內環境</td>
+<td>有助於調整通風策略</td>
+</tr>
+</tbody>
+</table>
+<p>特別建議使用具有 PM2.5 即時數值顯示功能的設備。</p>
+<p>例如，當鄰居抽菸時，可以觀察：</p>
+<ul>
+<li>平常沒有異味時的 PM2.5 數值。</li>
+<li>聞到菸味時的 PM2.5 數值。</li>
+<li>關閉門窗後的數值變化。</li>
+<li>啟動空氣清淨機後的數值變化。</li>
+</ul>
+<p>如此一來，就能初步判斷煙霧是否進入室內，以及現有防護措施是否有效。</p>
+<p>不過，PM2.5 也可能受到烹飪、香氛、灰塵及室外污染影響，因此應將監測數據與菸味發生時間、風向及門窗狀態一起記錄。</p>
+<h4><strong>第五層：建立自動化的空氣防護機制</strong></h4>
+<p>這是最值得發展的家庭空氣管理方式。</p>
+<p>一般家庭空氣清淨機需要人工開啟、調整風速及更換濾網。</p>
+<p>但如果能夠讓空氣監測器與空氣清淨設備連動，就可以建立一套不必每天操作的自動防護系統。</p>
+<p>例如：</p>
+<ol>
+<li>PM2.5 監測器持續測量室內空氣。</li>
+<li>當數值高於設定的警戒值時，通知家庭成員。</li>
+<li>自動提高空氣清淨機風速。</li>
+<li>如果已確認外部進氣沒有受到污染，則啟動經過濾的新鮮空氣補給。</li>
+<li>當 PM2.5 降低至設定值以下，恢復一般運轉模式。</li>
+</ol>
+<p>這樣就能將家庭空氣清淨工作轉化成一套自動化管理系統。</p>
+<p>但必須注意，不能單純以 PM2.5 數值作為二手菸有無的判定，也不應在室外空氣受到污染時自動增加未過濾的室外進氣。</p>
+<p>此外，排風扇與送風機的連動必須考慮室內壓力，不能讓系統在運作時反而製造更大的負壓。</p>
+<h4><strong>五、最值得採用的簡便家庭配置：不必大幅裝修的四件組</strong></h4>
+<p>如果從成本、便利性及實際效果來看，建議一般公寓住戶先採取以下配置。</p>
+<h4><strong>家庭清淨空氣四件組</strong></h4>
+<p><strong>1. 大門氣密條</strong></p>
+<p>第一優先</p>
+<p>降低走廊煙霧從門縫進入的機會。</p>
+<p><strong>2. HEPA＋活性碳空氣清淨機</strong></p>
+<p>降低室內懸浮微粒及部分氣態污染物。</p>
+<p><strong>3. PM2.5 空氣品質監測器</strong></p>
+<p>即時觀察污染變化，協助確認防護效果。</p>
+<p><strong>4. 過濾式新鮮空氣補給設備</strong></p>
+<p>在適當的進氣位置提供過濾後的新鮮空氣，必要時由專業人員調整為微正壓設計。</p>
+<p>這四件設備各有不同功能，並不是每個家庭都需要一次全部購買。</p>
+<p>建議依照下列順序逐步改善：</p>
+<ul>
+<li>第一階段：門縫、窗縫及管線孔密封。</li>
+<li>第二階段：配置一台適當規格的 HEPA＋活性碳清淨機。</li>
+<li>第三階段：增加 PM2.5 監測器。</li>
+<li>第四階段：如果仍然經常受到鄰居煙霧侵擾，再考慮過濾式新風系統及正壓設計。</li>
+</ul>
+<h4><strong>空氣清淨機究竟需要多大？</strong></h4>
+<p>可以使用潔淨空氣輸出率（CADR）初步估算。</p>
+<p>假設客廳：</p>
+<ul>
+<li>面積：10 坪。</li>
+<li>樓高：2.8 公尺。</li>
+<li>空間體積：約 93 立方公尺。</li>
+<li>目標：每小時 5 次潔淨空氣循環。</li>
+</ul>
+<p>則所需 CADR 約為：</p>
+<p>\[ 93 \times 5 = 465\ \text{m}^3/\text{h} \]</p>
+<p>也就是說，應選擇實際 CADR 約 465 立方公尺／小時的設備，並考慮濾網老化、擺放位置及實際使用風速。</p>
+<p>這個數值是針對上述假設空間的選型參考，不代表能消除所有二手菸污染。</p>
+<p>如果住宅是開放式客餐廳，應以實際連通空間的總體積估算，而不是只計算清淨機旁邊的區域。</p>
+<h4><strong>六、幾個看似有效，其實可能適得其反的方法</strong></h4>
+<p>在實際生活中，有些方法雖然可以暫時減輕菸味，卻未必真正降低健康風險。</p>
+<h4><strong>1. 開窗通風不一定是好方法</strong></h4>
+<p>一般人的觀念是室內有異味就應該開窗。</p>
+<p>但是，如果鄰居正在陽台抽菸，打開窗戶可能直接讓煙霧進入家中。</p>
+<p>正確做法應該是：</p>
+<ul>
+<li>先確認室外進氣位置是否受到煙霧污染。</li>
+<li>若煙霧正從特定窗戶飄入，暫時關閉該窗戶。</li>
+<li>啟動室內空氣清淨機。</li>
+<li>如果有其他未受污染的進氣位置，再從該處補充新鮮空氣。</li>
+</ul>
+<h4><strong>2. 開啟抽風機可能造成更嚴重的污染</strong></h4>
+<p>這是許多家庭容易忽略的問題。</p>
+<p>假設浴室抽風機持續將室內空氣排出，卻沒有適當的新鮮空氣補充，室內便可能形成負壓。</p>
+<p>此時，外部空氣可能從大門、管線孔及排氣口周圍滲入。</p>
+<p>如果外面有二手菸，抽風機反而可能增加煙霧進入住宅的機會。</p>
+<p>因此，抽風設備必須搭配適當的補氣設計。</p>
+<h4><strong>3. 香氛、芳香劑及除臭劑不能代替空氣清淨機</strong></h4>
+<p>這些產品只能改變氣味，不能真正消除二手菸中的懸浮微粒及有害化學物質。</p>
+<p>有些香氛產品本身還會增加室內揮發性有機物。</p>
+<p>所以，不建議以香味掩蓋菸味。</p>
+<h4><strong>4. 不要過度依賴負離子或臭氧設備</strong></h4>
+<p>有些空氣處理設備使用離子化或臭氧技術宣稱能淨化空氣。</p>
+<p>但臭氧本身就是呼吸道刺激物，並不能安全地用來處理二手菸。</p>
+<p>選購家用空氣清淨機時，應優先考慮有明確 CADR、可靠濾材及低臭氧排放的產品。</p>
+<h4><strong>5. 不要認為關上房門就能隔絕二手菸</strong></h4>
+<p>煙霧可能從門縫、天花板、牆壁穿孔及空調系統移動。</p>
+<p>因此，將臥室當作隔離空間，並不能保證安全。</p>
+<p>美國疾病管制與預防中心及世界衛生組織均指出，開窗、使用風扇、空調或空氣清淨設備，都不能完全消除二手菸暴露。</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://www.cdc.gov&amp;sz=32">image</a></p>
+<p>CDC+1</p>
+<h4><strong>七、如何針對不同煙霧來源，採取最有效的處理方式？</strong></h4>
+<p>實際上，不同住宅的煙霧來源不一樣，不能使用完全相同的防堵方式。</p>
+<p>以下整理成一份簡單的判斷表。</p>
+<table border="1">
+<thead>
+<tr style="height: 14px;">
+<th style="height: 14px;">發現的情況</th>
+<th style="height: 14px;">優先處理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 14px;">
+<td style="height: 14px;">大門附近經常聞到菸味</td>
+<td style="height: 14px;">門框氣密條、門底密封</td>
+</tr>
+<tr style="height: 14.6333px;">
+<td style="height: 14.6333px;">浴室排氣口出現菸味</td>
+<td style="height: 14.6333px;">檢查逆止閥、共用排氣管</td>
+</tr>
+<tr style="height: 14px;">
+<td style="height: 14px;">廚房抽油煙機附近出現菸味</td>
+<td style="height: 14px;">檢查止回閥及排氣管道</td>
+</tr>
+<tr style="height: 14px;">
+<td style="height: 14px;">陽台及客廳窗戶有菸味</td>
+<td style="height: 14px;">關閉受污染窗戶，調整進氣位置</td>
+</tr>
+<tr style="height: 14px;">
+<td style="height: 14px;">臥室有菸味但客廳沒有</td>
+<td style="height: 14px;">檢查牆面管線孔、空調及門縫</td>
+</tr>
+<tr style="height: 14px;">
+<td style="height: 14px;">全屋都經常有菸味</td>
+<td style="height: 14px;">檢查整戶壓力、共同管道及建築物空氣流向</td>
+</tr>
+</tbody>
+</table>
+<p>特別建議採用一種簡單的方法：<strong>煙霧來源與進入位置的時間對照紀錄。</strong></p>
+<p>例如：</p>
+<table border="1">
+<thead>
+<tr style="height: 14.8335px;">
+<th style="height: 14.8335px;">時間</th>
+<th style="height: 14.8335px;">發現位置</th>
+<th style="height: 14.8335px;">PM2.5</th>
+<th style="height: 14.8335px;">門窗狀態</th>
+<th style="height: 14.8335px;">設備狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr style="height: 14px;">
+<td style="height: 14px;">08:00</td>
+<td style="height: 14px;">客廳</td>
+<td style="height: 14px;">5</td>
+<td style="height: 14px;">關閉</td>
+<td style="height: 14px;">清淨機低速</td>
+</tr>
+<tr style="height: 14px;">
+<td style="height: 14px;">10:30</td>
+<td style="height: 14px;">浴室</td>
+<td style="height: 14px;">28</td>
+<td style="height: 14px;">關閉</td>
+<td style="height: 14px;">抽風機開啟</td>
+</tr>
+<tr style="height: 14px;">
+<td style="height: 14px;">10:45</td>
+<td style="height: 14px;">客廳</td>
+<td style="height: 14px;">22</td>
+<td style="height: 14px;">關閉</td>
+<td style="height: 14px;">清淨機低速</td>
+</tr>
+<tr style="height: 14px;">
+<td style="height: 14px;">11:00</td>
+<td style="height: 14px;">客廳</td>
+<td style="height: 14px;">12</td>
+<td style="height: 14px;">關閉</td>
+<td style="height: 14px;">清淨機高速</td>
+</tr>
+</tbody>
+</table>
+<p>以上數字為示範資料，不是實際測量值，也不是二手菸的法定判定標準。</p>
+<p>如果多次發現浴室抽風機啟動後，室內 PM2.5 同時升高，而且伴隨菸味，就值得請專業人員檢查排氣系統是否逆流。</p>
+<p>這比盲目購買更多設備更有效率。</p>
+<h4><strong>八、從個別家戶擴大到整棟大樓：建立共同的空氣防護機制</strong></h4>
+<p>二手菸在高密度住宅中，實際上是一個共同生活環境問題。</p>
+<p>如果每個住戶都只在自己的家中購買空氣清淨機，整棟建築物仍然可能不斷產生污染。</p>
+<p>比較合理的做法，是由社區管理委員會建立共同規範。</p>
+<h4><strong>1. 建立社區公共空間禁菸規範</strong></h4>
+<p>例如：</p>
+<ul>
+<li>電梯及電梯前室禁菸。</li>
+<li>樓梯間禁菸。</li>
+<li>公共走廊禁菸。</li>
+<li>中庭及公共休憩區禁菸。</li>
+<li>公共通風及進氣口附近不得吸菸。</li>
+<li>不得在會使煙霧直接飄入其他住戶窗戶的位置吸菸。</li>
+</ul>
+<p>社區應將相關約定正式納入規約，並建立一致的處理程序。</p>
+<h4><strong>2. 檢查整棟大樓的共同排氣系統</strong></h4>
+<p>管委會可以委託專業廠商檢查：</p>
+<ul>
+<li>各樓層浴室排氣管道。</li>
+<li>廚房排氣管道。</li>
+<li>共用管道的止回裝置。</li>
+<li>排風設備的壓力分布。</li>
+<li>建築物進氣口的位置。</li>
+<li>電梯及樓梯間的空氣流動。</li>
+</ul>
+<p>尤其是老舊公寓，原始建築設計可能沒有充分考慮不同住戶之間的空氣污染傳播問題。</p>
+<h4><strong>3. 建立住戶通報制度</strong></h4>
+<p>不必一開始就使用複雜的管理系統。</p>
+<p>只要建立一個社區 LINE 群組或簡單的通報表格，就可以記錄：</p>
+<ul>
+<li>發生時間。</li>
+<li>發生樓層或公共區域。</li>
+<li>菸味出現的位置。</li>
+<li>持續時間。</li>
+<li>是否有其他住戶同時受到影響。</li>
+</ul>
+<p>這樣可以將個別住戶的主觀感受，逐漸轉化成社區可以共同處理的事實資料。</p>
+<h4><strong>4. 鼓勵吸菸者改變吸菸行為</strong></h4>
+<p>從公共衛生角度來看，最理想的方式當然是戒菸。</p>
+<p>如果暫時無法戒菸，也應避免在室內、陽台、窗戶附近、建築物進氣口及公共空間吸菸，並遵守社區的禁菸約定。</p>
+<p>美國環保署指出，二手菸沒有已知的安全暴露程度；真正能消除二手菸暴露的方式，是禁止在住宅內及其附近產生煙霧，而不是單純依賴空氣清淨設備。</p>
+<h4><strong>九、台灣住戶遭遇鄰居二手菸，法律上有哪些處理方式？</strong></h4>
+<p>這個問題在台灣尤其值得說明。</p>
+<p>很多人認為，既然鄰居在自己家中抽菸，其他住戶就完全沒有辦法處理。</p>
+<p>其實並不是如此。</p>
+<h4><strong>1. 《菸害防制法》的適用範圍</strong></h4>
+<p>一般私人住宅並不是《菸害防制法》所列的全面禁菸場所。</p>
+<p>因此，鄰居在私人住宅內抽菸，並不代表可以直接依照公共場所違規吸菸的規定開罰。</p>
+<p>但這並不表示可以任意讓煙霧侵入他人的住宅。</p>
+<h4><strong>2. 《公寓大廈管理條例》的社區規約</strong></h4>
+<p>依照國民健康署的說明，公寓大廈可以透過區分所有權人會議及社區規約，對公共區域的禁菸事項建立管理規範。</p>
+<p>符合相關法定程序的規約，對住戶具有約束力。</p>
+<p>違反規約時，可以依照相關規定請求改善及處理。</p>
+<h4><strong>3. 《民法》第793條：禁止煙氣侵入</strong></h4>
+<p>這是值得特別注意的法律依據。</p>
+<p>民法第793條涉及土地所有人對於他人土地、建築物或其他工作物所侵入的煙氣、臭氣、熱氣及其他類似侵擾，得禁止之。</p>
+<p>換句話說，如果鄰居長期吸菸，煙霧持續侵入自己的住宅，已經影響正常居住及生活，就可能涉及相鄰關係的法律問題。</p>
+<p>國民健康署也曾說明，處理二手菸糾紛時，不一定要拍攝到鄰居本人吸菸的照片才能舉證。</p>
+<p>可以保留的資料包括：</p>
+<ul>
+<li>菸味發生的日期與時間紀錄。</li>
+<li>空氣品質監測器的變化紀錄。</li>
+<li>空氣清淨機警示燈的影像。</li>
+<li>社區管委會通報及會議紀錄。</li>
+<li>相關住戶的證詞。</li>
+<li>請求管理人員或相關單位協助處理的紀錄。</li>
+</ul>
+<p>國民健康署亦提及，曾有法院透過現場勘驗，確認鄰戶吸菸所造成的煙霧侵入情形。</p>
+<p>因此，遇到長期且嚴重的二手菸問題，不應只靠忍耐或不斷購買空氣清淨機。</p>
+<p>可以先尋求管委會及里長協調，再視情況諮詢法律專業人員。</p>
+<h4><strong>十、最值得推廣的觀念：把住宅當成一個具有空氣防護功能的獨立系統</strong></h4>
+<p>如果從工程技術的角度重新思考這個問題，最值得發展的，不是單純增加空氣清淨機的數量，而是將住宅設計成一個具有空氣污染防護能力的獨立空間。</p>
+<p>這個觀念可以分成四個部分：</p>
+<h4><strong>住宅空氣防護的四道防線</strong></h4>
+<p><strong>第一道：阻隔</strong></p>
+<p>密封門縫、窗縫、管線孔，減少污染空氣進入。</p>
+<p><strong>第二道：控制</strong></p>
+<p>控制室內外氣壓與空氣流向，避免外部污染空氣被吸入。</p>
+<p><strong>第三道：淨化</strong></p>
+<p>透過 HEPA 與活性碳濾材，降低懸浮微粒及部分氣態污染物。</p>
+<p><strong>第四道：監測</strong></p>
+<p>透過 PM2.5 及其他空氣品質感測器，掌握污染變化並自動調整設備。</p>
+<p>這種方式其實也可以延伸到其他家庭空氣污染問題，例如：</p>
+<ul>
+<li>鄰居烹飪產生的油煙。</li>
+<li>室外汽機車廢氣。</li>
+<li>裝潢產生的揮發性有機物。</li>
+<li>燒香、焚燒及其他燃燒污染。</li>
+<li>室外粉塵及細懸浮微粒。</li>
+</ul>
+<p>不過，不同污染物需要不同的過濾方式，不能將所有污染都當成 PM2.5 處理。</p>
+<h4><strong>最值得注意的三項實際原則</strong></h4>
+<p><strong>第一，不要讓家中長期處於負壓狀態。</strong></p>
+<p>尤其當鄰居經常在走廊或陽台吸菸時，應檢查抽風機及室內外空氣交換情況。</p>
+<p><strong>第二，空氣清淨機應該持續運轉，而不是聞到菸味才開啟。</strong></p>
+<p>如果污染是間歇性進入，持續以適當風量過濾，通常比污染發生後才短時間開啟更有利於維持低污染濃度。</p>
+<p><strong>第三，任何過濾設備都不能取代污染源管理。</strong></p>
+<p>如果整棟大樓持續有人在公共空間或住宅附近抽菸，其他住戶就必須不斷消耗能源及濾網來處理別人製造的污染。這並不是合理的長期解決方案。</p>
+<h4><strong>十一、最後的結論：最簡單、最經濟、最值得長期執行的方案</strong></h4>
+<p>從一般家庭的實際需求來看，不建議一開始就投入大量金錢裝設複雜的全屋空氣處理系統。</p>
+<p>比較理想的方式，是先建立一套簡單、可以長期運作的機制。</p>
+<h4><strong>一般公寓家庭的優先執行清單</strong></h4>
+<p>0 / 9 項已完成</p>
+<p><strong>0%</strong></p>
+<p>檢查大門四周及底部，安裝氣密條。</p>
+<p>檢查冷氣孔、管線孔及窗戶縫隙。</p>
+<p>確認浴室與廚房排氣口是否有逆流。</p>
+<p>在客廳配置 HEPA＋足量活性碳空氣清淨機。</p>
+<p>購買一台能顯示 PM2.5 數值的監測器。</p>
+<p>將清淨機設定為長時間自動或適當連續運轉。</p>
+<p>記錄菸味發生時間及 PM2.5 變化。</p>
+<p>如果污染仍持續，請專業人員評估過濾式新風與微正壓系統。</p>
+<p>向管委會提出公共區域禁菸及共同管道檢查。</p>
+<p>重設檢查清單</p>
+<p>未來住宅的基本生活品質，不應該只以採光、隔音、建築結構及裝潢美觀作為衡量標準，也應該把空氣品質及污染防護列為重要條件。</p>
+<p>一個家庭即使擁有漂亮的裝潢、舒適的家具及昂貴的家電，如果每天仍然必須吸入鄰居排放的二手菸，就不能算是真正健康的居住環境。</p>
+<p><strong>住宅應該是一個能夠讓家人安心呼吸的地方，而不是一個被迫承受鄰居空氣污染的空間。</strong></p>
+<p>真正理想的家居空氣管理，是不必每天聞到菸味、不必隨時開關門窗、不必不斷購買除臭劑，也不必等到空氣污染發生後才開始補救。</p>
+<p>透過適當的氣密、空氣流向控制、過濾及監測，讓住宅本身具有持續維持清淨空氣的能力，才是現代高密度公寓生活值得追求的方向。</p>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="藍芽喇叭.html">Previous: 藍芽喇叭</a></div>
+<div class="next"><a href="定時澆水.html">Next: 定時澆水</a> &gt;&gt;</div>
+</nav>
+<script>
+(function(){
+  function restorePreNewlines(){
+    var nodes=document.querySelectorAll('pre');
+    for(var i=0;i<nodes.length;i++){
+      var pre=nodes[i], html=pre.innerHTML;
+      if(!html) continue;
+      var fixed=html.replace(/<br\s*\/?\s*(?:\s[^>]*)?>/gi,'\n').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+      if(fixed!==html) pre.innerHTML=fixed;
+    }
+  }
+  function run(){
+    restorePreNewlines();
+    if(!window.SyntaxHighlighter) return;
+    try{
+      if(SyntaxHighlighter.config){ SyntaxHighlighter.config.bloggerMode=true; SyntaxHighlighter.config.stripBrs=false; }
+      if(typeof SyntaxHighlighter.all==='function') SyntaxHighlighter.all();
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  else run();
+})();
+</script>
+</div><!-- /tipue_search_content -->
+
+<div class="container">
+  <div class="row pt-3 mx-auto">
+    <p>
+      Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+      All rights reserved |
+      <i class="icon-heart" aria-hidden="true"></i>
+      by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+    </p>
+  </div>
+</div>
+
+</div><!-- /site-wrap -->
+
+<script src="./../static/chimper/js/jquery-migrate-3.0.1.min.js"></script>
+<script src="./../static/chimper/js/jquery-ui.js"></script>
+<script src="./../static/chimper/js/popper.min.js"></script>
+<script src="./../static/chimper/js/bootstrap.min.js"></script>
+<script src="./../static/chimper/js/owl.carousel.min.js"></script>
+<script src="./../static/chimper/js/jquery.stellar.min.js"></script>
+<script src="./../static/chimper/js/jquery.countdown.min.js"></script>
+<script src="./../static/chimper/js/jquery.magnific-popup.min.js"></script>
+<script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
+<script src="./../static/chimper/js/aos.js"></script>
+<script src="./../static/chimper/js/main.js"></script>
+</body>
+</html>
