@@ -11,6 +11,7 @@ use std::path::Path;
 pub struct Page {
     pub title: String,
     pub filename: String,
+    pub id: String,
     pub level: usize,
     pub body: String,
     pub index: usize,
@@ -76,77 +77,184 @@ pub fn file_get_contents(path: &Path) -> Result<String, Box<dyn Error>> {
     Ok(fs::read_to_string(path)?)
 }
 
-/// 解析 content.htm；重複標題：第一個原名，其後 -1, -2...
+/// 確保每個 H1/H2/H3 都有全站唯一且永久保存的 h000001 型 ID。
+/// next_id 存在 config/heading_id_counter.txt，刪除標題也不會回收編號。
+pub fn ensure_heading_ids(input: &str, counter_path: &Path) -> Result<String, Box<dyn Error>> {
+    let open_re = Regex::new(r"(?is)<h([1-3])\b([^>]*)>")?;
+    let id_re = Regex::new(r#"(?i)\bid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))"#)?;
+    let valid_re = Regex::new(r"^h[0-9]{6,}$")?;
+
+    let mut next_id = fs::read_to_string(counter_path)
+        .ok()
+        .and_then(|s| s.trim().parse::<u64>().ok())
+        .unwrap_or(1);
+
+    // counter 遺失時，從永久登記檔恢復最大流水號（包含已刪除 ID）。
+    let registry_path = counter_path.with_file_name("heading_ids.json");
+    if let Ok(raw) = fs::read_to_string(registry_path) {
+        if let Ok(value) = serde_json::from_str::<serde_json::Value>(&raw) {
+            if let Some(object) = value.as_object() {
+                for key in object.keys() {
+                    if let Some(n) = key.strip_prefix('h').and_then(|v| v.parse::<u64>().ok()) {
+                        next_id = next_id.max(n.saturating_add(1));
+                    }
+                }
+            }
+        }
+    }
+
+    // 從目前標題 ID 找最大值，避免與既有 ID 衝突。
+    for caps in open_re.captures_iter(input) {
+        let attrs = caps.get(2).map(|m| m.as_str()).unwrap_or_default();
+        if let Some(id_caps) = id_re.captures(attrs) {
+            let value = id_caps.get(1).or_else(|| id_caps.get(2)).or_else(|| id_caps.get(3))
+                .map(|m| m.as_str()).unwrap_or_default();
+            if let Some(n) = value.strip_prefix('h').and_then(|v| v.parse::<u64>().ok()) {
+                next_id = next_id.max(n.saturating_add(1));
+            }
+        }
+    }
+
+    let mut used = std::collections::HashSet::<String>::new();
+    let mut output = String::with_capacity(input.len() + 128);
+    let mut last = 0usize;
+
+    for found in open_re.find_iter(input) {
+        output.push_str(&input[last..found.start()]);
+        let tag = found.as_str();
+        let caps = open_re.captures(tag).ok_or("無法解析標題標籤")?;
+        let attrs = caps.get(2).map(|m| m.as_str()).unwrap_or_default();
+        let existing = id_re.captures(attrs).and_then(|c| {
+            c.get(1).or_else(|| c.get(2)).or_else(|| c.get(3)).map(|m| m.as_str().to_string())
+        });
+
+        let id = match existing.clone() {
+            Some(id) if valid_re.is_match(&id) && !used.contains(&id) => id,
+            _ => {
+                let id = loop {
+                    let candidate = format!("h{:06}", next_id);
+                    next_id = next_id.saturating_add(1);
+                    if !used.contains(&candidate) { break candidate; }
+                };
+                // 移除原本的 id attribute（若有重複或不符合格式），再加入新 ID。
+                let cleaned = id_re.replace_all(attrs, "").into_owned();
+                output.push_str(&format!("<h{}{} id=\"{}\">", &caps[1], cleaned, id));
+                used.insert(id);
+                last = found.end();
+                continue;
+            }
+        };
+        used.insert(id.clone());
+        // 保留原有標籤屬性，只在原有 id 不同時重寫 id。
+        let rewritten_attrs = if id_re.is_match(attrs) {
+            id_re.replace(attrs, format!("id=\"{}\"", id).as_str()).into_owned()
+        } else {
+            format!("{} id=\"{}\"", attrs, id)
+        };
+        output.push_str(&format!("<h{}{}>", &caps[1], rewritten_attrs));
+        last = found.end();
+    }
+    output.push_str(&input[last..]);
+
+    if let Some(parent) = counter_path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(counter_path, next_id.to_string())?;
+    Ok(output)
+}
+
+/// 將 H1/H2/H3 的重複標題直接寫成唯一標題，避免表單標題與原始 HTML 不一致。
+/// 例如 A、A、A_2、A 會成為 A、A_1、A_2、A_3；若 A_2 重複則成為 A_2_1。
+pub fn ensure_unique_heading_titles(input: &str) -> Result<String, Box<dyn Error>> {
+    let heading_re = Regex::new(r"(?is)(<h([1-3])\b[^>]*>)(.*?)(</h[1-3]\s*>)")?;
+    let mut reserved = std::collections::HashSet::<String>::new();
+    for caps in heading_re.captures_iter(input) {
+        let title = strip_tags(caps.get(3).map(|m| m.as_str()).unwrap_or_default())?.trim().to_string();
+        if !title.is_empty() { reserved.insert(title); }
+    }
+    let mut used = std::collections::HashSet::<String>::new();
+    let mut output = String::with_capacity(input.len() + 64);
+    let mut last = 0usize;
+    for found in heading_re.captures_iter(input) {
+        let whole = found.get(0).unwrap();
+        let open = found.get(1).unwrap().as_str();
+        let inner = found.get(3).unwrap().as_str();
+        let close = found.get(4).unwrap().as_str();
+        let title = strip_tags(inner)?.trim().to_string();
+        output.push_str(&input[last..whole.start()]);
+        if title.is_empty() {
+            output.push_str(whole.as_str());
+        } else if used.insert(title.clone()) {
+            output.push_str(whole.as_str());
+        } else {
+            let mut n = 1usize;
+            let unique = loop {
+                let candidate = format!("{}_{}", title, n);
+                if !reserved.contains(&candidate) && used.insert(candidate.clone()) { break candidate; }
+                n += 1;
+            };
+            output.push_str(open);
+            output.push_str(inner);
+            output.push_str(&escape_html(&format!("_{}", unique.strip_prefix(&title).unwrap_or(&unique))));
+            output.push_str(close);
+        }
+        last = whole.end();
+    }
+    output.push_str(&input[last..]);
+    Ok(output)
+}
+
+/// 解析已正規化的 content.htm；ID 取自 heading attribute。
 pub fn parse_pages(input: &str) -> Result<Vec<Page>, Box<dyn Error>> {
     let heading_re = Regex::new(r"(?is)<h([1-3])\b[^>]*>.*?</h[1-3]\s*>")?;
-    let title_re = Regex::new(r"(?is)^<h([1-3])\b[^>]*>(.*?)</h[1-3]\s*>$")?;
+    let title_re = Regex::new(r"(?is)^<h([1-3])\b([^>]*)>(.*?)</h[1-3]\s*>$")?;
+    let id_re = Regex::new(r#"(?i)\bid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))"#)?;
 
-    let mut headings: Vec<(usize, usize, usize, String)> = Vec::new();
+    let mut headings: Vec<(usize, usize, usize, String, String)> = Vec::new();
     for found in heading_re.find_iter(input) {
         let tag = found.as_str();
-        let Some(captures) = title_re.captures(tag) else {
-            continue;
-        };
+        let Some(captures) = title_re.captures(tag) else { continue; };
         let level: usize = captures[1].parse()?;
-        let title = strip_tags(&captures[2])?.trim().to_string();
-        if title.is_empty() {
-            continue;
-        }
-        headings.push((found.start(), found.end(), level, title));
+        let attrs = captures.get(2).map(|m| m.as_str()).unwrap_or_default();
+        let id = id_re.captures(attrs).and_then(|c| {
+            c.get(1).or_else(|| c.get(2)).or_else(|| c.get(3)).map(|m| m.as_str().to_string())
+        }).unwrap_or_default();
+        let title = strip_tags(&captures[3])?.trim().to_string();
+        if title.is_empty() { continue; }
+        headings.push((found.start(), found.end(), level, title, id));
     }
     if headings.is_empty() {
         return Err("content.htm 中找不到 h1、h2 或 h3 標題".into());
     }
 
-    let mut total_counts: HashMap<String, usize> = HashMap::new();
-    for h in &headings {
-        *total_counts.entry(h.3.clone()).or_insert(0) += 1;
-    }
-
-    let mut seen: HashMap<String, usize> = HashMap::new();
     let mut filename_counts: HashMap<String, usize> = HashMap::new();
     let mut pages = Vec::new();
 
     for i in 0..headings.len() {
-        let (_start, end, level, title) = &headings[i];
+        let (_start, end, level, title, id) = &headings[i];
         let body_end = headings.get(i + 1).map(|n| n.0).unwrap_or(input.len());
         let body = input[*end..body_end].to_string();
-
-        let count = seen.entry(title.clone()).or_insert(0);
-        *count += 1;
-        let unique_title = if total_counts.get(title).copied().unwrap_or(0) > 1 {
-            if *count == 1 {
-                title.clone()
-            } else {
-                format!("{}-{}", title, *count - 1)
-            }
-        } else {
-            title.clone()
-        };
-
+        let unique_title = title.clone();
         let base_name = slug_filename(&unique_title);
         let key = base_name.to_lowercase();
         let fc = filename_counts.entry(key).or_insert(0);
         *fc += 1;
-        let filename = if *fc == 1 {
-            format!("{}.html", base_name)
-        } else {
-            format!("{}-{}.html", base_name, fc)
-        };
-
-        pages.push(Page {
-            title: unique_title,
-            filename,
-            level: *level,
-            body,
-            index: i,
-        });
+        let filename = if *fc == 1 { format!("{}.html", base_name) } else { format!("{}-{}.html", base_name, fc) };
+        pages.push(Page { title: unique_title, filename, id: id.clone(), level: *level, body, index: i });
     }
     Ok(pages)
 }
 
 pub fn load_pages(content_path: &Path) -> Result<Vec<Page>, Box<dyn Error>> {
-    parse_pages(&file_get_contents(content_path)?)
+    let source = file_get_contents(content_path)?;
+    let normalized = ensure_unique_heading_titles(&source)?;
+    if normalized != source {
+        // 備份原始內容後再寫回，讓 config/content.htm 與動態編輯標題一致。
+        let backup = content_path.with_extension("htm.bak");
+        let _ = fs::copy(content_path, backup);
+        fs::write(content_path, normalized.as_bytes())?;
+    }
+    parse_pages(&normalized)
 }
 
 /// 修復 <pre> / 程式碼區塊內的換行，讓 ViewPage 的 SyntaxHighlighter 能正確分行。
@@ -303,20 +411,21 @@ pub fn list_files(dir: &Path, extensions: Option<&[&str]>) -> Result<Vec<String>
     Ok(files)
 }
 
-/// 中文保留在 URL 中（與 Python 版相同）
+/// 將標題編碼成可安全放入 URL path segment 的字串。
+///
+/// HTTP Header（例如 Location）只能包含合法的 Header 位元組；直接把中文、
+/// CR/LF 或其他控制字元放進 Location 會造成 InvalidHeaderValue。
+/// 這裡以 UTF-8 位元組做百分比編碼，decode_url() 會還原原始標題。
 pub fn encode_url(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            ' ' => out.push_str("%20"),
-            '#' => out.push_str("%23"),
-            '?' => out.push_str("%3F"),
-            '%' => out.push_str("%25"),
-            '"' => out.push_str("%22"),
-            '<' => out.push_str("%3C"),
-            '>' => out.push_str("%3E"),
-            '\\' => out.push_str("%5C"),
-            _ => out.push(c),
+    for byte in s.as_bytes() {
+        match *byte {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                out.push(*byte as char);
+            }
+            // 保留舊版常見 URL 字元的編碼行為；其他保留字元也編碼，
+            // 避免標題中的斜線、問號等改變 URL 結構。
+            _ => out.push_str(&format!("%{:02X}", byte)),
         }
     }
     out
@@ -350,6 +459,25 @@ pub fn decode_url(s: &str) -> String {
 #[cfg(test)]
 mod preformatted_tests {
     use super::normalize_preformatted_html;
+
+    #[test]
+    fn url_encoding_is_ascii_safe_and_round_trips_chinese_titles() {
+        let title = "老子道德經研究 / A&B? 100%";
+        let encoded = super::encode_url(title);
+        assert!(encoded.is_ascii());
+        assert!(!encoded.contains(' '));
+        assert!(!encoded.contains('/'));
+        assert_eq!(super::decode_url(&encoded), title);
+    }
+
+    #[test]
+    fn url_encoding_escapes_header_control_characters() {
+        let encoded = super::encode_url("title\r\nX-Evil: value");
+        assert!(encoded.is_ascii());
+        assert!(!encoded.contains('\r'));
+        assert!(!encoded.contains('\n'));
+        assert_eq!(super::decode_url(&encoded), "title\r\nX-Evil: value");
+    }
 
     #[test]
     fn converts_legacy_br_inside_pre_to_real_newlines() {

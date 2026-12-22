@@ -23,9 +23,9 @@ pub async fn index(State(state): State<AppState>, headers: HeaderMap) -> impl In
         Ok(pages) if !pages.is_empty() => {
             let (top, bottom) = render_prev_next(0, &pages);
             let body = format!(
-                "{}{}{}{}",
+                r#"<script>async function copyCmsShortUrl(id, button) {{ const url = new URL('/content/s/' + encodeURIComponent(id) + '/', location.origin).href; try {{ await navigator.clipboard.writeText(url); button.textContent='已複製'; }} catch(e) {{ window.prompt('請複製短網址：', url); }} }}</script>{}{}{}{}"#,
                 top,
-                format!("<h1>{}</h1>\n", escape_html(&pages[0].title)),
+                format!("<h1 id=\"{id}\">{title} <button type=\"button\" {disabled} onclick=\"copyCmsShortUrl('{id}', this)\">複製短網址</button></h1>\n", id = escape_html(&pages[0].id), title = escape_html(&pages[0].title), disabled = if pages[0].id.is_empty() { "disabled title=\"請先執行 Convert 建立永久 ID\"" } else { "" }),
                 pages[0].body,
                 bottom
             );
@@ -152,8 +152,8 @@ async fn get_page_inner(
         // 載入編輯器前先修復 pre 內舊 <br>/實體換行，避免存回後仍是一行
         let fixed_body = normalize_preformatted_html(&page.body);
         let editor_content = format!(
-            "<h{}>{}</h{}>\n{}",
-            page.level, page.title, page.level, fixed_body
+            "<h{} id=\"{}\">{}</h{}>\n{}",
+            page.level, escape_html(&page.id), page.title, page.level, fixed_body
         );
         let saved_banner = if show_saved {
             r#"<div class="notice" style="display:block">已成功儲存至 config/content.htm</div>"#
@@ -173,7 +173,9 @@ async fn get_page_inner(
 <p style="margin-top:10px">
 <button type="button" class="btn cms-save-outside" disabled style="opacity:.5;cursor:not-allowed" onclick="return cmsDoSave()">Save</button>
 <a class="btn" style="background:#6c757d" href="/get_page/{enc}">ViewPage</a>
+<button type="button" class="btn" onclick="copyCmsShortUrl('{id}', this)" {copy_disabled}>複製短網址</button>
 </p>
+<script>async function copyCmsShortUrl(id, button) {{ const url = new URL('/content/s/' + encodeURIComponent(id) + '/', location.origin).href; try {{ await navigator.clipboard.writeText(url); button.textContent='已複製'; }} catch(e) {{ window.prompt('請複製短網址：', url); }} }}</script>
 {edit_nav}"#,
             banner = saved_banner,
             ptitle = escape_html(&page.title),
@@ -181,7 +183,9 @@ async fn get_page_inner(
             edit_nav = edit_nav,
             idx = idx,
             content = escape_html(&editor_content),
-            enc = encode_url(&page.title)
+            enc = encode_url(&page.title),
+            id = escape_html(&page.id),
+            copy_disabled = if page.id.is_empty() { "disabled title=\"請先執行 Convert 建立永久 ID\"" } else { "" }
         );
         return Html(render_editor_page(
             &title,
@@ -196,9 +200,15 @@ async fn get_page_inner(
 
     let (top, bottom) = render_prev_next(idx, &pages);
     let body = format!(
-        "{}{}{}{}",
+        r#"<script>
+async function copyCmsShortUrl(id, button) {{
+  const url = new URL('/content/s/' + encodeURIComponent(id) + '/', location.origin).href;
+  try {{ await navigator.clipboard.writeText(url); button.textContent = '已複製'; }}
+  catch (e) {{ window.prompt('請複製短網址：', url); }}
+}}
+</script>{}{}{}{}"#,
         top,
-        format!("<h1>{}</h1>\n", escape_html(&page.title)),
+        format!("<h1 id=\"{id}\">{title} <button type=\"button\" {disabled} onclick=\"copyCmsShortUrl('{id}', this)\">複製短網址</button></h1>\n", id = escape_html(&page.id), title = escape_html(&page.title), disabled = if page.id.is_empty() { "disabled title=\"請先執行 Convert 建立永久 ID\"" } else { "" }),
         page.body,
         bottom
     );
@@ -220,12 +230,15 @@ pub async fn sitemap(State(state): State<AppState>, headers: HeaderMap) -> impl 
     match load_pages(&state.content_path) {
         Ok(pages) => {
             let mut body = String::from("<ul>");
+            body.push_str(r#"<script>async function copyCmsShortUrl(id, button) { const url = new URL('/content/s/' + encodeURIComponent(id) + '/', location.origin).href; try { await navigator.clipboard.writeText(url); button.textContent='已複製'; } catch(e) { window.prompt('請複製短網址：', url); } }</script>"#);
             for page in &pages {
                 body.push_str(&format!(
-                    r#"<li style="margin-left:{}px"><a href="/get_page/{}">{}</a></li>"#,
+                    r#"<li style="margin-left:{}px"><a href="/get_page/{}">{}</a> <button type="button" {} onclick="copyCmsShortUrl('{}', this)">複製短網址</button></li>"#,
                     (page.level.saturating_sub(1)) * 20,
                     encode_url(&page.title),
-                    escape_html(&page.title)
+                    escape_html(&page.title),
+                    if page.id.is_empty() { "disabled title=\"請先執行 Convert\"" } else { "" },
+                    escape_html(&page.id)
                 ));
             }
             body.push_str("</ul>");

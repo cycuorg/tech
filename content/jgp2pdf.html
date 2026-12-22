@@ -199,7 +199,7 @@ pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line 
 </header>
 
 <div id="tipue_search_content">
-<h1>jgp2pdf</h1>
+<h1 id="h000003">jgp2pdf <button type="button" class="copy-short-url" style="font-size:.55em;vertical-align:middle;margin-left:8px;padding:4px 8px;cursor:pointer" onclick="copyShortUrl('h000003', this)">複製短網址</button></h1>
 <nav class="page-navigation" aria-label="Page navigation">
 <div class="previous">&lt;&lt; <a href="Git.html">Previous: Git</a></div>
 <div class="next"><a href="OCR.html">Next: OCR</a> &gt;&gt;</div>
@@ -271,5 +271,18 @@ pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line 
 <script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
 <script src="./../static/chimper/js/aos.js"></script>
 <script src="./../static/chimper/js/main.js"></script>
+<script>
+async function copyShortUrl(id, button) {
+  const url = new URL('s/' + encodeURIComponent(id) + '/', document.baseURI).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    const old = button.textContent;
+    button.textContent = '已複製';
+    setTimeout(() => button.textContent = old || '複製短網址', 1800);
+  } catch (e) {
+    window.prompt('請複製短網址：', url);
+  }
+}
+</script>
 </body>
 </html>

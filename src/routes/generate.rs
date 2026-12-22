@@ -8,7 +8,7 @@ use std::fs;
 
 use crate::auth::{self, is_admin};
 use crate::content::{
-    escape_html, load_pages, normalize_preformatted_html, strip_tags, NavNode, Page, SearchPage,
+    escape_html, ensure_heading_ids, load_pages, normalize_preformatted_html, strip_tags, NavNode, Page, SearchPage,
 };
 use crate::templates::render_public_page;
 use crate::AppState;
@@ -220,6 +220,19 @@ fn html_footer() -> &'static str {
 <script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
 <script src="./../static/chimper/js/aos.js"></script>
 <script src="./../static/chimper/js/main.js"></script>
+<script>
+async function copyShortUrl(id, button) {
+  const url = new URL('s/' + encodeURIComponent(id) + '/', document.baseURI).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    const old = button.textContent;
+    button.textContent = '已複製';
+    setTimeout(() => button.textContent = old || '複製短網址', 1800);
+  } catch (e) {
+    window.prompt('請複製短網址：', url);
+  }
+}
+</script>
 </body>
 </html>
 "#
@@ -341,7 +354,11 @@ fn render_page(index: usize, pages: &[Page], site_title: &str) -> String {
         &navigation_links(pages),
     );
 
-    output.push_str(&format!("<h1>{}</h1>\n", escape_html(&page.title)));
+    output.push_str(&format!(
+        "<h1 id=\"{id}\">{title} <button type=\"button\" class=\"copy-short-url\" style=\"font-size:.55em;vertical-align:middle;margin-left:8px;padding:4px 8px;cursor:pointer\" onclick=\"copyShortUrl('{id}', this)\">複製短網址</button></h1>\n",
+        id = escape_html(&page.id),
+        title = escape_html(&page.title),
+    ));
 
     output.push_str(&render_previous_next(index, pages));
     // 靜態頁同樣還原 pre 內 <br>/CR，否則 SyntaxHighlighter 會整段變一行
@@ -389,9 +406,10 @@ fn render_sitemap_nodes(nodes: &[NavNode], pages: &[Page], output: &mut String) 
         let page = &pages[node.page_index];
         output.push_str("<li>");
         output.push_str(&format!(
-            "<a href=\"{}\">{}</a>",
+            "<a href=\"{}\">{}</a> <button type=\"button\" style=\"font-size:.8em;margin-left:6px\" onclick=\"copyShortUrl('{}', this)\">複製短網址</button>",
             escape_html(&page.filename),
-            escape_html(&page.title)
+            escape_html(&page.title),
+            escape_html(&page.id)
         ));
         if !node.children.is_empty() {
             output.push_str("\n<ul>\n");
@@ -423,6 +441,15 @@ fn render_sitemap(pages: &[Page], site_title: &str) -> String {
 fn do_generate(state: &AppState, site_title: &str) -> Result<String, Box<dyn Error>> {
     println!("讀取：{}", state.content_path.display());
 
+    // 首次轉換時為每個 H1/H2/H3 配發永久流水號 ID，並寫回原始 content.htm。
+    // counter 檔案不隨文章刪除而重設，因此舊 ID 永不回收。
+    let source = fs::read_to_string(&state.content_path)?;
+    let counter_path = state.content_path.parent().unwrap_or(&state.base_dir)
+        .join("heading_id_counter.txt");
+    let identified = ensure_heading_ids(&source, &counter_path)?;
+    if identified != source {
+        fs::write(&state.content_path, identified.as_bytes())?;
+    }
     let pages = load_pages(&state.content_path)?;
 
     if pages.is_empty() {
@@ -457,6 +484,76 @@ fn do_generate(state: &AppState, site_title: &str) -> Result<String, Box<dyn Err
     fs::write(output_dir.join("sitemap.html"), render_sitemap(&pages, site_title))?;
 
     log.push_str("產生：sitemap.html\n");
+
+    // 每個標題都有獨立短網址：content/s/{id}/ -> content/{filename}#{id}
+    let short_root = output_dir.join("s");
+    fs::create_dir_all(&short_root)?;
+    let mut short_map = serde_json::Map::new();
+    for page in &pages {
+        let short_dir = short_root.join(&page.id);
+        fs::create_dir_all(&short_dir)?;
+        let target = format!("../../{}#{}", page.filename, page.id);
+        let target_attr = escape_html(&target);
+        let redirect = format!(r#"<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0;url={target}">
+<link rel="canonical" href="{target}">
+<title>前往：{title}</title>
+<script>location.replace({target_js});</script>
+</head><body><p>正在前往：<a href="{target}">{title}</a></p></body></html>"#,
+            target = target_attr,
+            target_js = serde_json::to_string(&target)?,
+            title = escape_html(&page.title),
+        );
+        fs::write(short_dir.join("index.html"), redirect)?;
+        short_map.insert(page.id.clone(), serde_json::json!({
+            "title": page.title,
+            "file": page.filename,
+            "target": format!("{}#{}", page.filename, page.id),
+            "status": "active"
+        }));
+    }
+    // 永久登記所有曾經出現過的 ID；已刪除標題保留短網址，顯示已刪除訊息。
+    let registry_path = state.content_path.parent().unwrap_or(&state.base_dir)
+        .join("heading_ids.json");
+    let mut registry: serde_json::Map<String, serde_json::Value> = fs::read_to_string(&registry_path)
+        .ok()
+        .and_then(|raw| serde_json::from_str::<serde_json::Value>(&raw).ok())
+        .and_then(|v| v.as_object().cloned())
+        .unwrap_or_default();
+    let active_ids: std::collections::HashSet<String> = pages.iter().map(|p| p.id.clone()).collect();
+    for page in &pages {
+        registry.insert(page.id.clone(), serde_json::json!({
+            "title": page.title,
+            "file": page.filename,
+            "status": "active"
+        }));
+    }
+    for (id, record) in registry.iter_mut() {
+        let safe_id = id.strip_prefix('h')
+            .map(|digits| digits.len() >= 6 && digits.chars().all(|c| c.is_ascii_digit()))
+            .unwrap_or(false);
+        if safe_id && !active_ids.contains(id) {
+            let old_title = record.get("title").and_then(|v| v.as_str())
+                .unwrap_or("已刪除的內容").to_string();
+            *record = serde_json::json!({"title": old_title, "status": "deleted"});
+            let short_dir = short_root.join(id);
+            fs::create_dir_all(&short_dir)?;
+            let deleted_html = format!(r#"<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>內容已刪除</title></head><body><main style="font-family:sans-serif;max-width:680px;margin:12vh auto;padding:24px">
+<h1>此內容已不存在</h1><p>「{title}」可能已被刪除或移除。</p><p>此短網址仍予以保留，不會重新分配給其他內容。</p>
+<a href="../../index.html">返回首頁</a></main></body></html>"#,
+                title = escape_html(&old_title));
+            fs::write(short_dir.join("index.html"), deleted_html)?;
+            short_map.insert(id.clone(), serde_json::json!({"title": old_title, "status": "deleted"}));
+        }
+    }
+    if let Some(parent) = registry_path.parent() { fs::create_dir_all(parent)?; }
+    fs::write(&registry_path, serde_json::to_vec_pretty(&registry)?)?;
+    fs::write(output_dir.join("short_urls.json"), serde_json::to_vec_pretty(&short_map)?)?;
+    log.push_str(&format!("產生：短網址 {} 筆（s/ID/）、short_urls.json 及永久 ID 登記檔\n", short_map.len()));
 
     let search_json = serde_json::to_string(&search_pages)?;
 

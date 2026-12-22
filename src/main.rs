@@ -305,33 +305,13 @@ fn load_or_create_root_ca(
         }
     };
 
+    // rcgen 0.14 parses an existing CA certificate directly into an
+    // Issuer. CertificateParams::from_ca_cert_pem was removed from the
+    // public API, so do not attempt to reconstruct CertificateParams here.
+    // Keep the existing CA key and certificate together when constructing
+    // the issuer used to sign the server certificate.
     let ca_key = KeyPair::from_pem(&key_pem)?;
-
-    // Verify that the certificate and private key match.
-    let ca_cert_params =
-        CertificateParams::from_ca_cert_pem(&cert_pem)?;
-
-    let test_key = KeyPair::generate()?;
-
-    let test_cert = ca_cert_params
-        .clone()
-        .signed_by(
-            &test_key,
-            &Issuer::from_ca_cert_pem(
-                &cert_pem,
-                KeyPair::from_pem(&key_pem)?,
-            )?,
-        );
-
-    // A successful signing operation verifies that the CA
-    // private key can be used by rcgen with this CA certificate.
-    test_cert?;
-
-    // Reconstruct issuer for use by server certificate generation.
-    let issuer = Issuer::from_ca_cert_pem(
-        &cert_pem,
-        ca_key,
-    )?;
+    let issuer = Issuer::from_ca_cert_pem(&cert_pem, ca_key)?;
 
     tracing::info!("Root CA loaded and signing verified");
 

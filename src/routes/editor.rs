@@ -7,6 +7,7 @@ use axum::{
 };
 use serde::Deserialize;
 use std::fs;
+use regex::Regex;
 
 use crate::auth::{self, is_admin};
 use crate::content::{
@@ -60,6 +61,27 @@ fn write_content_htm(path: &std::path::Path, data: &str) -> Result<(), String> {
         return Err("write reported ok but file size is 0".into());
     }
     Ok(())
+}
+
+/// 單頁編輯時，無論 TinyMCE 是否保留 attribute，都強制保留該頁原有的永久 ID。
+fn preserve_heading_id(html: &str, id: &str) -> String {
+    if id.is_empty() { return html.to_string(); }
+    let heading_re = Regex::new(r"(?is)<h([1-3])\b([^>]*)>").expect("heading regex");
+    let id_re = Regex::new(r#"(?i)\bid\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)"#).expect("id regex");
+    if let Some(found) = heading_re.find(html) {
+        let tag = found.as_str();
+        if let Some(caps) = heading_re.captures(tag) {
+            let attrs = caps.get(2).map(|m| m.as_str()).unwrap_or_default();
+            let attrs = if id_re.is_match(attrs) {
+                id_re.replace(attrs, format!("id=\"{}\"", id).as_str()).into_owned()
+            } else {
+                format!("{} id=\"{}\"", attrs, id)
+            };
+            let replacement = format!("<h{}{}>", &caps[1], attrs);
+            return format!("{}{}{}", &html[..found.start()], replacement, &html[found.end()..]);
+        }
+    }
+    html.to_string()
 }
 
 pub async fn edit_all(
@@ -185,6 +207,7 @@ pub async fn save_single_page(
                 .replace("// <![CDATA[", "")
                 .replace("// ]]>", "");
             let chunk = normalize_preformatted_html(&chunk);
+            let chunk = preserve_heading_id(&chunk, &pages[form.page_order].id);
             new_content.push_str(&chunk);
             if !chunk.ends_with('\n') {
                 new_content.push('\n');
@@ -193,8 +216,9 @@ pub async fn save_single_page(
             // 其他頁一併修復 pre，避免舊 <br> 殘留
             let body = normalize_preformatted_html(&page.body);
             new_content.push_str(&format!(
-                "<h{lvl}>{title}</h{lvl}>\n{body}",
+                "<h{lvl} id=\"{id}\">{title}</h{lvl}>\n{body}",
                 lvl = page.level,
+                id = page.id,
                 title = page.title,
                 body = body
             ));
@@ -209,11 +233,19 @@ pub async fn save_single_page(
             // 存完導回該頁編輯模式，並帶 saved=1
             let title = &pages[form.page_order].title;
             let loc = format!("/get_page/{}/1?saved=1", encode_url(title));
-            Response::builder()
+            // Location 必須是合法 Header 值；encode_url 已將中文及控制字元
+            // 百分比編碼。即使未來有其他異常，也不可讓 Tokio worker 因 unwrap panic。
+            match Response::builder()
                 .status(StatusCode::FOUND)
                 .header(header::LOCATION, loc)
                 .body(axum::body::Body::empty())
-                .unwrap()
+            {
+                Ok(response) => response,
+                Err(error) => {
+                    eprintln!("[cms-rust] failed to build editor redirect response: {error}");
+                    StatusCode::INTERNAL_SERVER_ERROR.into_response()
+                }
+            }
         }
         Err(e) => Html(render_simple_message(
             &auth::load_sitetitle(&state.base_dir),
