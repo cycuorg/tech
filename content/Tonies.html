@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="head" content="H1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Tonies</title>
+
+<link rel="stylesheet" href="./../static/chimper/fonts/icomoon/style.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/magnific-popup.css">
+<link rel="stylesheet" href="./../static/chimper/css/jquery-ui.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.carousel.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.theme.default.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap-datepicker.css">
+<link rel="stylesheet" href="./../static/chimper/fonts/flaticon/font/flaticon.css">
+<link rel="stylesheet" href="./../static/chimper/css/aos.css">
+<link rel="stylesheet" href="./../static/chimper/css/style.css">
+<link rel="shortcut icon" href="./../static/favicons.png">
+
+<style type="text/css">
+.site-section { background-color: #FFFF; padding: 40px 40px; }
+body > div > div.dropdown.open { display: block; }
+img.add_border { border: 3px solid blue; }
+
+.page-navigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 20px;
+    margin: 24px 0;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.page-navigation .previous {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-right: auto;
+    text-align: left;
+}
+
+.page-navigation .next {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-left: auto;
+    text-align: right;
+}
+
+.page-navigation a {
+    display: inline-block;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.page-navigation a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script src="./../static/chimper/js/jquery-3.3.1.min.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/normalize.min.css">
+<script src="./../static/tipuesearch/tipuesearch_set.js"></script>
+<script src="tipuesearch_content.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/tipuesearch.css">
+<script src="./../static/tipuesearch/tipuesearch.js"></script>
+
+<script>
+function doSearch() {
+    if (window.jQuery && jQuery.fn.tipuesearch) {
+        jQuery('#tipue_search_input').tipuesearch({
+            newWindow: true,
+            minimumLength: 2,
+            wholeWords: false
+        });
+    }
+}
+
+if (window.jQuery) {
+    jQuery(document).ready(doSearch);
+}
+</script>
+
+<script type="text/javascript" src="./../static/syntaxhighlighter/shCore.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushBash.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDiff.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJScript.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJava.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPython.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushSql.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushHaxe.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushXml.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPhp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPowerShell.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushLua.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushMojo.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushWbt.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCpp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCss.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCSharp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDart.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushRust.js"></script>
+<link type="text/css" rel="stylesheet" href="./../static/syntaxhighlighter/css/shCoreDefault.css">
+<style>
+pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line {
+  white-space: pre !important; word-wrap: normal !important; word-break: normal !important;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="site-wrap">
+
+<div class="site-mobile-menu">
+  <div class="site-mobile-menu-header">
+    <div class="site-mobile-menu-close mt-3">
+      <span class="icon-close2 js-menu-toggle"></span>
+    </div>
+  </div>
+  <div class="site-mobile-menu-body"></div>
+</div>
+
+<header class="site-navbar py-4 bg-white" role="banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <h1>Tech</h1>
+
+      <div class="pl-4">
+        <form action="#" onsubmit="return false;">
+          <input type="text"
+                 placeholder="Search"
+                 name="q"
+                 id="tipue_search_input"
+                 pattern=".{2,}"
+                 title="At least 2 characters">
+        </form>
+      </div>
+
+      <div class="col-12 col-md-10 d-none d-xl-block">
+        <nav class="site-navigation position-relative text-right" role="navigation">
+          <ul class="site-menu js-clone-nav mr-auto d-none d-lg-block">
+<li class="active has-children">
+<a href="index.html">Home</a>
+<ul class="dropdown">
+<li><a href="sitemap.html">SMap</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="About.html">About</a><ul class="dropdown">
+<li><a href="Git.html">Git</a></li>
+<li><a href="jgp2pdf.html">jgp2pdf</a></li>
+<li><a href="OCR.html">OCR</a></li>
+<li><a href="math_eq.html">math_eq</a></li>
+<li><a href="Podcast.html">Podcast</a></li>
+<li><a href="Tonies.html">Tonies</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="啟動.html">啟動</a><ul class="dropdown">
+<li><a href="轉檔.html">轉檔</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="代理.html">代理</a><ul class="dropdown">
+<li><a href="Openworker.html">Openworker</a></li>
+<li><a href="Kozuchi.html">Kozuchi</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="音訊.html">音訊</a><ul class="dropdown">
+<li><a href="flac_mp3_player.html">flac_mp3_player</a></li>
+<li><a href="cd2flac.html">cd2flac</a></li>
+<li><a href="txt2mp3.html">txt2mp3</a></li>
+<li><a href="藍芽喇叭.html">藍芽喇叭</a></li>
+</ul>
+</li>
+<li><a href="二手煙害.html">二手煙害</a></li>
+<li><a href="定時澆水.html">定時澆水</a></li>
+<li><a href="無鉛汽油.html">無鉛汽油</a></li>
+<li class="has-children"><a href="航太.html">航太</a><ul class="dropdown">
+<li><a href="BlueOrigin.html">BlueOrigin</a></li>
+<li><a href="小行星.html">小行星</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+
+      <div class="d-inline-block d-xl-none ml-md-0 mr-auto py-3"
+           style="position: relative; top: 3px;">
+        <a href="#" class="site-menu-toggle js-menu-toggle text-black">
+          <span class="icon-menu h3"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="tipue_search_content">
+<h1>Tonies</h1>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="Podcast.html">Previous: Podcast</a></div>
+<div class="next"><a href="啟動.html">Next: 啟動</a> &gt;&gt;</div>
+</nav>
+
+<p>Tonies 玩具套件的的核心運作原理是「<strong>磁鐵負責物理固定，內建的 NFC 晶片負責無線辨識並觸發音訊播放</strong>」。</p>
+<p>每隻 Tonie 小玩偶與 Toniebox 音樂基座之間的互動分為以下四個步驟：</p>
+<ol>
+<li>磁力吸附與對位</li>
+</ol>
+<p>• 磁鐵功能。 玩偶底部與 Toniebox 頂部皆內嵌磁鐵。磁鐵本身不傳輸聲音，主要功能是讓幼兒能輕鬆將玩偶吸附在基座中央，確保感應晶片精準對齊，且不易在搖晃或移動中掉落。</p>
+<ol start="2">
+<li>NFC 晶片無線辨識</li>
+</ol>
+<p>• 專屬識別碼。 每隻玩偶內部都藏有一枚被動式 NFC（近場通訊）晶片，裡面燒錄了一組獨一無二的識別碼（UID）。</p>
+<p>• 近距離感應。 當玩偶放上基座時，Toniebox 頂部內建的 RFID 讀卡器會透過無線電波讀取這組識別碼，確認放上去的是哪一個角色。</p>
+<ol start="3">
+<li>雲端下載與本機快取</li>
+</ol>
+<p>• 首次連線下載。 音檔其實並不是儲存在小玩偶裡面。當全新的玩偶第一次放上基座時，Toniebox 會透過 Wi-Fi 連上 tonies 官方雲端伺服器，核對識別碼並將對應的故事或音樂下載到基座內建的 8GB 記憶體中（下載時基座 LED 燈會閃爍藍光）。</p>
+<p>• 離線隨時播放。 下載完成後（燈號轉為綠燈），音檔就會永久快取在主機內。之後再放上同一隻玩偶時，基座讀取到晶片 ID 就會直接從本機記憶體播放，完全不需要網路也能使用。 </p>
+<ol start="4">
+<li>體感與物理互動控制</li>
+</ol>
+<p>• 拿取即暫停。 只要把玩偶從磁吸底座上拿開，NFC 感應中斷，音訊就會立刻暫停；重新放回則會從中斷處繼續播放。</p>
+<p>• 直覺操作。 播放期間，捏住基座上的大、小耳朵可調整音量，輕拍基座側面能切換上一首或下一首曲目，傾斜機身則可快轉或倒退。</p>
+<hr>
+<h4><strong>Tonies 磁性玩偶音樂播放器的運作原理與 DIY 製作完整指南</strong></h4>
+<p>Tonies 的產品設計相當有意思：不需要操作手機、平板或複雜的按鈕，只要把一個帶有特定識別資訊的小玩偶放到音樂基座上，就能自動播放對應的故事、音樂或語音內容。</p>
+<p>這套設計其實很適合自行製作。若把它拆解成工程問題，主要涉及五個技術：</p>
+<ol>
+<li><strong>RFID/NFC 無線識別</strong>：辨認放上去的是哪一個玩偶。</li>
+<li><strong>磁鐵與磁性感測</strong>：協助玩偶定位、固定，並可能參與放置狀態偵測。</li>
+<li><strong>微控制器</strong>：讀取玩偶識別碼，控制播放流程。</li>
+<li><strong>數位音訊系統</strong>：讀取記憶卡中的 MP3、WAV 或其他音訊。</li>
+<li><strong>喇叭與電源管理</strong>：輸出聲音，並提供穩定、安全的供電。</li>
+</ol>
+<p>重要觀念：</p>
+<p><strong>Tonies 並不是單純利用磁鐵來辨認玩偶。真正值得 DIY 仿製的是「磁性定位＋RFID 身分識別＋音訊播放」這個組合。</strong></p>
+<p>磁鐵可以讓玩偶穩定地放在基座上，但磁鐵本身並不能告訴播放器目前放上去的是哪一個角色。這個工作應該交給 RFID 標籤與讀取器。</p>
+<h4><strong>一、Tonies 究竟是如何辨認玩偶的？</strong></h4>
+<p>根據 Tonie 玩偶的拆解研究，這套系統有一個值得注意的細節：<strong>磁鐵與 RFID 晶片是分開安裝的。</strong></p>
+<h4><strong>1. 玩偶內部的構造</strong></h4>
+<p>研究拆解資料顯示，部分 Tonie 玩偶的內部有兩個不同位置：</p>
+<table border="1">
+<thead>
+<tr>
+<th>零件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底部小磁鐵</td>
+<td>吸附在播放器頂部，避免玩偶掉落</td>
+</tr>
+<tr>
+<td>RFID 晶片</td>
+<td>提供每個玩偶獨一無二的識別碼</td>
+</tr>
+<tr>
+<td>玩偶外殼</td>
+<td>保護內部元件，提供造型</td>
+</tr>
+</tbody>
+</table>
+<p> Tonie 採用的晶片：</p>
+<p>重要技術資料</p>
+<ul>
+<li>晶片：NXP ICODE SLIX-L</li>
+<li>工作頻率：13.56 MHz</li>
+<li>通訊標準：ISO 15693</li>
+<li>UID：8 bytes</li>
+<li>記憶體：32 bytes</li>
+<li>晶片位置：與底部磁鐵分開，約高出 20 mm。</li>
+</ul>
+<p>這裡有一個 DIY 製作時很容易犯的錯誤：</p>
+<p><strong>一般常見的 RC522 RFID 讀取器並不適合直接讀取這種 ISO 15693 標籤。</strong></p>
+<p>RC522 通常用於 ISO 14443A / MIFARE 標籤，與上述 ISO 15693 並不相容。</p>
+<p>所以，如果希望自己的 DIY 裝置能夠使用類似 Tonie 的識別技術，<strong>必須選擇支援 ISO 15693 的 RFID 讀取器</strong>。</p>
+<h4><strong>2. 放上玩偶後，播放器發生什麼事情？</strong></h4>
+<p>整個動作可以理解成以下流程：</p>
+<p><strong>步驟 1：放置玩偶</strong></p>
+<p>磁鐵讓玩偶固定在播放器上。</p>
+<p><strong>步驟 2：RFID 讀取器啟動</strong></p>
+<p>讀取 13.56 MHz RFID 標籤的 UID。</p>
+<p><strong>步驟 3：微控制器比對識別碼</strong></p>
+<p>例如 UID A 對應故事 001，UID B 對應歌曲 002。</p>
+<p><strong>步驟 4：讀取音訊檔案</strong></p>
+<p>從 microSD 或內部儲存裝置讀取對應的 MP3。</p>
+<p><strong>步驟 5：播放聲音</strong></p>
+<p>玩偶移開時停止或暫停，重新放上時繼續播放。</p>
+<p>這種設計的優點是：<strong>玩偶本身不需要電池，也不需要電子電路板，只要一個 RFID 標籤與磁鐵即可</strong>。</p>
+<p>Tonies 官方也說明，玩偶放上播放器會啟動故事，移開後會暫停，重新放上則可繼續播放。</p>
+<h4><strong>二、DIY 製作時，採用什麼架構？</strong></h4>
+<p>建議不要一開始就複製 Toniebox 的完整硬體，而是先製作一個功能相同、但結構簡化的版本。</p>
+<p>目標是：</p>
+<ul>
+<li>放置玩偶，自動播放指定音樂。</li>
+<li>拿走玩偶，自動暫停。</li>
+<li>更換玩偶，自動切換音樂。</li>
+<li>每個玩偶可以對應一個故事、一張專輯或一組音樂。</li>
+<li>不必連接網路。</li>
+<li>可以自行新增音樂和玩偶。</li>
+<li>以 USB 充電或電池供電。</li>
+</ul>
+<h4><strong>建議的硬體架構</strong></h4>
+<h4><strong>DIY RFID 音樂基座</strong></h4>
+<p><strong>磁性玩偶</strong></p>
+<p>磁鐵＋ISO 15693 RFID 標籤</p>
+<p><strong>PN5180 RFID 讀取模組</strong></p>
+<p>13.56 MHz / ISO 15693</p>
+<p><strong>ESP32 微控制器</strong></p>
+<p>識別 UID、控制播放、判斷玩偶是否移除</p>
+<p><strong>DFPlayer Mini 或 I2S 音訊模組</strong></p>
+<p>讀取 microSD 音訊檔案</p>
+<p><strong>功率放大器＋喇叭</strong></p>
+<p>輸出音樂及故事</p>
+<p>其中最重要的是兩個核心零件：</p>
+<ol>
+<li><strong>ESP32：負責整個系統的邏輯控制</strong>。</li>
+<li><strong>PN5180：負責讀取 ISO 15693 RFID 標籤</strong>。</li>
+</ol>
+<p>如果未來希望讓 DIY 玩偶與真正的 Toniebox 在 RFID 技術層面相容，這個方向比使用 RC522 更適合。不過，真正的 Toniebox 還有其內容授權、帳戶與音訊下載機制，並非讀到相同晶片就能直接播放所有官方內容。</p>
+<h4><strong>三、需要購買哪些硬體？</strong></h4>
+<p>以下以一台可以實際製作的原型機為目標。</p>
+<h4><strong>1. 主要電子零件</strong></h4>
+<p>建議採購規格:</p>
+<p><strong>① ESP32-S3 DevKit</strong></p>
+<p>核心控制器</p>
+<ul>
+<li>
+<p>Wi-Fi、Bluetooth、SPI、UART。</p>
+</li>
+<li>
+<p>控制 RFID、音訊與按鈕。</p>
+</li>
+<li>
+<p>建議 8 MB Flash 以上，最好有 PSRAM。</p>
+</li>
+</ul>
+<p><strong>② PN5180 RFID Reader</strong></p>
+<p>最重要的識別零件</p>
+<ul>
+<li>
+<p>支援 ISO 15693。</p>
+</li>
+<li>
+<p>可讀取 ICODE SLIX 系列標籤。</p>
+</li>
+<li>
+<p>建議購買已附天線的模組。</p>
+</li>
+</ul>
+<p><strong>③ ISO 15693 RFID 標籤</strong></p>
+<ul>
+<li>
+<p>NXP ICODE SLIX-L 或 SLIX2。</p>
+</li>
+<li>
+<p>13.56 MHz。</p>
+</li>
+<li>
+<p>每個玩偶使用一個標籤。</p>
+</li>
+<li>
+<p>建議先買 10 個測試。</p>
+</li>
+</ul>
+<p><strong>④ DFPlayer Mini</strong></p>
+<ul>
+<li>
+<p>可讀取 microSD 音樂檔案。</p>
+</li>
+<li>
+<p>UART 序列埠控制。</p>
+</li>
+<li>
+<p>內建小功率音訊放大器。</p>
+</li>
+</ul>
+<p><strong>⑤ 喇叭</strong></p>
+<ul>
+<li>
+<p>4 Ω、3 W 小型全音域喇叭。</p>
+</li>
+<li>
+<p>建議直徑 40～60 mm。</p>
+</li>
+</ul>
+<p><strong>⑥ 釹磁鐵</strong></p>
+<ul>
+<li>
+<p>圓形磁鐵。</p>
+</li>
+<li>
+<p>可先測試 8～12 mm 直徑。</p>
+</li>
+<li>
+<p>厚度約 2～3 mm。</p>
+</li>
+</ul>
+<p><strong>⑦ microSD 記憶卡</strong></p>
+<ul>
+<li>
+<p>建議 16 GB 或 32 GB。</p>
+</li>
+<li>
+<p>FAT32 格式。</p>
+</li>
+<li>
+<p>儲存 MP3 故事及音樂。</p>
+</li>
+</ul>
+<p><strong>⑧ 電源系統</strong></p>
+<ul>
+<li>
+<p>5 V USB-C 供電。</p>
+</li>
+<li>
+<p>或使用有保護電路的鋰電池與充電管理模組。</p>
+</li>
+<li>
+<p>需要穩壓及足夠的瞬間電流。</p>
+</li>
+</ul>
+<p>另外需要：</p>
+<ul>
+<li>麵包板或洞洞板。</li>
+<li>杜邦線。</li>
+<li>電源開關。</li>
+<li>播放／暫停按鈕。</li>
+<li>音量調整旋鈕（可選）。</li>
+<li>3D 列印外殼。</li>
+<li>螺絲、固定座及絕緣材料。</li>
+</ul>
+<h4><strong>2. 為什麼不建議使用一般 RC522？</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>項目</th>
+<th>RC522</th>
+<th>PN5180</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>頻率</td>
+<td>13.56 MHz</td>
+<td>13.56 MHz</td>
+</tr>
+<tr>
+<td>ISO 14443A</td>
+<td>支援</td>
+<td>支援</td>
+</tr>
+<tr>
+<td>ISO 15693</td>
+<td>不支援</td>
+<td>支援</td>
+</tr>
+<tr>
+<td>ICODE SLIX</td>
+<td>不適合</td>
+<td>適合</td>
+</tr>
+<tr>
+<td>Tonie 類型標籤</td>
+<td>不適合</td>
+<td>適合</td>
+</tr>
+<tr>
+<td>DIY 難度</td>
+<td>較低</td>
+<td>中等</td>
+</tr>
+</tbody>
+</table>
+<p>如果只是要做一般 RFID 音樂播放器，RC522 已經很足夠。相關的 ESP32、RC522、DFPlayer Mini 組合也有不少現成實作。</p>
+<p>但若希望製作的是比較接近 Tonies 的系統，應該選 PN5180。</p>
+<h4><strong>四、硬體接線詳細方法</strong></h4>
+<p>以下採用：</p>
+<ul>
+<li>ESP32-S3</li>
+<li>PN5180</li>
+<li>DFPlayer Mini</li>
+<li>4 Ω / 3 W 喇叭</li>
+</ul>
+<h4><strong>1. PN5180 與 ESP32 接線</strong></h4>
+<p>PN5180 模組一般使用 SPI 介面，另有 BUSY、RST 等控制訊號。</p>
+<table border="1">
+<thead>
+<tr>
+<th>PN5180</th>
+<th>ESP32-S3</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.3V</td>
+<td>3.3V</td>
+<td>電源</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>接地</td>
+</tr>
+<tr>
+<td>SCK</td>
+<td>GPIO 12</td>
+<td>SPI 時鐘</td>
+</tr>
+<tr>
+<td>MISO</td>
+<td>GPIO 13</td>
+<td>資料輸入</td>
+</tr>
+<tr>
+<td>MOSI</td>
+<td>GPIO 11</td>
+<td>資料輸出</td>
+</tr>
+<tr>
+<td>NSS / CS</td>
+<td>GPIO 10</td>
+<td>晶片選擇</td>
+</tr>
+<tr>
+<td>BUSY</td>
+<td>GPIO 9</td>
+<td>忙碌訊號</td>
+</tr>
+<tr>
+<td>RST</td>
+<td>GPIO 8</td>
+<td>重設</td>
+</tr>
+</tbody>
+</table>
+<p>這是一組建議 GPIO 配置，實際要依 ESP32-S3 開發板及 PN5180 模組腳位定義調整。</p>
+<p>注意：</p>
+<ul>
+<li>PN5180 是 3.3 V 邏輯系統。</li>
+<li>不要將一般 5 V 訊號直接接到其輸入腳位。</li>
+<li>部分 PN5180 模組另有 IRQ 或其他控制腳位，依模組電路圖處理。</li>
+<li>天線必須使用適當的 13.56 MHz 設計。</li>
+</ul>
+<h4><strong>2. DFPlayer Mini 與 ESP32 接線</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>DFPlayer</th>
+<th>ESP32-S3</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>5V</td>
+<td>電源</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>共地</td>
+</tr>
+<tr>
+<td>TX</td>
+<td>GPIO 16</td>
+<td>ESP32 UART RX</td>
+</tr>
+<tr>
+<td>RX</td>
+<td>GPIO 17 經 1 kΩ 電阻</td>
+<td>ESP32 UART TX</td>
+</tr>
+<tr>
+<td>SPK1</td>
+<td>喇叭一端</td>
+<td>音訊輸出</td>
+</tr>
+<tr>
+<td>SPK2</td>
+<td>喇叭另一端</td>
+<td>音訊輸出</td>
+</tr>
+</tbody>
+</table>
+<p>DFPlayer Mini 的 SPK1、SPK2 是橋接式喇叭輸出，不可將其中一端直接接到 GND。</p>
+<p>如果想要更好的音質，可以改成：</p>
+<p>ESP32-S3 → I2S DAC → PAM8403 或其他適合的功率放大器 → 喇叭。</p>
+<p>不過第一版先使用 DFPlayer Mini 即可。</p>
+<h4><strong>3. 電源配置</strong></h4>
+<p>建議將系統分為兩個電源區域：</p>
+<ul>
+<li>5 V：DFPlayer 與音訊放大器。</li>
+<li>3.3 V：ESP32 與 PN5180（依模組規格供電）。</li>
+</ul>
+<p>所有模組必須共地。</p>
+<p>電源設計時，建議在 DFPlayer 及放大器附近配置適當的去耦電容，避免播放音樂時的瞬間電流造成 ESP32 重開機。</p>
+<p>如果採用鋰電池，請使用具備過充、過放及短路保護的電池管理方案，不要將裸電池直接接到 5 V 電源腳位。</p>
+<h4><strong>五、玩偶的製作方法：磁鐵＋RFID 標籤</strong></h4>
+<p>這是整個專案最有趣的部分。</p>
+<h4><strong>1. 玩偶內部結構</strong></h4>
+<p>建議不要將磁鐵與 RFID 標籤直接重疊。</p>
+<p>可以採用以下結構：</p>
+<h4><strong>玩偶剖面設計示意</strong></h4>
+<p>示意圖非實際比例。RFID 標籤的位置必須配合基座天線實測，並非固定要求高於磁鐵某一距離。</p>
+<p>建議製作步驟：</p>
+<ol>
+<li>使用 3D 列印製作玩偶底座。</li>
+<li>在底座預留磁鐵安裝槽。</li>
+<li>在玩偶內部另一個位置安裝 ISO 15693 標籤。</li>
+<li>以塑膠或木材封裝。</li>
+<li>將磁鐵固定於底部。</li>
+<li>確認 RFID 標籤與基座天線之間沒有金屬隔板。</li>
+<li>反覆測試讀取距離及定位效果。</li>
+</ol>
+<p>磁鐵可以先用 10 mm × 3 mm 的釹磁鐵作為試驗規格，但吸力要依玩偶重量與外殼厚度調整。</p>
+<p>特別提醒：強力釹磁鐵對兒童有吞食危險，必須完全封裝、不能輕易拆出。若是幼兒使用，還要考慮玩偶外殼的耐摔、耐咬與小零件安全。</p>
+<h4><strong>2. 基座內部結構</strong></h4>
+<p>基座頂部應該分成三個區域：</p>
+<ul>
+<li>中央：RFID 天線。</li>
+<li>天線附近：磁鐵固定結構。</li>
+<li>下方：ESP32、音訊模組、喇叭與電池。</li>
+</ul>
+<p>要特別注意 RFID 天線的讀取範圍。天線周圍若有金屬板、電池或其他導電物體，可能降低讀取效果。</p>
+<p>因此建議將 PN5180 天線放在基座上蓋正下方，與主電路板、電池保持適當距離。</p>
+<h4><strong>六、軟體需要哪些工具？</strong></h4>
+<p>建議使用 Arduino IDE 或 PlatformIO 開發第一版，先讓硬體完整運作，再決定是否改寫成 Rust。</p>
+<table border="1">
+<thead>
+<tr>
+<th>軟體</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino IDE 2.x</td>
+<td>編寫及燒錄 ESP32</td>
+</tr>
+<tr>
+<td>ESP32 Arduino Core</td>
+<td>微控制器開發環境</td>
+</tr>
+<tr>
+<td>PN5180 RFID Library</td>
+<td>RFID 讀取與 ISO 15693 通訊</td>
+</tr>
+<tr>
+<td>DFRobotDFPlayerMini</td>
+<td>控制 MP3 播放</td>
+</tr>
+<tr>
+<td>Serial Monitor</td>
+<td>顯示 RFID UID 及除錯</td>
+</tr>
+<tr>
+<td>FreeCAD</td>
+<td>設計玩偶及基座</td>
+</tr>
+<tr>
+<td>Cura / PrusaSlicer</td>
+<td>3D 列印切片</td>
+</tr>
+</tbody>
+</table>
+<p>可以參考以下資料：</p>
+<ul>
+<li><a href="https://www.nxp.com/products/rfid-nfc/nfc-hf/icode-iclass/icode-slix-l:SL2S2002?utm_source=chatgpt.com">NXP ICODE SLIX-L 晶片資料</a></li>
+<li><a href="https://www.nxp.com/products/rfid-nfc/nfc-hf/reader-ics/advanced-nfc-frontend:PN5180?utm_source=chatgpt.com">NXP PN5180 技術資料</a></li>
+<li><a href="https://github.com/Elechouse/PN5180-Library?utm_source=chatgpt.com">PN5180 Arduino Library</a></li>
+<li><a href="https://github.com/DFRobot/DFRobotDFPlayerMini?utm_source=chatgpt.com">DFRobot DFPlayer Mini Library</a></li>
+<li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/?utm_source=chatgpt.com">ESP32 Arduino 官方文件</a></li>
+</ul>
+<h4><strong>七、程式設計：如何讓不同玩偶播放不同音樂？</strong></h4>
+<p>建議把 RFID UID 當成玩偶的身分證號碼，再透過一張對照表決定要播放哪個音訊檔案。</p>
+<h4><strong>1. microSD 資料夾配置</strong></h4>
+<p>DFPlayer Mini 可以採用以下目錄：</p>
+<pre><code>microSD/
+│
+└── mp3/
+    ├── 0001.mp3
+    ├── 0002.mp3
+    ├── 0003.mp3
+    ├── 0004.mp3
+    └── 0005.mp3
+</code></pre>
+<p>例如：</p>
+<table border="1">
+<thead>
+<tr>
+<th>RFID UID</th>
+<th>玩偶名稱</th>
+<th>MP3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E004035001020304</td>
+<td>小熊</td>
+<td>0001.mp3</td>
+</tr>
+<tr>
+<td>E004035001020305</td>
+<td>小兔</td>
+<td>0002.mp3</td>
+</tr>
+<tr>
+<td>E004035001020306</td>
+<td>小貓</td>
+<td>0003.mp3</td>
+</tr>
+<tr>
+<td>E004035001020307</td>
+<td>小狗</td>
+<td>0004.mp3</td>
+</tr>
+<tr>
+<td>E004035001020308</td>
+<td>音樂盒</td>
+<td>0005.mp3</td>
+</tr>
+</tbody>
+</table>
+<p>上面的 UID 是示意資料，真正使用時必須由 PN5180 讀取實際標籤。</p>
+<h4><strong>2. 程式執行邏輯</strong></h4>
+<pre><code>系統啟動
+    |
+    v
+初始化 ESP32
+    |
+    v
+初始化 PN5180
+    |
+    v
+初始化 DFPlayer
+    |
+    v
+持續掃描 RFID
+    |
+    v
+是否讀取到標籤？
+    |
+    +---- 否 ----&gt; 如果原本正在播放，
+    |              確認標籤已移除後暫停
+    |              |
+    |              +---- 回到掃描
+    |
+    +---- 是
+          |
+          v
+       讀取 UID
+          |
+          v
+       UID 是否已登記？
+          |
+          +---- 否 ----&gt; 不播放，等待下一個標籤
+          |
+          +---- 是
+                |
+                v
+          是否為目前播放的玩偶？
+                |
+          +-----+-----+
+          |           |
+         是           否
+          |           |
+       維持播放     切換音樂
+          |           |
+          +-----+-----+
+                |
+                v
+             持續掃描
+</code></pre>
+<h4><strong>3. ESP32 程式架構</strong></h4>
+<p>以下先提供核心控制程式的設計方式。PN5180 不同版本的函式庫，其初始化及 ISO 15693 讀取 API 可能不同，因此 RFID 讀取部分要依選定的模組與函式庫版本調整。</p>
+<pre class="brush:cpp;auto-links:false;toolbar:false" contenteditable="false">#include &lt;Arduino.h&gt;
+#include &lt;DFRobotDFPlayerMini.h&gt;
+
+// 音訊播放器
+HardwareSerial audioSerial(1);
+DFRobotDFPlayerMini player;
+
+// 玩偶資料
+struct Toy {
+    String uid;
+    String name;
+    int track;
+};
+
+Toy toys[] = {
+    {"E004035001020304", "小熊", 1},
+    {"E004035001020305", "小兔", 2},
+    {"E004035001020306", "小貓", 3},
+    {"E004035001020307", "小狗", 4}
+};
+
+const int toyCount =
+    sizeof(toys) / sizeof(toys[0]);
+
+String currentUID = "";
+bool isPlaying = false;
+
+int findToy(String uid) {
+    for (int i = 0; i &lt; toyCount; i++) {
+        if (toys[i].uid == uid) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+void playToy(int index) {
+    if (index &lt; 0) return;
+
+    Serial.println(toys[index].name);
+
+    player.playMp3Folder(toys[index].track);
+
+    currentUID = toys[index].uid;
+    isPlaying = true;
+}
+
+void stopToy() {
+    if (isPlaying) {
+        player.pause();
+        isPlaying = false;
+        currentUID = "";
+    }
+}
+
+void setup() {
+    Serial.begin(115200);
+
+    audioSerial.begin(
+        9600,
+        SERIAL_8N1,
+        16,
+        17
+    );
+
+    if (player.begin(audioSerial)) {
+        player.volume(20);
+    }
+
+    // 此處初始化 PN5180
+    // 設定 ISO 15693 模式
+}
+
+void loop() {
+
+    // 此處呼叫 PN5180 讀取標籤函式
+    // String uid = readISO15693Tag();
+
+    // 如果有讀到新的 UID：
+    //
+    // int index = findToy(uid);
+    //
+    // if (index &gt;= 0 &amp;&amp; uid != currentUID) {
+    //     player.stop();
+    //     playToy(index);
+    // }
+    //
+    // 如果連續數次掃描都沒有讀到標籤：
+    // stopToy();
+
+    delay(50);
+}</pre>
+<p>這段程式已經完成音訊控制、玩偶資料管理及 UID 對應的基本架構；尚未完成的是 PN5180 的實際讀取函式及標籤移除判斷，不能直接視為已經可以燒錄運作的完整程式。</p>
+<h4><strong>4. 玩偶移除的判斷機制</strong></h4>
+<p>這裡建議不要讀不到一次就立刻停止音樂。</p>
+<p>例如：</p>
+<ul>
+<li>每 100 ms 掃描一次 RFID。</li>
+<li>連續 5 次沒有讀到原本的標籤。</li>
+<li>判定玩偶已移除。</li>
+<li>暫停播放。</li>
+<li>記錄目前播放位置。</li>
+<li>同一玩偶重新放回時，繼續播放。</li>
+</ul>
+<p>這樣可以避免讀取器偶爾漏讀造成音樂突然停止。</p>
+<p>另外，若放上另一個玩偶，應該先確認新 UID，再停止原本的音訊並切換到新內容。</p>
+<h4><strong>5. 建議增加的功能</strong></h4>
+<p>第一版完成之後，可以逐步加入：</p>
+<table border="1">
+<thead>
+<tr>
+<th>功能</th>
+<th>實作方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>音量調整</td>
+<td>旋鈕或按鈕</td>
+</tr>
+<tr>
+<td>上一首／下一首</td>
+<td>ESP32 GPIO 按鈕</td>
+</tr>
+<tr>
+<td>暫停／繼續</td>
+<td>DFPlayer 控制命令</td>
+</tr>
+<tr>
+<td>LED 狀態燈</td>
+<td>WS2812 或一般 LED</td>
+</tr>
+<tr>
+<td>OLED 顯示</td>
+<td>SSD1306</td>
+</tr>
+<tr>
+<td>新增玩偶</td>
+<td>Wi-Fi 網頁設定</td>
+</tr>
+<tr>
+<td>上傳 MP3</td>
+<td>ESP32 Web Server</td>
+</tr>
+<tr>
+<td>電量顯示</td>
+<td>電池電壓 ADC</td>
+</tr>
+<tr>
+<td>播放進度記憶</td>
+<td>ESP32 NVS 或 microSD</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>八、進階設計：不必每次修改程式才能增加玩偶</strong></h4>
+<p>這是值得進一步開發的地方。</p>
+<p>如果每增加一個玩偶，就必須重新編譯 ESP32 程式，使用上會相當麻煩。</p>
+<p>因此，建議把玩偶設定資料獨立出來。</p>
+<p>例如建立 <code>toys.json</code>：</p>
+<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">{
+  "toys": [
+    {
+      "uid": "E004035001020304",
+      "name": "小熊",
+      "folder": "mp3",
+      "track": 1
+    },
+    {
+      "uid": "E004035001020305",
+      "name": "小兔",
+      "folder": "mp3",
+      "track": 2
+    },
+    {
+      "uid": "E004035001020306",
+      "name": "小貓",
+      "folder": "mp3",
+      "track": 3
+    }
+  ]
+}</pre>
+<p>ESP32 啟動時讀取這份 JSON，便能知道每個玩偶對應哪一個音訊檔案。</p>
+<p>甚至可以在 ESP32 上建立一個簡單的網頁管理介面：</p>
+<p><strong>DIY 音樂基座管理介面</strong></p>
+<p>設計示意</p>
+<p>目前辨識的玩偶</p>
+<h4><strong>小熊</strong></h4>
+<p>UID：E004035001020304</p>
+<p>正在播放：小熊的故事</p>
+<p><strong>玩偶管理</strong></p>
+<table border="1">
+<thead>
+<tr>
+<th>名稱</th>
+<th>音訊</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小熊</td>
+<td>0001.mp3</td>
+</tr>
+<tr>
+<td>小兔</td>
+<td>0002.mp3</td>
+</tr>
+<tr>
+<td>小貓</td>
+<td>0003.mp3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>新增玩偶</strong></p>
+<p>實際系統可提供以下操作欄位：</p>
+<ul>
+<li>
+<p>掃描新 RFID 標籤</p>
+</li>
+<li>
+<p>輸入玩偶名稱</p>
+</li>
+<li>
+<p>選擇 MP3 音訊</p>
+</li>
+<li>
+<p>儲存設定</p>
+<p>這是預計製作的管理介面概念，不是已連接硬體的實際操作畫面。</p>
+</li>
+</ul>
+<p>這樣未來就能將整套系統做成一個完整的兒童故事播放器。</p>
+<h4><strong>九、實際製作的建議順序</strong></h4>
+<p>不要一次把所有元件焊在一起。建議分成六個階段，逐步驗證。</p>
+<ol>
+<li>
+<p><strong>第一階段：測試 RFID</strong></p>
+<ul>
+<li>ESP32 接 PN5180。</li>
+<li>讀取 3～5 個 ISO 15693 標籤。</li>
+<li>將每個標籤的 UID 顯示在 Serial Monitor。</li>
+<li>測試不同距離、方向及安裝位置。</li>
+</ul>
+<p>完成條件</p>
+<p>每個標籤都能穩定辨識。</p>
+</li>
+<li>
+<p><strong>第二階段：測試音訊</strong></p>
+<ul>
+<li>DFPlayer 接 ESP32。</li>
+<li>microSD 放入 3 首 MP3。</li>
+<li>測試播放、暫停、停止及音量。</li>
+</ul>
+<p>完成條件</p>
+<p>可以透過程式指定播放不同歌曲。</p>
+</li>
+<li>
+<p><strong>第三階段：整合 RFID 與音訊</strong></p>
+<ul>
+<li>建立 UID 對照表。</li>
+<li>放上不同標籤。</li>
+<li>自動播放不同故事。</li>
+<li>拿走標籤時暫停。</li>
+</ul>
+<p>完成條件</p>
+<p>實現 Tonies 最基本的操作方式。</p>
+</li>
+<li>
+<p><strong>第四階段：製作磁性玩偶</strong></p>
+<ul>
+<li>3D 列印玩偶底座。</li>
+<li>安裝磁鐵及 RFID 標籤。</li>
+<li>測試磁力與讀取距離。</li>
+<li>確認玩偶放置位置不會造成漏讀。</li>
+</ul>
+</li>
+<li>
+<p><strong>第五階段：製作播放器外殼</strong></p>
+<ul>
+<li>設計圓形或方形基座。</li>
+<li>安裝喇叭。</li>
+<li>固定 RFID 天線。</li>
+<li>安裝電池與電源開關。</li>
+<li>進行長時間播放測試。</li>
+</ul>
+</li>
+<li>
+<p><strong>第六階段：開發管理功能</strong></p>
+<ul>
+<li>ESP32 建立 Wi-Fi 管理網頁。</li>
+<li>可以新增玩偶。</li>
+<li>可以上傳 MP3。</li>
+<li>可以修改玩偶名稱。</li>
+<li>可以管理故事與播放清單。</li>
+</ul>
+</li>
+</ol>
+<h4><strong>十、如果希望做成真正完整的 Tonies 替代品，可以再升級</strong></h4>
+<p>可參考以下三種版本：</p>
+<p><strong>版本 A：基本型</strong></p>
+<p>最適合第一版</p>
+<ul>
+<li>
+<p>ESP32 + PN5180 + DFPlayer。</p>
+</li>
+<li>
+<p>直接使用 microSD。</p>
+</li>
+<li>
+<p>磁性玩偶控制播放。</p>
+</li>
+<li>
+<p>不需要 Wi-Fi。</p>
+<p>製作難度：低至中等。</p>
+</li>
+</ul>
+<p><strong>版本 B：智慧型</strong></p>
+<ul>
+<li>
+<p>ESP32-S3 + PN5180。</p>
+</li>
+<li>
+<p>I2S DAC + 功率放大器。</p>
+</li>
+<li>
+<p>Wi-Fi 上傳音樂。</p>
+</li>
+<li>
+<p>OLED 顯示玩偶名稱。</p>
+</li>
+<li>
+<p>Web 管理介面。</p>
+<p>製作難度：中等。</p>
+</li>
+</ul>
+<p><strong>版本 C：完整自製故事平台</strong></p>
+<ul>
+<li>
+<p>ESP32-S3 或更高階處理器。</p>
+</li>
+<li>
+<p>ISO 15693 RFID。</p>
+</li>
+<li>
+<p>內部快閃儲存或 microSD。</p>
+</li>
+<li>
+<p>Wi-Fi 音訊下載。</p>
+</li>
+<li>
+<p>多玩偶、多語言、多播放清單。</p>
+</li>
+<li>
+<p>電池管理與自動更新。</p>
+<p>製作難度：中至高。</p>
+</li>
+</ul>
+<h4><strong>十一、還有一個值得注意的技術問題</strong></h4>
+<p>如果只是自己製作一套類似 Tonies 的播放器，沒有必要破解或使用 Tonies 原廠的內容系統。</p>
+<p>自行製作 RFID 標籤、自己建立 UID 對照表、使用自己的 MP3 音訊，就能達成幾乎相同的使用體驗。</p>
+<p>而且還可以做出一些原廠產品不一定具備的功能：</p>
+<ol>
+<li>一個玩偶可以對應整張專輯。</li>
+<li>一個玩偶可以對應數十個故事。</li>
+<li>可以製作自己的家庭語音錄音玩偶。</li>
+<li>可以將道德經、易經、歷史故事製作成不同的主題玩偶。</li>
+<li>可以自行更換內容，不需要購買新的原廠玩偶。</li>
+</ol>
+<p><strong>特別注意：</strong> 如果要讓自製玩偶直接放在原廠 Toniebox 上使用，還涉及原廠內容授權、識別與下載機制，不能保證單純使用相同 RFID 晶片就能使用。自行製作的播放器則完全可以由自己決定 UID 與音訊的對應方式。</p>
+<h4><strong>十二、建議實際開發的版本</strong></h4>
+<p>考慮到這個專案的可擴充性，建議直接以 ESP32-S3、PN5180、microSD 和 I2S 音訊架構作為正式版本，而不是先做完 DFPlayer 再全部重做。</p>
+<p>另外，若要使用 Rust，也可以考慮 ESP32-S3 的 <code>esp-hal</code> 生態系，或先用 Arduino C++ 驗證 PN5180，再將控制程式移植至 Rust。</p>
+<p>建議第一版規格如下：</p>
+<h4><strong>DIY Tonies Player V1.0</strong></h4>
+<p>控制器</p>
+<p><strong>ESP32-S3</strong></p>
+<p>RFID</p>
+<p><strong>PN5180 / ISO15693</strong></p>
+<p>音訊</p>
+<p><strong>I2S DAC</strong></p>
+<p>儲存</p>
+<p><strong>microSD</strong></p>
+<p>玩偶數量</p>
+<p><strong>至少 50 個</strong></p>
+<p>網路</p>
+<p><strong>Wi-Fi</strong></p>
+<p><strong>第一版功能</strong></p>
+<ul>
+<li>磁性玩偶定位</li>
+<li>RFID 自動識別</li>
+<li>不同玩偶對應不同故事</li>
+<li>移除玩偶暫停</li>
+<li>放回玩偶繼續播放</li>
+<li>MP3 儲存及管理</li>
+<li>Wi-Fi 網頁管理</li>
+<li>可擴充多個玩偶</li>
+</ul>
+<p><strong>最後有一個問題，會直接影響接下來的硬體設計：</strong></p>
+<p><strong>1. 希望使用哪一種開發方式？</strong></p>
+<p>ESP32-S3，先以 Arduino C++ 完成（開發較容易）</p>
+<p>ESP32-S3，直接以 Rust 開發</p>
+<p>先用 C++ 驗證硬體，再改寫成 Rust</p>
+<p><strong>2. 音訊儲存方式？</strong></p>
+<p>microSD 卡，直接播放 MP3</p>
+<p>Wi-Fi 上傳、下載及管理音樂</p>
+<p>microSD + Wi-Fi 兩種都要</p>
+<p><strong>3. 基座外殼？</strong></p>
+<p>3D 列印外殼，包含玩偶磁性底座</p>
+<p>木製外殼</p>
+<p>3D 列印內部結構，外部再以木材裝飾</p>
+<p>建議採用第三種開發方式：先讓 RFID、音訊與磁性玩偶穩定運作，再將系統改寫成 Rust。如此可以避免一開始就同時面對 RFID 驅動、音訊驅動及硬體相容性三種問題。</p>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="Podcast.html">Previous: Podcast</a></div>
+<div class="next"><a href="啟動.html">Next: 啟動</a> &gt;&gt;</div>
+</nav>
+<script>
+(function(){
+  function restorePreNewlines(){
+    var nodes=document.querySelectorAll('pre');
+    for(var i=0;i<nodes.length;i++){
+      var pre=nodes[i], html=pre.innerHTML;
+      if(!html) continue;
+      var fixed=html.replace(/<br\s*\/?\s*(?:\s[^>]*)?>/gi,'\n').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+      if(fixed!==html) pre.innerHTML=fixed;
+    }
+  }
+  function run(){
+    restorePreNewlines();
+    if(!window.SyntaxHighlighter) return;
+    try{
+      if(SyntaxHighlighter.config){ SyntaxHighlighter.config.bloggerMode=true; SyntaxHighlighter.config.stripBrs=false; }
+      if(typeof SyntaxHighlighter.all==='function') SyntaxHighlighter.all();
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  else run();
+})();
+</script>
+</div><!-- /tipue_search_content -->
+
+<div class="container">
+  <div class="row pt-3 mx-auto">
+    <p>
+      Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+      All rights reserved |
+      <i class="icon-heart" aria-hidden="true"></i>
+      by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+    </p>
+  </div>
+</div>
+
+</div><!-- /site-wrap -->
+
+<script src="./../static/chimper/js/jquery-migrate-3.0.1.min.js"></script>
+<script src="./../static/chimper/js/jquery-ui.js"></script>
+<script src="./../static/chimper/js/popper.min.js"></script>
+<script src="./../static/chimper/js/bootstrap.min.js"></script>
+<script src="./../static/chimper/js/owl.carousel.min.js"></script>
+<script src="./../static/chimper/js/jquery.stellar.min.js"></script>
+<script src="./../static/chimper/js/jquery.countdown.min.js"></script>
+<script src="./../static/chimper/js/jquery.magnific-popup.min.js"></script>
+<script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
+<script src="./../static/chimper/js/aos.js"></script>
+<script src="./../static/chimper/js/main.js"></script>
+</body>
+</html>
