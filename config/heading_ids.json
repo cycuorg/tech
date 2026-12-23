@@ -100,9 +100,9 @@
     "title": "科學技術"
   },
   "h000021": {
-    "file": "航太.html",
+    "file": "無稀土馬達.html",
     "status": "active",
-    "title": "航太"
+    "title": "無稀土馬達"
   },
   "h000022": {
     "file": "BlueOrigin.html",
@@ -133,5 +133,10 @@
     "file": "小行星.html",
     "status": "active",
     "title": "小行星"
+  },
+  "h000028": {
+    "file": "航太.html",
+    "status": "active",
+    "title": "航太"
   }
 }
