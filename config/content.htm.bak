@@ -1,13 +1,4 @@
-<h1>About</h1>
-
-
-
-
-
-
-
-
-
+<h1 id="h000001">About</h1>
 
 
 <p>all: <a href="https://cycu.org/all">https://cycu.org/all</a> (包羅萬象)</p>
@@ -21,43 +12,16 @@
 <p>tech: <a href="https://cycu.org/tech">https://cycu.org/tech</a> (科技)</p>
 <p>art: <a href="https://cycu.org/art">https://cycu.org/art</a> (藝術)</p>
 <p>易經: <a href="https://cycu.org/change">https://cycu.org/change</a> (易經)</p>
-<h2>Git</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000002">Git</h2>
 
 
 <p>議題:</p>
 <p>git 少量多次推送與集合大量資料後少批推送的差別何在? 比較推薦哪種方式進行資料維護？</p>
-<h2>jgp2pdf</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000003">jgp2pdf</h2>
 
 
 <p><a href="/downloads/get_url_jpg_to_pdf.7z">get_url_jpg_to_pdf.7z</a></p>
-<h2>OCR</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000004">OCR</h2>
 
 
 <p>Python 繁體中文／簡體中文 <strong>OCR 影像與 PDF 辨識轉檔工具開發</strong>需求</p>
@@ -83,16 +47,7 @@
 <li>OCR 辨識設定</li>
 </ol>
 <p>提供以下可調整選項</p>
-<h2>math_eq</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000005">math_eq</h2>
 
 
 <pre class="brush:html;auto-links:false;toolbar:false" contenteditable="false">&lt;!-- MathJax Configuration --&gt;
@@ -114,13 +69,345 @@ window.MathJax = {
 src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 &lt;/script&gt;</pre>
 <p><br></p>
-<h2>Podcast</h2>
-
-
+<h2 id="h000006">Podcast</h2>
 
 
 <p><a href="https://open.spotify.com/episode/3AVbDpEiZqgYyqJSq9FXCY">Untold Story of SQLite</a></p>
-<h2>Tonies</h2>
+<h2 id="h000008">啟動</h2>
+
+
+<p><a href="https://drive.google.com/file/d/1WZp3pJY7NpLk16F-EdHH9Vx2eqfiUcES/view?usp=sharing">portable_rust</a> (Online TW) 啟動 startup.bat:</p>
+<p><a href="https://drive.google.com/file/d/1a-D5q706FasoWD4jxYQTBgwSwqyQtQFs/view?usp=sharing">portable rust</a> (E Water)</p>
+<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">@echo off
+chcp 65001 &gt;nul
+setlocal ENABLEEXTENSIONS
+
+REM ==================================================
+REM Portable System Bootstrap (Rust)
+REM ==================================================
+
+REM === 虛擬磁碟代號（請勿加反斜線）===
+set DRIVE=R:
+
+REM === for Python312
+set PYTHONPATH=%DRIVE%\Python312\DLLs;%DRIVE%\Python312\Lib;%DRIVE%\Python312\Lib\site-packages
+set PYTHONIOENCODING=utf-8
+
+REM === 取得 batch 所在目錄（結尾含 \）===
+set ROOT=%~dp0
+set DATA=%ROOT%data
+
+REM === 若已存在則先解除（避免錯誤）===
+subst %DRIVE% /D &gt;nul 2&gt;&amp;1
+
+REM === 建立虛擬磁碟 ===
+subst %DRIVE% "%DATA%"
+
+REM ==================================================
+REM Home / User 環境
+REM ==================================================
+
+set HOMEDRIVE=%DRIVE%
+set HOMEPATH=\home
+set USERPROFILE=%DRIVE%\home
+set HOME=%DRIVE%\home
+
+REM ==================================================
+REM Git / Putty
+REM ==================================================
+
+set GIT_SSH=%DRIVE%\PuTTY\plink.exe
+
+REM ==================================================
+REM Rust (Portable, GNU)
+REM ==================================================
+
+set RUSTUP_HOME=%DRIVE%\.rustup
+REM set CARGO_HOME=%DRIVE%\.cargo
+set CARGO_HOME=C:\cargo
+set SCITE_HOME=%DRIVE%\wscite
+set RUSTUP_NO_UPDATE_CHECK=1
+
+REM === 強制使用 GNU toolchain ===
+set RUSTUP_TOOLCHAIN=stable-x86_64-pc-windows-gnu
+
+REM === MinGW 編譯器指定 ===
+set CC=%DRIVE%\msys64\ucrt64\bin\gcc.exe
+set CXX=%DRIVE%\msys64\ucrt64\bin\g++.exe
+set AR=%DRIVE%\msys64\ucrt64\bin\ar.exe
+
+REM === Rust linker 指定 ===
+set RUSTFLAGS=-C linker=%DRIVE%\msys64\ucrt64\bin\gcc.exe
+
+REM ==================================================
+REM MSYS2
+REM ==================================================
+
+set MSYS2=%DRIVE%\msys64
+set CC=%DRIVE%\msys64\ucrt64\bin\gcc.exe
+set CXX=%DRIVE%\msys64\ucrt64\bin\g++.exe
+set CC_x86_64_pc_windows_gnu=%DRIVE%\msys64\ucrt64\bin\gcc.exe
+set CXX_x86_64_pc_windows_gnu=%DRIVE%\msys64\ucrt64\bin\g++.exe
+
+REM ==================================================
+REM PATH 組合
+REM ==================================================
+
+set PATH=%DRIVE%\msys64\ucrt64\bin;%DRIVE%\msys64\usr\bin;%CARGO_HOME%\bin;%SCITE_HOME%;%DRIVE%\portablegit\bin;%DRIVE%\Zed;%PATH%
+
+set PATH=%DRIVE%\Python312;%DRIVE%\Python312\Scripts;%PATH%;%DRIVE%;%DRIVE%\.rustup\toolchains\stable-x86_64-pc-windows-gnu\bin
+
+REM ==================================================
+REM 顯示資訊
+REM ==================================================
+
+title Portable Rust GNU Environment (%DRIVE%)
+
+echo ======================================
+echo  Portable Environment Ready
+echo  Mounted Drive : %DRIVE%
+echo  Data Path     : %DATA%
+echo  Rust Toolchain: %RUSTUP_TOOLCHAIN%
+echo  MinGW GCC     : %CC%
+echo  Type STOP then close window to exit
+echo ======================================
+echo.
+
+REM ==================================================
+REM 啟動工具
+REM ==================================================
+
+if exist "%SCITE_HOME%\SciTE.exe" (
+    start "" /MIN "%SCITE_HOME%\SciTE.exe"
+    start "" /MIN "%SCITE_HOME%\SciTE.exe"
+)
+
+REM === 切換到虛擬磁碟 ===
+
+%DRIVE%
+
+REM ==================================================
+REM 保持命令列
+REM ==================================================
+
+start /min "CMD-1" cmd /k
+start /min "CMD-2" cmd /k
+start /min "CMD-3" cmd /k
+start /min "CMD-4" cmd /k
+
+REM ==================================================
+REM 啟動 rustcms
+REM ==================================================
+
+start /min "rustcms" cmd /k "cd /d %DRIVE%\projects\rustcms &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5000
+
+REM ==================================================
+REM 啟動 all
+REM ==================================================
+
+start /min "all" cmd /k "cd /d %DRIVE%\projects\cycuorg\all &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5001
+
+REM ==================================================
+REM 啟動 art
+REM ==================================================
+
+start /min "art" cmd /k "cd /d %DRIVE%\projects\cycuorg\art &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5002
+
+REM ==================================================
+REM 啟動 clothing
+REM ==================================================
+
+echo.
+echo ======================================
+echo Starting CLOTHING CMS
+echo ======================================
+
+REM 確認原始目錄
+
+if not exist "%DRIVE%\projects\cycuorg\clothing\cms.exe" (
+    echo ERROR: clothing cms.exe not found.
+    goto CLOTHING_FIREFOX
+)
+
+REM 在原始目錄啟動，不移動、不複製
+
+start /min "clothing" cmd /k "cd /d %DRIVE%\projects\cycuorg\clothing &amp;&amp; cms.exe"
+
+REM 等待 Port 5003，最多 30 秒
+
+set COUNT=0
+
+:WAIT_CLOTHING
+
+powershell -NoProfile -Command ^
+"$c = New-Object System.Net.Sockets.TcpClient; try {$c.Connect('127.0.0.1',5003); exit 0} catch {exit 1} finally {$c.Dispose()}" &gt;nul 2&gt;&amp;1
+
+if not errorlevel 1 goto CLOTHING_READY
+
+set /a COUNT+=1
+
+if %COUNT% GEQ 30 goto CLOTHING_TIMEOUT
+
+timeout /t 1 /nobreak &gt;nul
+
+goto WAIT_CLOTHING
+
+
+:CLOTHING_READY
+
+echo.
+echo [OK] CLOTHING HTTPS PORT 5003 READY.
+
+goto CLOTHING_FIREFOX
+
+
+:CLOTHING_TIMEOUT
+
+echo.
+echo [WARNING] CLOTHING PORT 5003 NOT READY.
+echo Please check clothing CMD window.
+echo.
+
+:CLOTHING_FIREFOX
+
+REM 無論是否監聽成功，都保留 Firefox 開啟動作
+
+start "" firefox -new-tab https://localhost:5003
+
+REM ==================================================
+REM 啟動 health
+REM ==================================================
+
+start /min "health" cmd /k "cd /d %DRIVE%\projects\cycuorg\health &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5004
+
+REM ==================================================
+REM 啟動 history
+REM ==================================================
+
+start /min "history" cmd /k "cd /d %DRIVE%\projects\cycuorg\history &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5005
+
+REM ==================================================
+REM 啟動 learning
+REM ==================================================
+
+start /min "learning" cmd /k "cd /d %DRIVE%\projects\cycuorg\learning &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5006
+
+REM ==================================================
+REM 啟動 living
+REM ==================================================
+
+start /min "living" cmd /k "cd /d %DRIVE%\projects\cycuorg\living &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5007
+
+REM ==================================================
+REM 啟動 recipes
+REM ==================================================
+
+start /min "recipes" cmd /k "cd /d %DRIVE%\projects\cycuorg\recipes &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5008
+
+REM ==================================================
+REM 啟動 tech
+REM ==================================================
+
+start /min "tech" cmd /k "cd /d %DRIVE%\projects\cycuorg\tech &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5009
+
+REM ==================================================
+REM 啟動 tourism
+REM ==================================================
+
+start /min "tourism" cmd /k "cd /d %DRIVE%\projects\cycuorg\tourism &amp;&amp; cms.exe"
+
+timeout /t 3 /nobreak &gt;nul
+
+start "" firefox -new-tab https://localhost:5010
+
+REM ==================================================
+REM 啟動 Zed
+REM ==================================================
+
+Zed %DRIVE%\projects\rustcms
+
+REM ==================================================
+REM 結束
+REM ==================================================
+
+echo.
+echo ======================================
+echo  ALL CMS STARTUP COMMANDS COMPLETED
+echo ======================================
+
+REM 保持原本批次視窗
+
+</pre>
+<p>關閉 stop.bat:</p>
+<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">@echo off
+set DRIVE=R:
+
+taskkill /IM python.exe /F
+taskkill /IM pythonw.exe /F
+REM taskkill /IM adb.exe /F
+taskkill /IM scite.exe /F
+taskkill /IM ugraf.exe /F
+taskkill /IM webotsw.exe /F
+taskkill /IM solvespace.exe /F
+taskkill /IM sharex.exe /F
+taskkill /IM leo.exe /F
+taskkill /IM zed.exe /F
+taskkill /IM cms.exe /F
+
+echo Unmounting %DRIVE% ...
+subst %DRIVE% /D
+
+REM 關閉 cmd 指令視窗
+taskkill /IM cmd.exe /F
+
+echo Done.
+
+EXIT
+</pre>
+<p><br></p>
+<h3 id="h000009">轉檔</h3>
+
+
+<p><a href="/downloads/md2html.7z">md2html.7z</a> 配合 rustcms 使用，將 Markdown 轉為 Html，並將 H1、H2、H3 標註一律轉為 H4。</p>
+<h1 id="h000007">Tonies</h1>
+
+
 <p>Tonies 玩具套件的的核心運作原理是「<strong>磁鐵負責物理固定，內建的 NFC 晶片負責無線辨識並觸發音訊播放</strong>」。</p>
 <p>每隻 Tonie 小玩偶與 Toniebox 音樂基座之間的互動分為以下四個步驟：</p>
 <ol>
@@ -144,7 +431,7 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 <p>• 直覺操作。 播放期間，捏住基座上的大、小耳朵可調整音量，輕拍基座側面能切換上一首或下一首曲目，傾斜機身則可快轉或倒退。</p>
 <hr>
 <h4><strong>Tonies 磁性玩偶音樂播放器的運作原理與 DIY 製作完整指南</strong></h4>
-<p>tonies 的產品設計相當有意思：小朋友不需要操作手機、平板或複雜的按鈕，只要把一個帶有特定識別資訊的小玩偶放到音樂基座上，就能自動播放對應的故事、音樂或語音內容。</p>
+<p>Tonies 的產品設計相當有意思：不需要操作手機、平板或複雜的按鈕，只要把一個帶有特定識別資訊的小玩偶放到音樂基座上，就能自動播放對應的故事、音樂或語音內容。</p>
 <p>這套設計其實很適合自行製作。若把它拆解成工程問題，主要涉及五個技術：</p>
 <ol>
 <li><strong>RFID/NFC 無線識別</strong>：辨認放上去的是哪一個玩偶。</li>
@@ -153,7 +440,7 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 <li><strong>數位音訊系統</strong>：讀取記憶卡中的 MP3、WAV 或其他音訊。</li>
 <li><strong>喇叭與電源管理</strong>：輸出聲音，並提供穩定、安全的供電。</li>
 </ol>
-<p>先說一個重要觀念：</p>
+<p>重要觀念：</p>
 <p><strong>Tonies 並不是單純利用磁鐵來辨認玩偶。真正值得 DIY 仿製的是「磁性定位＋RFID 身分識別＋音訊播放」這個組合。</strong></p>
 <p>磁鐵可以讓玩偶穩定地放在基座上，但磁鐵本身並不能告訴播放器目前放上去的是哪一個角色。這個工作應該交給 RFID 標籤與讀取器。</p>
 <h4><strong>一、Tonies 究竟是如何辨認玩偶的？</strong></h4>
@@ -182,7 +469,7 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 </tr>
 </tbody>
 </table>
-<p>更值得注意的是，拆解研究辨識出一種使用於 Tonie 玩偶的晶片：</p>
+<p> Tonie 採用的晶片：</p>
 <p>重要技術資料</p>
 <ul>
 <li>晶片：NXP ICODE SLIX-L</li>
@@ -195,7 +482,7 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 <p>這裡有一個 DIY 製作時很容易犯的錯誤：</p>
 <p><strong>一般常見的 RC522 RFID 讀取器並不適合直接讀取這種 ISO 15693 標籤。</strong></p>
 <p>RC522 通常用於 ISO 14443A / MIFARE 標籤，與上述 ISO 15693 並不相容。</p>
-<p>所以，如果希望自己的 DIY 裝置能夠使用類似 Tonie 的識別技術，必須選擇支援 ISO 15693 的 RFID 讀取器。</p>
+<p>所以，如果希望自己的 DIY 裝置能夠使用類似 Tonie 的識別技術，<strong>必須選擇支援 ISO 15693 的 RFID 讀取器</strong>。</p>
 <h4><strong>2. 放上玩偶後，播放器發生什麼事情？</strong></h4>
 <p>整個動作可以理解成以下流程：</p>
 <p><strong>步驟 1：放置玩偶</strong></p>
@@ -208,9 +495,9 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 <p>從 microSD 或內部儲存裝置讀取對應的 MP3。</p>
 <p><strong>步驟 5：播放聲音</strong></p>
 <p>玩偶移開時停止或暫停，重新放上時繼續播放。</p>
-<p>這種設計的優點是：玩偶本身不需要電池，也不需要電子電路板，只要一個 RFID 標籤與磁鐵即可。</p>
+<p>這種設計的優點是：<strong>玩偶本身不需要電池，也不需要電子電路板，只要一個 RFID 標籤與磁鐵即可</strong>。</p>
 <p>Tonies 官方也說明，玩偶放上播放器會啟動故事，移開後會暫停，重新放上則可繼續播放。</p>
-<h4><strong>二、DIY 製作時，建議採用什麼架構？</strong></h4>
+<h4><strong>二、DIY 製作時，採用什麼架構？</strong></h4>
 <p>建議不要一開始就複製 Toniebox 的完整硬體，而是先製作一個功能相同、但結構簡化的版本。</p>
 <p>目標是：</p>
 <ul>
@@ -236,8 +523,8 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 <p>輸出音樂及故事</p>
 <p>其中最重要的是兩個核心零件：</p>
 <ol>
-<li>ESP32：負責整個系統的邏輯控制。</li>
-<li>PN5180：負責讀取 ISO 15693 RFID 標籤。</li>
+<li><strong>ESP32：負責整個系統的邏輯控制</strong>。</li>
+<li><strong>PN5180：負責讀取 ISO 15693 RFID 標籤</strong>。</li>
 </ol>
 <p>如果未來希望讓 DIY 玩偶與真正的 Toniebox 在 RFID 技術層面相容，這個方向比使用 RC522 更適合。不過，真正的 Toniebox 還有其內容授權、帳戶與音訊下載機制，並非讀到相同晶片就能直接播放所有官方內容。</p>
 <h4><strong>三、需要購買哪些硬體？</strong></h4>
@@ -597,7 +884,6 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 <li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/?utm_source=chatgpt.com">ESP32 Arduino 官方文件</a></li>
 </ul>
 <h4><strong>七、程式設計：如何讓不同玩偶播放不同音樂？</strong></h4>
-<p>這是整個 DIY 系統的核心。</p>
 <p>建議把 RFID UID 當成玩偶的身分證號碼，再透過一張對照表決定要播放哪個音訊檔案。</p>
 <h4><strong>1. microSD 資料夾配置</strong></h4>
 <p>DFPlayer Mini 可以採用以下目錄：</p>
@@ -1109,380 +1395,1513 @@ void loop() {
 <p>木製外殼</p>
 <p>3D 列印內部結構，外部再以木材裝飾</p>
 <p>建議採用第三種開發方式：先讓 RFID、音訊與磁性玩偶穩定運作，再將系統改寫成 Rust。如此可以避免一開始就同時面對 RFID 驅動、音訊驅動及硬體相容性三種問題。</p>
-<h1>啟動</h1>
-
-
-
-
-
-
-
-
-
-
-
-<p><a href="https://drive.google.com/file/d/1WZp3pJY7NpLk16F-EdHH9Vx2eqfiUcES/view?usp=sharing">portable_rust</a> (Online TW) 啟動 startup.bat:</p>
-<p><a href="https://drive.google.com/file/d/1a-D5q706FasoWD4jxYQTBgwSwqyQtQFs/view?usp=sharing">portable rust</a> (E Water)</p>
-<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">@echo off
-chcp 65001 &gt;nul
-setlocal ENABLEEXTENSIONS
-
-REM ==================================================
-REM Portable System Bootstrap (Rust)
-REM ==================================================
-
-REM === 虛擬磁碟代號（請勿加反斜線）===
-set DRIVE=R:
-
-REM === for Python312
-set PYTHONPATH=%DRIVE%\Python312\DLLs;%DRIVE%\Python312\Lib;%DRIVE%\Python312\Lib\site-packages
-set PYTHONIOENCODING=utf-8
-
-REM === 取得 batch 所在目錄（結尾含 \）===
-set ROOT=%~dp0
-set DATA=%ROOT%data
-
-REM === 若已存在則先解除（避免錯誤）===
-subst %DRIVE% /D &gt;nul 2&gt;&amp;1
-
-REM === 建立虛擬磁碟 ===
-subst %DRIVE% "%DATA%"
-
-REM ==================================================
-REM Home / User 環境
-REM ==================================================
-
-set HOMEDRIVE=%DRIVE%
-set HOMEPATH=\home
-set USERPROFILE=%DRIVE%\home
-set HOME=%DRIVE%\home
-
-REM ==================================================
-REM Git / Putty
-REM ==================================================
-
-set GIT_SSH=%DRIVE%\PuTTY\plink.exe
-
-REM ==================================================
-REM Rust (Portable, GNU)
-REM ==================================================
-
-set RUSTUP_HOME=%DRIVE%\.rustup
-REM set CARGO_HOME=%DRIVE%\.cargo
-set CARGO_HOME=C:\cargo
-set SCITE_HOME=%DRIVE%\wscite
-set RUSTUP_NO_UPDATE_CHECK=1
-
-REM === 強制使用 GNU toolchain ===
-set RUSTUP_TOOLCHAIN=stable-x86_64-pc-windows-gnu
-
-REM === MinGW 編譯器指定 ===
-set CC=%DRIVE%\msys64\ucrt64\bin\gcc.exe
-set CXX=%DRIVE%\msys64\ucrt64\bin\g++.exe
-set AR=%DRIVE%\msys64\ucrt64\bin\ar.exe
-
-REM === Rust linker 指定 ===
-set RUSTFLAGS=-C linker=%DRIVE%\msys64\ucrt64\bin\gcc.exe
-
-REM ==================================================
-REM MSYS2
-REM ==================================================
-
-set MSYS2=%DRIVE%\msys64
-set CC=%DRIVE%\msys64\ucrt64\bin\gcc.exe
-set CXX=%DRIVE%\msys64\ucrt64\bin\g++.exe
-set CC_x86_64_pc_windows_gnu=%DRIVE%\msys64\ucrt64\bin\gcc.exe
-set CXX_x86_64_pc_windows_gnu=%DRIVE%\msys64\ucrt64\bin\g++.exe
-
-REM ==================================================
-REM PATH 組合
-REM ==================================================
-
-set PATH=%DRIVE%\msys64\ucrt64\bin;%DRIVE%\msys64\usr\bin;%CARGO_HOME%\bin;%SCITE_HOME%;%DRIVE%\portablegit\bin;%DRIVE%\Zed;%PATH%
-
-set PATH=%DRIVE%\Python312;%DRIVE%\Python312\Scripts;%PATH%;%DRIVE%;%DRIVE%\.rustup\toolchains\stable-x86_64-pc-windows-gnu\bin
-
-REM ==================================================
-REM 顯示資訊
-REM ==================================================
-
-title Portable Rust GNU Environment (%DRIVE%)
-
-echo ======================================
-echo  Portable Environment Ready
-echo  Mounted Drive : %DRIVE%
-echo  Data Path     : %DATA%
-echo  Rust Toolchain: %RUSTUP_TOOLCHAIN%
-echo  MinGW GCC     : %CC%
-echo  Type STOP then close window to exit
-echo ======================================
-echo.
-
-REM ==================================================
-REM 啟動工具
-REM ==================================================
-
-if exist "%SCITE_HOME%\SciTE.exe" (
-    start "" /MIN "%SCITE_HOME%\SciTE.exe"
-    start "" /MIN "%SCITE_HOME%\SciTE.exe"
-)
-
-REM === 切換到虛擬磁碟 ===
-
-%DRIVE%
-
-REM ==================================================
-REM 保持命令列
-REM ==================================================
-
-start /min "CMD-1" cmd /k
-start /min "CMD-2" cmd /k
-start /min "CMD-3" cmd /k
-start /min "CMD-4" cmd /k
-
-REM ==================================================
-REM 啟動 rustcms
-REM ==================================================
-
-start /min "rustcms" cmd /k "cd /d %DRIVE%\projects\rustcms &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5000
-
-REM ==================================================
-REM 啟動 all
-REM ==================================================
-
-start /min "all" cmd /k "cd /d %DRIVE%\projects\cycuorg\all &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5001
-
-REM ==================================================
-REM 啟動 art
-REM ==================================================
-
-start /min "art" cmd /k "cd /d %DRIVE%\projects\cycuorg\art &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5002
-
-REM ==================================================
-REM 啟動 clothing
-REM ==================================================
-
-echo.
-echo ======================================
-echo Starting CLOTHING CMS
-echo ======================================
-
-REM 確認原始目錄
-
-if not exist "%DRIVE%\projects\cycuorg\clothing\cms.exe" (
-    echo ERROR: clothing cms.exe not found.
-    goto CLOTHING_FIREFOX
-)
-
-REM 在原始目錄啟動，不移動、不複製
-
-start /min "clothing" cmd /k "cd /d %DRIVE%\projects\cycuorg\clothing &amp;&amp; cms.exe"
-
-REM 等待 Port 5003，最多 30 秒
-
-set COUNT=0
-
-:WAIT_CLOTHING
-
-powershell -NoProfile -Command ^
-"$c = New-Object System.Net.Sockets.TcpClient; try {$c.Connect('127.0.0.1',5003); exit 0} catch {exit 1} finally {$c.Dispose()}" &gt;nul 2&gt;&amp;1
-
-if not errorlevel 1 goto CLOTHING_READY
-
-set /a COUNT+=1
-
-if %COUNT% GEQ 30 goto CLOTHING_TIMEOUT
-
-timeout /t 1 /nobreak &gt;nul
-
-goto WAIT_CLOTHING
-
-
-:CLOTHING_READY
-
-echo.
-echo [OK] CLOTHING HTTPS PORT 5003 READY.
-
-goto CLOTHING_FIREFOX
-
-
-:CLOTHING_TIMEOUT
-
-echo.
-echo [WARNING] CLOTHING PORT 5003 NOT READY.
-echo Please check clothing CMD window.
-echo.
-
-:CLOTHING_FIREFOX
-
-REM 無論是否監聽成功，都保留 Firefox 開啟動作
-
-start "" firefox -new-tab https://localhost:5003
-
-REM ==================================================
-REM 啟動 health
-REM ==================================================
-
-start /min "health" cmd /k "cd /d %DRIVE%\projects\cycuorg\health &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5004
-
-REM ==================================================
-REM 啟動 history
-REM ==================================================
-
-start /min "history" cmd /k "cd /d %DRIVE%\projects\cycuorg\history &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5005
-
-REM ==================================================
-REM 啟動 learning
-REM ==================================================
-
-start /min "learning" cmd /k "cd /d %DRIVE%\projects\cycuorg\learning &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5006
-
-REM ==================================================
-REM 啟動 living
-REM ==================================================
-
-start /min "living" cmd /k "cd /d %DRIVE%\projects\cycuorg\living &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5007
-
-REM ==================================================
-REM 啟動 recipes
-REM ==================================================
-
-start /min "recipes" cmd /k "cd /d %DRIVE%\projects\cycuorg\recipes &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5008
-
-REM ==================================================
-REM 啟動 tech
-REM ==================================================
-
-start /min "tech" cmd /k "cd /d %DRIVE%\projects\cycuorg\tech &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5009
-
-REM ==================================================
-REM 啟動 tourism
-REM ==================================================
-
-start /min "tourism" cmd /k "cd /d %DRIVE%\projects\cycuorg\tourism &amp;&amp; cms.exe"
-
-timeout /t 3 /nobreak &gt;nul
-
-start "" firefox -new-tab https://localhost:5010
-
-REM ==================================================
-REM 啟動 Zed
-REM ==================================================
-
-Zed %DRIVE%\projects\rustcms
-
-REM ==================================================
-REM 結束
-REM ==================================================
-
-echo.
-echo ======================================
-echo  ALL CMS STARTUP COMMANDS COMPLETED
-echo ======================================
-
-REM 保持原本批次視窗
-
-</pre>
-<p>關閉 stop.bat:</p>
-<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">@echo off
-set DRIVE=R:
-
-taskkill /IM python.exe /F
-taskkill /IM pythonw.exe /F
-REM taskkill /IM adb.exe /F
-taskkill /IM scite.exe /F
-taskkill /IM ugraf.exe /F
-taskkill /IM webotsw.exe /F
-taskkill /IM solvespace.exe /F
-taskkill /IM sharex.exe /F
-taskkill /IM leo.exe /F
-taskkill /IM zed.exe /F
-taskkill /IM cms.exe /F
-
-echo Unmounting %DRIVE% ...
-subst %DRIVE% /D
-
-REM 關閉 cmd 指令視窗
-taskkill /IM cmd.exe /F
-
-echo Done.
-
-EXIT
-</pre>
-<p><br></p>
-<h2>轉檔</h2>
-
-
-
-
-
-
-
-
-
-
-
-<p><a href="/downloads/md2html.7z">md2html.7z</a> 配合 rustcms 使用，將 Markdown 轉為 Html，並將 H1、H2、H3 標註一律轉為 H4。</p>
-<h1>代理</h1>
-
-
-
-
-
-
-
-
-
-
+<h2 id="h000010">NFC</h2>
+<!-- MathJax Configuration -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+    },
+    startup: {
+        typeset: true
+    }
+};
+</script>
+<!-- MathJax Loader -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+
+</script>
+<h4><strong>RFID／NFC 無線識別技術：原理、電子硬體、網際網路整合與實際應用</strong></h4>
+<h4><strong>從一張感應卡到萬物互聯的智慧識別系統</strong></h4>
+<p>在現代電子科技與網際網路快速融合的環境中，RFID（Radio Frequency Identification，無線射頻識別）與 NFC（Near Field Communication，近場通訊）已經成為非常重要的基礎技術。</p>
+<p>我們日常生活中經常接觸到這些技術，卻不一定知道它們背後的運作原理。例如：</p>
+<ul>
+<li>使用悠遊卡、一卡通搭乘大眾運輸工具。</li>
+<li>使用感應卡進出辦公室、社區大樓或停車場。</li>
+<li>使用手機感應信用卡機進行付款。</li>
+<li>用手機碰觸商品上的 NFC 標籤，讀取產品介紹。</li>
+<li>使用 RFID 管理倉庫貨物、圖書館書籍及工廠生產線。</li>
+<li>使用具有 NFC 功能的玩具，啟動音樂、故事或互動內容。</li>
+<li>透過 RFID 追蹤物流、設備及資產的位置與流向。</li>
+</ul>
+<p>這些應用看似不同，其實都建立在一個共同概念上：</p>
+<p><strong>讓物體具有一個可以被無線辨識的身分，再透過電子設備、軟體及網際網路，將這個身分轉換成可以執行的資訊服務。</strong></p>
+<p>RFID/NFC 的價值不只是取代條碼，而是讓原本沒有網路能力的物品，也能成為數位世界中的資訊入口。</p>
+<p>例如，一個只有幾十元成本的 NFC 標籤，可以貼在書籍、玩具、機械設備或門口。手機碰觸後，就能開啟指定網站、播放音樂、查詢設備資料，甚至透過雲端伺服器控制其他電子設備。</p>
+<p>以下從無線電原理、電子電路、標籤種類、通訊協定、軟體架構、網路整合、安全性及實際 DIY 製作等層面，完整說明這套技術。</p>
+<h4><strong>第一章：RFID 與 NFC 的基本概念</strong></h4>
+<h4><strong>1.1 什麼是 RFID？</strong></h4>
+<p>RFID 是利用無線電波進行物品識別的技術。</p>
+<p>一套典型 RFID 系統由三個主要部分組成：</p>
+<ol>
+<li><strong>RFID Tag（電子標籤）</strong>：附著在物品上，儲存識別碼或其他資料。</li>
+<li><strong>RFID Reader（讀取器）</strong>：產生無線電訊號，讀取標籤資料。</li>
+<li><strong>Backend System（後端系統）</strong>：接收讀取結果，查詢資料庫，執行相應的業務功能。</li>
+</ol>
+<p>例如，倉庫中有一箱商品，商品外面貼有 RFID 標籤。</p>
+<p>當商品經過 RFID 讀取器時：</p>
+<ol>
+<li>讀取器發射無線電訊號。</li>
+<li>標籤接收到訊號。</li>
+<li>標籤回傳自己的識別碼。</li>
+<li>讀取器將識別碼傳送給電腦。</li>
+<li>電腦查詢資料庫。</li>
+<li>系統顯示商品名稱、數量、來源及庫存狀態。</li>
+</ol>
+<p>整個過程不需要人工逐一掃描條碼。</p>
+<h4><strong>1.2 RFID 與 NFC 有什麼不同？</strong></h4>
+<p>NFC 並不是完全獨立於 RFID 的技術，而是建立在 13.56 MHz 高頻 RFID 技術基礎上的近距離通訊技術。</p>
+<p>兩者的主要差別在於工作頻率、通訊距離、應用方式及標準。</p>
+<table border="1">
+<thead>
+<tr>
+<th>比較項目</th>
+<th>RFID</th>
+<th>NFC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技術定位</td>
+<td>無線識別技術家族</td>
+<td>近場無線通訊技術</td>
+</tr>
+<tr>
+<td>常見頻率</td>
+<td>125 kHz、13.56 MHz、860–960 MHz</td>
+<td>13.56 MHz</td>
+</tr>
+<tr>
+<td>通訊距離</td>
+<td>數公分至數公尺以上</td>
+<td>通常數公分</td>
+</tr>
+<tr>
+<td>供電方式</td>
+<td>被動式、主動式、半被動式</td>
+<td>常見被動式標籤</td>
+</tr>
+<tr>
+<td>多標籤讀取</td>
+<td>部分系統可大量盤點</td>
+<td>主要著重近距離互動</td>
+</tr>
+<tr>
+<td>手機支援</td>
+<td>依頻率及硬體而定</td>
+<td>現代手機普遍支援</td>
+</tr>
+<tr>
+<td>主要用途</td>
+<td>倉儲、物流、門禁、資產管理</td>
+<td>手機感應、付款、資訊交換</td>
+</tr>
+</tbody>
+</table>
+<p>必須特別注意：</p>
+<p>並不是所有 RFID 標籤都可以用手機讀取。</p>
+<p>例如：</p>
+<ul>
+<li>125 kHz 門禁卡：一般 NFC 手機不能直接讀取。</li>
+<li>13.56 MHz NFC 標籤：多數支援 NFC 的手機可以讀取。</li>
+<li>860–960 MHz UHF RFID 標籤：一般手機無法直接讀取，需要專用 UHF 讀取器。</li>
+</ul>
+<p>這是選購 RFID/NFC 電子零件時最重要的基本觀念之一。</p>
+<h4><strong>1.3 RFID 的三種供電方式</strong></h4>
+<p>RFID 標籤可以依照電力來源分成三種。</p>
+<p><strong>第一種：被動式 RFID（Passive RFID）</strong></p>
+<p>被動式標籤本身沒有電池。</p>
+<p>讀取器發射無線電波後，標籤天線接收能量，經過整流電路轉換成直流電，供晶片運作。</p>
+<p>優點：</p>
+<ul>
+<li>不需要電池。</li>
+<li>使用壽命長。</li>
+<li>成本低。</li>
+<li>可以製作成非常薄的貼紙。</li>
+<li>適合大量部署。</li>
+</ul>
+<p>缺點：</p>
+<ul>
+<li>讀取距離受到天線、頻率、讀取器功率及環境影響。</li>
+<li>標籤無法主動持續發射訊號。</li>
+</ul>
+<p>悠遊卡、NFC 貼紙及許多倉儲標籤都屬於被動式技術。</p>
+<p><strong>第二種：主動式 RFID（Active RFID）</strong></p>
+<p>主動式 RFID 內部具有電池，可以主動發射無線訊號。</p>
+<p>優點是通訊距離較遠，某些系統可以達到數十公尺甚至更遠。</p>
+<p>常見應用：</p>
+<ul>
+<li>工業設備追蹤。</li>
+<li>車輛定位識別。</li>
+<li>大型倉儲資產管理。</li>
+<li>人員安全監控。</li>
+</ul>
+<p>缺點是需要電池，成本較高，也需要定期維護。</p>
+<p><strong>第三種：半被動式 RFID（Battery-Assisted Passive RFID）</strong></p>
+<p>這種標籤內部有電池，但電池主要供應晶片運作，通訊仍然依靠讀取器發射訊號與標籤反向散射。</p>
+<p>它結合了被動式與主動式的一些優點。</p>
+<h4><strong>第二章：RFID/NFC 的無線電物理原理</strong></h4>
+<p>要真正了解 RFID/NFC，必須理解電磁感應、天線、共振及訊號調變等基本電子學概念。</p>
+<h4><strong>2.1 電磁感應原理</strong></h4>
+<p>NFC 使用的頻率是 13.56 MHz。</p>
+<p>當讀取器通電後，線圈會產生交變磁場。</p>
+<p>當另一個線圈靠近時，磁場變化會在線圈中產生感應電壓。</p>
+<p>這就是電磁感應（Electromagnetic Induction）。</p>
+<p>可以利用法拉第電磁感應定律理解：</p>
+<p>\[ V=-N\frac{d\Phi}{dt} \]</p>
+<p>其中：</p>
+<ul>
+<li>\(V\)：感應電壓。</li>
+<li>\(N\)：線圈匝數。</li>
+<li>\(\Phi\)：通過線圈的磁通量。</li>
+<li>\(d\Phi/dt\)：磁通量隨時間變化的速度。</li>
+</ul>
+<p>當手機靠近 NFC 標籤時，手機的 NFC 線圈產生磁場，標籤線圈接收到能量，因此可以啟動內部晶片。</p>
+<p>這也是 NFC 標籤不需要電池就能運作的原因。</p>
+<h4><strong>2.2 LC 共振電路</strong></h4>
+<p>NFC 天線不是單純一條導線，而是線圈與電容所構成的 LC 共振電路。</p>
+<p>其共振頻率為：</p>
+<p>\[ f_0=\frac{1}{2\pi\sqrt{LC}} \]</p>
+<p>其中：</p>
+<ul>
+<li>\(f_0\)：共振頻率。</li>
+<li>\(L\)：線圈電感。</li>
+<li>\(C\)：電容。</li>
+</ul>
+<p>NFC 的工作頻率是 13.56 MHz，因此天線設計必須讓 LC 電路在適當條件下接近這個頻率。</p>
+<p>例如：</p>
+<p>如果天線線圈的電感為 \(1.5\,\mu H\)，則所需的理想等效電容量約為：</p>
+<p>\[ C=\frac{1}{(2\pi f_0)^2L} \]</p>
+<p>代入 13.56 MHz：</p>
+<p>\[ C\approx91.8\,pF \]</p>
+<p>這個數字是理想化的示例。實際設計還必須考慮晶片輸入電容、線圈寄生電容、PCB、外殼及周圍金屬造成的影響。</p>
+<h4><strong>2.3 NFC 為什麼必須靠近？</strong></h4>
+<p>NFC 主要透過近場磁耦合傳遞能量與資訊。</p>
+<p>在近距離條件下，兩個線圈的磁場耦合效率較高。</p>
+<p>距離增加後，磁場耦合迅速減弱，因此通訊距離通常只有數公分。</p>
+<p>這種特性反而帶來一項重要優點：</p>
+<p><strong>使用者必須主動將手機或卡片靠近設備，才能觸發操作。</strong></p>
+<p>例如：</p>
+<ul>
+<li>手機靠近門禁讀取器。</li>
+<li>手機靠近音樂玩具。</li>
+<li>手機靠近產品說明標籤。</li>
+<li>手機靠近設備維護標籤。</li>
+</ul>
+<p>這種有意識的接觸動作，可以讓操作更加直覺，也減少遠距離誤觸。</p>
+<h4><strong>2.4 RFID 的訊號傳輸方式</strong></h4>
+<p>RFID 的通訊並不是所有標籤都主動發射無線電訊號。</p>
+<p>以被動式 RFID 為例，常見方式是反向散射（Backscatter）。</p>
+<p>讀取器發射電磁波後，標籤透過改變天線負載阻抗，使反射回去的訊號產生變化。</p>
+<p>讀取器再偵測這些變化，還原標籤傳送的資料。</p>
+<p>NFC 也會使用負載調變（Load Modulation）等方式完成標籤與讀取器之間的通訊。</p>
+<p>這就是為什麼被動式 NFC 標籤即使沒有電池，也能把資料傳回手機。</p>
+<h4><strong>第三章：RFID/NFC 的頻率種類與技術規格</strong></h4>
+<p>不同頻率的 RFID，其天線尺寸、讀取距離、穿透能力及適用環境都有很大差異。</p>
+<h4><strong>3.1 三種主要 RFID 頻率</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/k5Ce5vGqcwX2lgDGp_TJdTf0KbO3pNu-0HhdBDRWcs17VdKXM8eg0QUSlzSIK2CFdtP_6-_ywTsiza4bxmaOayGucOachTZUDEFqZIgpLOkziTIkHVQw8UAXf4NGNEBhz0NAfcH4jU5XPd6rHk2cLHq2XIYN-1S1VpLZP8XXjkg?purpose=inline">Brelok zbliżeniowy ATLO-514S/N*P100 opakowanie 100 • Cena, Opinie - Allegro</a></p>
+<p><strong>LF：低頻 RFID</strong></p>
+<p>125–134.2 kHz</p>
+<ul>
+<li>讀取距離：通常數公分至十幾公分，視系統而定。</li>
+<li>常見於門禁卡、動物晶片及工業識別。</li>
+<li>對水分環境的敏感程度通常較低。</li>
+<li>資料容量通常較小。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/dq5iBHb6hr_flKn9VXlZj1Ov72XrjzPdJhcgQZYaK7l0jCOSfLEzMy5ZVF_8pMCn_WNhq98MKqayxvKIdbyLrFmSB0-712--Brl9SrKc28ualRa2KmWgs4oCYFBmKNa7l41oSjYuAdcv58Ma3aIcfeRk7BA7QJQb928SfUUJp4g?purpose=inline">NTAG213 13.56 MHz 144 Bytes NFC Tag Sticker – QuartzComponents</a></p>
+<p><strong>HF：高頻 RFID</strong></p>
+<p>13.56 MHz</p>
+<ul>
+<li>常見讀取距離：數公分。</li>
+<li>部分 ISO 15693 系統可以達到更遠距離。</li>
+<li>支援 NFC、智慧卡及圖書館管理。</li>
+<li>可儲存文字、網址及其他資料。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/3snE0lLP37IWSp6-W3rKTxacejjwGt2hNln9TR0hWMk2oijtOBpjniRY0XuPmCFPWr6ULCgvDG9YRx9wSbNU-qEbPtN7Db8oJSb3Hka35TG4nx3DKU62CPZp2lO_s4nj5PP9CogcatXnt4s1ZDRQgIALrShSIxq0MqzFO5bbPhY?purpose=inline">Long Range 860mhz-960mhz ISO18000-6C UHF RFID Asset Tags EPC Class1 Gen2 Rewritable Printable Sticker Inlay</a></p>
+<p><strong>UHF：超高頻 RFID</strong></p>
+<p>約 860–960 MHz</p>
+<ul>
+<li>常見讀取距離：數公尺。</li>
+<li>部分設備可達十公尺以上。</li>
+<li>適合大量商品、物流及倉儲管理。</li>
+<li>可以同時盤點多個標籤。</li>
+</ul>
+<p>上述距離是常見應用概況，不是保證值。實際距離會受到發射功率、天線增益、標籤方向、金屬遮蔽、環境反射及法規限制影響。</p>
+<h4><strong>3.2 主要 RFID/NFC 國際標準</strong></h4>
+<p>實際開發產品時，不能只看工作頻率，還必須注意通訊協定。</p>
+<table>
+<thead>
+<tr>
+<th>標準</th>
+<th>技術內容</th>
+<th>常見應用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISO/IEC 14443</td>
+<td>近距離智慧卡</td>
+<td>門禁、交通卡、付款</td>
+</tr>
+<tr>
+<td>ISO/IEC 15693</td>
+<td>鄰近式智慧卡</td>
+<td>圖書館、工業標籤</td>
+</tr>
+<tr>
+<td>ISO/IEC 18092</td>
+<td>NFC 通訊協定</td>
+<td>NFC 裝置互通</td>
+</tr>
+<tr>
+<td>ISO/IEC 18000</td>
+<td>RFID 空中介面系列</td>
+<td>各種 RFID 系統</td>
+</tr>
+<tr>
+<td>EPC Gen2 / ISO 18000-63</td>
+<td>UHF RFID</td>
+<td>商品及物流</td>
+</tr>
+</tbody>
+</table>
+<p>值得注意的是，ISO/IEC 14443 又分為 Type A、Type B 等不同技術，並不是所有讀取器都能支援所有卡片。</p>
+<p>NFC Forum 將 NFC 標籤定義為不同類型，例如 Type 2、Type 4、Type 5 等，這些類型在底層通訊協定及記憶體結構上有所不同。</p>
+<p>可參考：</p>
+<ul>
+<li><a href="https://nfc-forum.org/learn/nfc-technology/?utm_source=chatgpt.com">NFC Forum：NFC Technology 技術介紹</a></li>
+<li><a href="https://nfc-forum.org/build/specifications?utm_source=chatgpt.com">NFC Forum：完整技術規格</a></li>
+<li><a href="https://www.iso.org/obp/ui?_escaped_fragment_=iso:std:iso-iec:15693:-3:ed-4:v1:en&amp;utm_source=chatgpt.com">ISO/IEC 15693 標準</a></li>
+</ul>
+<h4><strong>3.3 NFC 的 NDEF 資料格式</strong></h4>
+<p>這是 NFC 應用開發中非常重要的觀念。</p>
+<p>NDEF（NFC Data Exchange Format）是 NFC Forum 所制定的資料交換格式。</p>
+<p>它的目的，是讓不同廠商製造的 NFC 標籤及讀取設備，可以使用一致的資料結構交換資訊。</p>
+<p>例如，NFC 標籤可以儲存：</p>
+<ul>
+<li>網站 URL。</li>
+<li>純文字。</li>
+<li>電子郵件資訊。</li>
+<li>電話號碼。</li>
+<li>藍牙配對資訊。</li>
+<li>應用程式定義的資料。</li>
+</ul>
+<p>假設有一個 NFC 標籤，其內容是：</p>
+<pre><code class="language-plaintext">https://example.com/music/001
+</code></pre>
+<p>手機讀取標籤後，便可以將網址交給瀏覽器開啟。</p>
+<p>另一種情況是，標籤內儲存文字：</p>
+<pre><code class="language-plaintext">歡迎使用智慧音樂播放器
+請感應標籤開始播放故事。
+</code></pre>
+<p>手機讀取後就可以顯示文字。</p>
+<p>NDEF 並不是無線通訊本身，而是無線通訊完成後，雙方用來解讀資料的共同格式。</p>
+<p>這個區別非常重要：</p>
+<ul>
+<li>RFID 通訊協定：負責無線傳輸。</li>
+<li>NFC Tag 技術：負責標籤的識別與資料存取。</li>
+<li>NDEF：負責資料的格式與意義。</li>
+<li>URL/API：負責連接網際網路服務。</li>
+</ul>
+<p>可參考 <a href="https://nfc-forum.org/build/specifications/?utm_source=chatgpt.com">NFC Forum NDEF 與標籤規格</a>。</p>
+<h4><strong>第四章：NFC 標籤的種類及電子晶片</strong></h4>
+<p>如果想自行製作 NFC 電子產品，首先要了解標籤內部的晶片。</p>
+<h4><strong>4.1 常見 NFC 晶片</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/X6AsFhzT4reVApYmWlYVDAWRUqq0MMmZFq-s2Hus7-5FHe2Rw8gvP4NWIWuJB5L3HRXWm39xxnlrrI_RBIfboRAFLMTPvHqgU_f2JaSzJneh4QAawo04quPG-GDXXisjW99h8O5DN8VdnR6cEAYkVumlCMgT0sqr0bRBOpoT1U4?purpose=inline">NFC chips for NFC Tools</a></p>
+<p><strong>NTAG213</strong></p>
+<p>144 bytes 使用者記憶體</p>
+<ul>
+<li>適合網址、簡短資訊。</li>
+<li>成本低。</li>
+<li>手機相容性廣。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/F-MBfs4QKLLWWRoOCeDcXU2vFYxMCDgUP278zKCXCMF3pSvdRtHnUCYkpbC7qgXHPQtVebfF6W3fbJlqQIjFzgYiJ2fruly_KowInMOOwUhgUzndCwOapdMjG1TeHnKjpy0_X4LkL6rejBI1n4ZkJx9mDGV5fMqBsUJZuucDfpc?purpose=inline">NFC Sticker - NXP NTAG215 (white) - NFC.CARDS</a></p>
+<p><strong>NTAG215</strong></p>
+<p>504 bytes 使用者記憶體</p>
+<ul>
+<li>適合較多 NDEF 資料。</li>
+<li>常見於互動玩具及收藏品。</li>
+<li>適合一般 DIY。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/VyUiWNpe_lOuntDExHMEBRoUtDzX-36bP6hWWOpKMOFkKW83zLfsYaaAe8bOip5nvOOvSwNABWT1dOVfhZ9p1Cb13veBamyZaV7mSbALJ612epzSZsjwKu3eDTn7Ow0F38FoQkp8y-ECXP9K9tVQYzJtxy0PsjxiW_Eq5g8Y63w?purpose=inline">NFC SUPPLY – günstige NFC tags, nachhaltige NFC Holzkarten, Ntag215 Coins…</a></p>
+<p><strong>NTAG216</strong></p>
+<p>888 bytes 使用者記憶體</p>
+<ul>
+<li>容量較大。</li>
+<li>適合較複雜的資料。</li>
+<li>可儲存較長網址或文字。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/KTfftcfXfgs0PeKuqUmoE7kDTpq98zHd0S3RQ-0_7aePWXRGyeXSlEMhUhn3aAzIZuk8r1D1kClOvx6BtAICfxnWFJilxIump6-q4SlnL7qTcJdMzgZOWDXfVuQe1QH_nxiwUavyxLaT-oMMGbwbUQBSJT15QzJZGUJFO2tTbXY?purpose=inline">Best-in-Class NFC Frontend with Integrated MCU | NXP Semiconductors</a></p>
+<p><strong>MIFARE DESFire EV3</strong></p>
+<p>安全智慧卡系列</p>
+<ul>
+<li>支援加密及安全認證。</li>
+<li>適合門禁及票證系統。</li>
+<li>可建立多應用程式資料結構。</li>
+</ul>
+<p>上述容量是各型號的使用者記憶體容量，不是晶片全部記憶體。實際可用空間還要扣除格式及系統資訊。</p>
+<h4><strong>4.2 NFC 標籤內部構造</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/S7VjsRHTjpL8NNhk4P6hWgBoIK8KtsoNfVsszZxzC1cbHMruxQT-7v1i0TF8Oc09PlCTFzSwoFZbrn3ECzNWy3-XpQp5eFMOfifpHk5hkY3dhnSpFRKPL1XZcR5mxYDeWgeL1SGylIqRfaMOMtDxVwuZqeTj5Mpdrei0FXH-wXk?purpose=inline">Etiquetas RFID Programables Fudan 213 NFC Wet Inlay de 25 mm Redondas - 13.56MHz ISO14443A para Gestión de Inventario / Wearables</a></p>
+<p><a href="https://mx.bestdealplus.com/product/110297405/Etiquetas-RFID-Programables-Fudan-213-NFC-Wet-Inlay-de-25-mm-Redondas-13-56MHz-ISO14443A-para-Gestion-de-Inventario?utm_source=chatgpt.com">mx.bestdealplus.com</a></p>
+<p>一般 NFC 貼紙由以下部分組成：</p>
+<ol>
+<li>天線線圈：接收電磁能量及傳送訊號。</li>
+<li>NFC 晶片：執行識別及資料讀寫。</li>
+<li>封裝層：保護晶片與線圈。</li>
+<li>黏著層：方便貼在物品表面。</li>
+<li>保護材料：避免物理損傷。</li>
+</ol>
+<p>其中天線尺寸對讀取效果有相當大的影響。</p>
+<p>如果將標籤貼在金屬物體上，金屬可能改變天線的電磁特性，使讀取距離大幅縮短，甚至完全無法讀取。</p>
+<p>因此，市面上有一種專門的 On-Metal NFC Tag，在標籤天線與金屬表面之間加入特殊隔離材料。</p>
+<h4><strong>4.3 NFC 標籤的記憶體與 UID</strong></h4>
+<p>每個 NFC 標籤通常具有一個 UID（Unique Identifier，唯一識別碼）。</p>
+<p>例如：</p>
+<pre><code class="language-plaintext">04:A3:91:72:BC:5D:80
+</code></pre>
+<p>這是標籤的識別資訊，可以用來辨識不同標籤。</p>
+<p>但是必須注意：</p>
+<p><strong>UID 不等於密碼，也不等於不可複製的安全身分。</strong></p>
+<p>部分標籤可以模擬或複製 UID，因此如果用於門禁、付款或高安全性用途，不能單靠 UID 判斷使用者是否合法。</p>
+<p>比較好的方式是：</p>
+<ul>
+<li>UID 用於一般識別。</li>
+<li>密碼或金鑰用於驗證。</li>
+<li>加密挑戰回應用於防止偽造。</li>
+<li>後端資料庫負責授權及紀錄。</li>
+</ul>
+<h4><strong>第五章：NFC 讀取器及電子控制硬體</strong></h4>
+<p>如果想自行製作一套 NFC 感應裝置，最重要的就是選擇讀取器晶片。</p>
+<h4><strong>5.1 常見 NFC 讀取模組</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/SO_Ofal3PDOXpZD5ERtAYaG3NjVxBgK-nODWEF7MLC8xxUZ4PdqKINYIigiCjhO_HO3BMHdOBnmUk5hDJeSk1JpK0nlJCdk2c04Q8Qk0fP4BLv3Izd7pGwJsCS8cZArx_BgcdybkhPjZlEiczUBaIMvHG0eAcEqCb2X-KrzhSXo?purpose=inline">RFID MFRC-522 RC522 RF IC Card Sensor Module With S50 Key Card Keychain For Arduino UNO Mega 2560 R3 Nano Raspberry Pi NFC RFID Card Reader Module Kit | Daraz.com.bd</a></p>
+<p><strong>MFRC522</strong></p>
+<p>入門推薦</p>
+<ul>
+<li>工作頻率：13.56 MHz。</li>
+<li>支援 ISO/IEC 14443A。</li>
+<li>常見 SPI 介面。</li>
+<li>價格便宜。</li>
+<li>適合 Arduino 入門實驗。</li>
+</ul>
+<p>注意：不是完整通用 NFC 讀取器，不能讀取所有 NFC 協定或卡片。</p>
+<p><a href="https://images.openai.com/static-rsc-4/913C8YjVhKOXSsOdjAvYAMGwKoC1E8ceBdP4hN0uUYBQKHdXfuTfBgjEiH9-jlCZ6BCDsus2QPPk8YU0GuhFjoOvXAWpsF50oMPrM9Aui06epayHZLt2J6LRF8Ye1GyClq271rScYacn3BSNkWqIGV-lRuCZfxm3gYldt6GAaec?purpose=inline">PN532 NFC RFID V3 Reader/Writer Module for Arduino | SCCCLTD</a></p>
+<p><strong>PN532</strong></p>
+<p>DIY NFC 推薦</p>
+<ul>
+<li>支援多種 NFC 工作模式。</li>
+<li>支援 ISO/IEC 14443A/B 等功能。</li>
+<li>可使用 I²C、SPI、UART。</li>
+<li>適合 Arduino、ESP32、Raspberry Pi。</li>
+<li>適合製作讀寫器及互動裝置。</li>
+</ul>
+<p>是相當適合學習 NFC 的模組。</p>
+<p><a href="https://images.openai.com/static-rsc-4/fD4H-ODNyfytJZD7ZgLoZk05bmAPqOAsJY-Z3n3SYhHk6OnZORKvPeerZ5nE3d1RqZpBXfg4HfM8lpNg7q_GK2KPFnvvT7tsQi7cGskedDMOuydyUbAoP9jrOUVrwsJTwKkTUEHIazeUBXBXX8Pz70y1-evtzZaG5R-C3QIocUA?purpose=inline">NXP SEMICONDUCTORS PN7160 USER MANUAL Pdf Download | ManualsLib</a></p>
+<p><strong>PN7160</strong></p>
+<ul>
+<li>新一代 NFC 控制器。</li>
+<li>支援多種 NFC 操作模式。</li>
+<li>適合嵌入式產品。</li>
+<li>可用於工業設備及智慧家庭。</li>
+<li>比較適合進階產品開發。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/qJCDUxSQaiqJMYAv-1mTQL99aAd4ZqN7F6AAhrtcXmmiFf8zzQG3WRZPzCCzKx1r7RPBeOO3S6pQnJDFlY-0CgI1Wv23QeyhWOZILgYVHL7QkHzSLCteuOXPc0zPXosII2LKi3OAoJBCK5jsb0-uHJzamYQgkk5PpvLCP5qwF_c?purpose=inline">ST25R3916-DISCO STMicroelectronics | Development Boards, Kits, Programmers | DigiKey</a></p>
+<p><strong>ST25R3916</strong></p>
+<ul>
+<li>高性能 NFC 讀取器系列。</li>
+<li>適合複雜的天線設計。</li>
+<li>支援多種非接觸式標準。</li>
+<li>適合工業級設備。</li>
+</ul>
+<p>產品規格可參考 <a href="https://www.nxp.com/products/rfid-nfc/nfc-hf%3AMC_71110?tid=FSH&amp;utm_source=chatgpt.com">NXP RFID/NFC 開發資源</a>。</p>
+<h4><strong>5.2 微控制器（MCU）</strong></h4>
+<p>NFC 讀取器本身通常不負責全部業務邏輯，還需要一個微控制器。</p>
+<p>常見選擇如下：</p>
+<p><a href="https://images.openai.com/static-rsc-4/PqshDIx-JfU9TgpWAN5KhKQJWxIK3NOi87G0lwzTVUuNpi8BVLJ4v4c5sjXula-uYtVDYco4NvG7GLhWxTa_ZXridVWLX6F0Io_lIz914hoYo-b9QMx43nqBP8vQ8lxGkpgOZKeu0rrkj1_Ar7sY9pvHJ-iKc6K8D12Gg1aoLng?purpose=inline">ESP32 Development Board WiFi Bluetooth Module Dual Core ESP-WROOM-32 CH9102- | eBay</a></p>
+<p><strong>ESP32</strong></p>
+<ul>
+<li>Wi-Fi。</li>
+<li>Bluetooth。</li>
+<li>GPIO。</li>
+<li>SPI、I²C、UART。</li>
+<li>適合 IoT 裝置。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/vbjr2b7lNz16-Vcmshp__unq_aFD0_CKTBptKKmv0oX-0SI9KqtJesJsAOkFsVQ6yRPp85yI_G3QrVIaFzZaUKjV3uTv9T5FKFKmAjy7GGg7O-DxjLPCCf80lHGWzUtg4WKeHyxHb7Um0-hHjV9pQRDryzZyuT6ZJ7umSorJOKI?purpose=inline">Buy Arduino UNO R4 WiFi | Buy in Australia | Pakronics | ARD-ABX00087 Arduino AG</a></p>
+<p><strong>Arduino Uno</strong></p>
+<ul>
+<li>入門容易。</li>
+<li>範例豐富。</li>
+<li>適合學習電子電路。</li>
+<li>網路功能需另外搭配硬體。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/DmWcWuWiE_1p1n8KM0anJgO7TMv1lPTVbtc5dCUctcM_vjm0oA5vd4VcghuzcavAHEJ5CG-z743lbnYRfQBJg6AV-jIrZa0MGmR6Utsbpwj7Z-OTrPb6XrjYkKjGQxMXdhUOLbkSlxLgXSCWmlG9sWwNV_oQ1QSRne5V1V7B0jU?purpose=inline">Raspberry Pi 5</a></p>
+<p><strong>Raspberry Pi</strong></p>
+<ul>
+<li>Linux 作業系統。</li>
+<li>可執行 Python、Rust。</li>
+<li>可直接建立 Web Server。</li>
+<li>適合複雜的網路應用。</li>
+</ul>
+<p><a href="https://images.openai.com/static-rsc-4/uSKQrzQ_fFDEgFGBmkKRksvMnKj48KHP0o2piAM5XIViW_WtGLay8TfTRRvchf3XBVaZucusmzGiAyRsEBgJZpIY-GF474MkZ9FNh82IHKHnKxhYigkZxNKFanDgwlXabXLIJhT2IXHcUbLc3baZQeZvQdRQVGShyVirQakPKCI?purpose=inline">STM32F401RE NUCLEO Development Board</a></p>
+<p><strong>STM32</strong></p>
+<ul>
+<li>工業級嵌入式應用。</li>
+<li>GPIO、SPI、I²C。</li>
+<li>適合量產設備。</li>
+</ul>
+<p>如果希望製作可以連接網際網路的 NFC 裝置，我會優先考慮 ESP32。</p>
+<p>因為它本身具有 Wi-Fi 和 Bluetooth，不必另外購買網路通訊模組。</p>
+<h4><strong>5.3 NFC 電子系統的基本架構</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/6nJz_eXpLSctEllT9pa6C0d5pbb0kmd3wlJUayaqEy2627jaqw1Qk7YFBpD3-3R9c9mpuF2n2kIdhZwSHZJap1j7HoUO6W9bB8xg29TGC4CsBFTVKoemVVFZ0Ouvf5mAnNEOiquKvmFn7vwJk8iHa7EpyOV_P-ADduUT6NgIKd8?purpose=inline">No Tag scnned ESP32 with PN532 testes oder SPI and I2C - ESPHome - Home Assistant Community</a></p>
+<p><a href="https://community.home-assistant.io/t/no-tag-scnned-esp32-with-pn532-testes-oder-spi-and-i2c/348601?utm_source=chatgpt.com">community.home-assistant.io</a></p>
+<p>一套基本系統可以由以下硬體組成：</p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32</td>
+<td>系統控制中心</td>
+</tr>
+<tr>
+<td>PN532</td>
+<td>NFC 讀取器</td>
+</tr>
+<tr>
+<td>NFC Tag</td>
+<td>物品識別</td>
+</tr>
+<tr>
+<td>OLED 顯示器</td>
+<td>顯示讀取資訊</td>
+</tr>
+<tr>
+<td>蜂鳴器</td>
+<td>感應成功提示</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>狀態顯示</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>連接網際網路</td>
+</tr>
+<tr>
+<td>電源模組</td>
+<td>供應穩定電力</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>5.4 電路連接方式</strong></h4>
+<p>以 ESP32 搭配 PN532 的 I²C 模式為例：</p>
+<table>
+<thead>
+<tr>
+<th>PN532</th>
+<th>ESP32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>依模組規格接 3.3V 或 5V</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>SDA</td>
+<td>GPIO 21</td>
+</tr>
+<tr>
+<td>SCL</td>
+<td>GPIO 22</td>
+</tr>
+</tbody>
+</table>
+<p>注意：不同 ESP32 開發板的腳位配置可能不同，PN532 模組的供電及邏輯電壓也要依電路板規格確認，不可以直接假設所有模組都能承受 5V 邏輯訊號。</p>
+<h4><strong>5.5 韌體程式的基本邏輯</strong></h4>
+<p>以下是簡化的 Arduino 程式邏輯：</p>
+<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+#include &lt;Adafruit_PN532.h&gt;
+
+#define SDA_PIN 21
+#define SCL_PIN 22
+
+Adafruit_PN532 nfc(SDA_PIN, SCL_PIN);
+
+void setup() {
+    Serial.begin(115200);
+
+    nfc.begin();
+
+    uint32_t version =
+        nfc.getFirmwareVersion();
+
+    if (!version) {
+        Serial.println("找不到 NFC 模組");
+        while (1);
+    }
+
+    nfc.SAMConfig();
+
+    Serial.println("NFC Reader Ready");
+}
+
+void loop() {
+    uint8_t uid[7];
+    uint8_t uidLength;
+
+    bool success = nfc.readPassiveTargetID(
+        PN532_MIFARE_ISO14443A,
+        uid,
+        &amp;uidLength
+    );
+
+    if (success) {
+        Serial.print("UID: ");
+
+        for (int i = 0; i &lt; uidLength; i++) {
+            Serial.print(uid[i], HEX);
+            Serial.print(" ");
+        }
+
+        Serial.println();
+        delay(1000);
+    }
+}
+</code></pre>
+<p>這段程式展示的是讀取 ISO/IEC 14443A 標籤 UID 的基本方式，尚未包含 NDEF 解析、網路連線及安全驗證。</p>
+<h4><strong>第六章：RFID/NFC 與網際網路結合的技術架構</strong></h4>
+<p>這是 RFID/NFC 真正產生巨大應用價值的地方。</p>
+<p>單純的 NFC 標籤，只能提供有限的識別及資料儲存能力。</p>
+<p>當它與 Wi-Fi、Bluetooth、TCP/IP、HTTP、資料庫及雲端伺服器結合後，就可以形成一套完整的 IoT（Internet of Things，物聯網）系統。</p>
+<h4><strong>6.1 從標籤到雲端的資料流</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/YPZLWy5GGrBnydXdc49I76O-eeNtXnU-VWz4y5UwGG-HKTQJY1XUr5RC4Bs636E8kTsIcThdbvVHpQzWFu81bhA_tuiGyISYhmDRP20TJUa_5agb0sH3CmIQVP7pF4X68ozNoWBsvJ3Juwdwizq1WNCtGm3xRFTsTk-OPt31RrY?purpose=inline">ESP32 RFID User Management System with Web Server | Random Nerd Tutorials</a></p>
+<p><a href="https://randomnerdtutorials.com/esp32-rfid-user-management-web-server/?utm_source=chatgpt.com">randomnerdtutorials.com</a></p>
+<p>完整資料流程：</p>
+<ol>
+<li>NFC 標籤提供 UID 或 NDEF 資料。</li>
+<li>NFC 讀取器讀取標籤。</li>
+<li>微控制器取得資料。</li>
+<li>微控制器透過 Wi-Fi 連接路由器。</li>
+<li>使用 HTTP 或 MQTT 傳送資料。</li>
+<li>後端伺服器接收資料。</li>
+<li>資料庫查詢標籤對應的物品資訊。</li>
+<li>系統執行指定操作。</li>
+<li>手機、電腦或其他裝置顯示結果。</li>
+</ol>
+<p>這裡有兩種不同的應用架構。</p>
+<p><strong>架構 A：手機直接讀取 NFC 標籤</strong></p>
+<pre><code class="language-plaintext">NFC Tag
+   |
+   | NFC
+   v
+Smartphone
+   |
+   | Wi-Fi / 4G / 5G
+   v
+Internet
+   |
+   v
+Web Server
+   |
+   v
+Database
+</code></pre>
+<p>這種架構最簡單。</p>
+<p>標籤只要儲存網址，手機就可以直接開啟網站。</p>
+<p>不需要額外購買 NFC 讀取器或 ESP32。</p>
+<p><strong>架構 B：固定式 NFC 讀取器連接網路</strong></p>
+<pre><code class="language-plaintext">NFC Tag
+   |
+   | NFC
+   v
+PN532 Reader
+   |
+   | SPI / I2C / UART
+   v
+ESP32
+   |
+   | Wi-Fi
+   v
+MQTT / HTTP
+   |
+   v
+Cloud Server
+   |
+   v
+Database
+   |
+   v
+Web Dashboard
+</code></pre>
+<p>這種架構適合：</p>
+<ul>
+<li>門禁控制。</li>
+<li>智慧家庭。</li>
+<li>自動化設備。</li>
+<li>工廠管理。</li>
+<li>自助服務設備。</li>
+<li>自動啟動音樂或其他電子設備。</li>
+</ul>
+<h4><strong>6.2 HTTP API 的應用</strong></h4>
+<p>假設 NFC 標籤讀取到：</p>
+<pre><code class="language-plaintext">04A39172BC5D80
+</code></pre>
+<p>ESP32 可以向伺服器發送：</p>
+<pre><code class="language-http">POST /api/nfc/scan
+Content-Type: application/json
+</code></pre>
+<p>JSON 資料：</p>
+<pre><code class="language-json">{
+  "uid": "04A39172BC5D80",
+  "device": "living-room-reader",
+  "event": "tag_detected"
+}
+</code></pre>
+<p>伺服器接收到資料後，查詢資料庫：</p>
+<pre><code class="language-sql">SELECT *
+FROM nfc_tags
+WHERE uid = '04A39172BC5D80';
+</code></pre>
+<p>假設資料庫有以下紀錄：</p>
+<table>
+<thead>
+<tr>
+<th>UID</th>
+<th>名稱</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04A39172BC5D80</td>
+<td>音樂故事 001</td>
+<td>播放故事</td>
+</tr>
+<tr>
+<td>04A39172BC5D81</td>
+<td>音樂故事 002</td>
+<td>播放音樂</td>
+</tr>
+<tr>
+<td>04A39172BC5D82</td>
+<td>客廳燈光</td>
+<td>開啟燈光</td>
+</tr>
+</tbody>
+</table>
+<p>系統就能依照識別結果執行不同操作。</p>
+<h4><strong>6.3 MQTT 的應用</strong></h4>
+<p>MQTT 是一種非常適合 IoT 的輕量級訊息傳輸協定。</p>
+<p>它採用 Publish/Subscribe 模型。</p>
+<p>例如：</p>
+<p>ESP32 將 NFC 事件發布到：</p>
+<pre><code class="language-plaintext">home/nfc/reader01
+</code></pre>
+<p>訊息內容：</p>
+<pre><code class="language-json">{
+  "uid": "04A39172BC5D80",
+  "action": "play_music"
+}
+</code></pre>
+<p>音樂伺服器訂閱這個 Topic，收到訊息後就播放音樂。</p>
+<p>MQTT 的優點是：</p>
+<ul>
+<li>傳輸負擔小。</li>
+<li>適合低功耗設備。</li>
+<li>支援多個設備互相溝通。</li>
+<li>可以透過 Broker 集中管理。</li>
+<li>適合智慧家庭及工業物聯網。</li>
+</ul>
+<p>例如，一個家庭有十個 NFC 讀取器，都可以將訊息傳送到同一個 MQTT Broker，再由不同的應用程式接收。</p>
+<h4><strong>6.4 雲端資料庫</strong></h4>
+<p>NFC 標籤通常不應該直接儲存所有應用資料。</p>
+<p>比較好的做法是只儲存一個唯一識別碼或網址，將大量資料放在伺服器。</p>
+<p>例如：</p>
+<pre><code class="language-plaintext">NFC Tag
+   |
+   +---- ID: STORY-0001
+                  |
+                  v
+            Cloud Database
+                  |
+                  +-- 名稱
+                  +-- 封面圖片
+                  +-- 音樂檔案
+                  +-- 播放順序
+                  +-- 使用者權限
+                  +-- 更新日期
+</code></pre>
+<p>這種方式有一個重要優點：</p>
+<p><strong>即使 NFC 標籤完全沒有改變，也可以在雲端更新它所代表的內容。</strong></p>
+<p>例如原本標籤代表一首歌曲，日後可以在資料庫中改成另一首歌曲。</p>
+<h4><strong>第七章：RFID/NFC 與網際技術結合的常見應用</strong></h4>
+<h4><strong>7.1 智慧門禁與社區管理</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/-vfnz0YBzQmEFAMfPZfRKVviU69sVSlslSCVlItYdwqBdi6pjJU4oKZHqAfLF1D1FBlw9TuBHjK-6uUYVJPlBk01oX1gWD9ggybRU0dpdpfNX_Hs9YrWH04UuN35bz0TlwkTYM-S8wo7l-cbYNdp81eHKwnCakTb9YJf60d81EM?purpose=inline">NFC Keyless Entry for Access Control and Door Intercoms</a></p>
+<p><a href="https://cie-group.com/how-to-av/videos-and-blogs/nfc-keyless-entry?utm_source=chatgpt.com">cie-group.com</a></p>
+<p>這是 RFID 最普遍的應用之一。</p>
+<p>住戶持有感應卡或手機，靠近門口讀取器，系統就會判斷是否具有進入權限。</p>
+<p>基本流程：</p>
+<ol>
+<li>讀取器讀取卡片資料。</li>
+<li>系統取得卡片識別資訊。</li>
+<li>伺服器查詢住戶資料庫。</li>
+<li>判斷是否具有通行權限。</li>
+<li>符合條件時，控制電子鎖。</li>
+<li>記錄進出時間。</li>
+</ol>
+<p>如果與網際網路結合，還可以增加：</p>
+<ul>
+<li>住戶手機遠端授權。</li>
+<li>訪客 QR Code 或臨時憑證。</li>
+<li>包裹送達通知。</li>
+<li>公共區域進出紀錄。</li>
+<li>管理員遠端停用遺失的憑證。</li>
+</ul>
+<p>但要注意，UID 複製風險不能忽視。真正的門禁安全應採用具有密碼學認證的智慧卡及安全的後端授權機制。</p>
+<h4><strong>7.2 智慧圖書館</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/uorvw037KC4thV5u1gcWp73zgcyKHted0qwbCA8IKLyiXRCebYVpzk6-LY8D5RsVbpLNGtZ0Yjga5mKNN0iRUPfjWviASU-N3yXuiI0VuRgk5GPTecEsnLaveX4MyGjWL0-4cpyQUCPaX1lBsHs048CL3s9vDK5m02Zcag6PSSA?purpose=inline">Library Management System | Biometric &amp; RFID Library Solution | Mantra Softech</a></p>
+<p><a href="https://www.mantratec.com/Solutions/Library-Solution?utm_source=chatgpt.com">mantratec.com</a></p>
+<p>圖書館可在每一本書上貼上 RFID 標籤。</p>
+<p>讀取器能一次辨識多本書，不必逐一掃描條碼。</p>
+<p>系統可以完成：</p>
+<ul>
+<li>自助借書。</li>
+<li>自助還書。</li>
+<li>庫存盤點。</li>
+<li>書籍尋找。</li>
+<li>防止未授權攜出。</li>
+<li>自動產生借閱紀錄。</li>
+</ul>
+<p>如果在每本書上增加 NFC 標籤，讀者還可以使用手機感應，開啟該書的作者介紹、電子目錄及相關閱讀資料。</p>
+<h4><strong>7.3 智慧物流及倉儲</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/kHWyCRn55NA7p_eAlA74XqyRd42pc7NRG07LZVSwHalcEqC7vcGRDSvb18AxGRVyNNHFmFKtIviz1Lxo_pdp27585G4ho_49zRTAb-XlD0hDGMwhTsULPiwKldB0Omn4iyybmBIIgXidF-FeWWJ-GYhEUvjUWnhXxkJuq0IPQ6A?purpose=inline">Warehouse RFID Scanners: How to Choose the Best (2024 Guide) | Cykeo</a></p>
+<p><a href="https://www.cykeorfid.com/how-to-choose-a-handheld-rfid-scanner-for-warehouse-operations/?utm_source=chatgpt.com">cykeorfid.com</a></p>
+<p>物流系統非常適合使用 UHF RFID。</p>
+<p>例如，一批商品有 500 個紙箱，每個紙箱貼上 RFID 標籤。</p>
+<p>當貨物通過讀取區域時，系統可以同時辨識多個標籤。</p>
+<p>應用包括：</p>
+<ul>
+<li>入庫自動登記。</li>
+<li>出庫核對。</li>
+<li>庫存盤點。</li>
+<li>物流追蹤。</li>
+<li>商品批次管理。</li>
+<li>生產履歷。</li>
+</ul>
+<p>相較於逐個掃描條碼，RFID 可以在適當的讀取環境下大幅減少人工操作。</p>
+<p>但倉儲環境中仍需要處理金屬貨架、液體及標籤方向所造成的讀取盲點。</p>
+<h4><strong>7.4 智慧醫療</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/Nj5gqCLQq7Mz26I27ghpsLYpwS2rzRfhQr41NS66I2SYykHUazPxTr8Cj3bnFfzXFnDLLyEczv7HIakZeeGE3wL9MeZztb_rBoE2W476MVtPUYqVwYoLghN-YYMpHujYIxan9Ltb8q0M-QRjfAV7_-AcXcgzClQ5KXxY4BiaiJU?purpose=inline">用RFID打通醫療安全與效率的任督二脈 | iThome</a></p>
+<p><a href="https://www.ithome.com.tw/tech/64356?utm_source=chatgpt.com">ithome.com.tw</a></p>
+<p>醫療院所可利用 RFID 管理：</p>
+<ul>
+<li>病患識別。</li>
+<li>藥品管理。</li>
+<li>醫療設備追蹤。</li>
+<li>血液及檢體管理。</li>
+<li>醫療耗材庫存。</li>
+</ul>
+<p>例如，病患配戴具有 RFID 的識別手環，護理人員可以利用讀取器確認病患身分及相關照護資訊。</p>
+<p>但醫療系統不能只憑 RFID 標籤就決定給藥或執行醫療處置，仍然需要多重身分核對及人工確認。</p>
+<h4><strong>7.5 智慧商品及防偽</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/q_v_kVIoHtDRbs5S3O6lm4nZ_7qu6-210vm_4PVG71jOn_MZpOUA82M2VavTnzA9yz2E3bpLT89d_M3xDwAEMkGJR06DUw8rYhyws2Jfee-LGmcruEnHNZciA5-DSwkJeNR5iww673hYfCEo_6mPhm-EX7Ggr8HYGVHJOFulGoo?purpose=inline">TROOF — Anti-counterfeiting: prove your products are genuine, with NFC</a></p>
+<p><a href="https://troof.io/?utm_source=chatgpt.com">troof.io</a></p>
+<p>在高價值商品上加入安全 NFC 晶片，可以讓消費者利用手機驗證產品。</p>
+<p>例如：</p>
+<ul>
+<li>精品包。</li>
+<li>高價酒類。</li>
+<li>電子產品。</li>
+<li>藝術品。</li>
+<li>藥品包裝。</li>
+</ul>
+<p>商品上的 NFC 標籤連接雲端資料庫，伺服器可以驗證晶片的密碼學憑證，並查詢商品資訊。</p>
+<p>此時要區分兩種情況：</p>
+<p>一般 NFC 標籤只提供一個可複製的網址或 UID，不能真正保證商品真偽。</p>
+<p>具有安全認證能力的 NFC 晶片，則可以利用密碼學機制提高防偽能力。</p>
+<h4><strong>7.6 智慧家庭控制</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/H4GXV7G8i4m_i3iZ-8iezCEBjNmO89ict2F1PwfL2F6QNd8Pa_O7rs09oyyi6nc2AIlc1TLotVBBGwGqmPmSYfFI8RwsKBPoJ0w9VbnlKzIzgTe6XdvzLcuQGc5s9CrMjGJtHykIGpiigdsA9HuWkCx7gLDm6krahAv1KJKeDZE?purpose=inline">Sonoff NFC-TAG - TAG's autocolantes NFC de proximidade por radiofrequência (2 pcs em 1 cartão) — Mauser</a></p>
+<p><a href="https://mauser.pt/095-1159/sonoff-nfc-tag-tag-s-autocolantes-nfc-de-proximidade-por-radiofrequencia-2-pcs-em-1-cartao?utm_source=chatgpt.com">mauser.pt</a></p>
+<p>在家中不同位置貼上 NFC 標籤，便能讓手機快速執行不同操作。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>標籤位置</th>
+<th>感應後的動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>床頭</td>
+<td>關閉燈光</td>
+</tr>
+<tr>
+<td>客廳</td>
+<td>啟動家庭娛樂</td>
+</tr>
+<tr>
+<td>書桌</td>
+<td>開啟工作模式</td>
+</tr>
+<tr>
+<td>廚房</td>
+<td>顯示食譜</td>
+</tr>
+<tr>
+<td>門口</td>
+<td>啟動離家模式</td>
+</tr>
+<tr>
+<td>音響旁</td>
+<td>播放指定音樂</td>
+</tr>
+</tbody>
+</table>
+<p>手機感應標籤後，可以透過 Home Assistant、HTTP API 或 MQTT 控制家中的設備。</p>
+<p>這種應用不一定需要 ESP32，因為手機本身就能讀取 NFC 標籤。</p>
+<h4><strong>7.7 NFC 智慧名片</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/rKDq7oSpb6yrXH7pBh4YNhWYH6CcMj87PqmLA_sSfIfYHU3G9Wy_q28YQpkh39fQ9GwlG_roRaLGj0tNywSIeF5NcVD9RV5PmqChYzcqmXdGh5RRfxGomfED1Nv5ztIh2DKGjvciGmmEFy3_KUp1CYWJkRD8xQcm_Q8pPY4118Y?purpose=inline">TAPiTAG Matte Shimmy PVC NFC Business Cards</a></p>
+<p><a href="https://tapitag.co/en-ca/products/contactless-digital-business-card-shimmy?utm_source=chatgpt.com">tapitag.co</a></p>
+<p>將 NFC 標籤放在名片上。</p>
+<p>手機碰觸後，可以開啟：</p>
+<ul>
+<li>個人網站。</li>
+<li>聯絡資料。</li>
+<li>電子郵件。</li>
+<li>LINE 官方帳號。</li>
+<li>社群網站。</li>
+<li>公司介紹。</li>
+<li>電子名片下載。</li>
+</ul>
+<p>傳統名片上的資訊印出後就不容易修改。</p>
+<p>NFC 智慧名片則可以透過雲端網站更新內容，而不必重新印製名片。</p>
+<h4><strong>第八章：NFC 與互動式玩具、音樂播放器的結合</strong></h4>
+<p>這是一個非常值得研究的應用方向。</p>
+<p>例如前面提到的 Tonies 類型音樂玩具，其核心概念就是：</p>
+<p><strong>利用一個具有識別功能的實體物件，觸發數位內容的播放。</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/BUh8GENtXQ6MkeDePxAYwVBK6HDchzQvD1b5CtuEt9AMgvE_jpNLlJ5fURBnWNeJ8fpHQInPl8zWQZNhqAT-217QgW-XKSZKx0LuOCt9yBHwo1H6ILbkPv3FXEvNXRpDbqSle7I_2le3wn7KCkDwwmuDTNQ5zl74UDBUEG-RJ6w?purpose=inline">Australian Toniebox review – Pickr</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/sho08azYDZfIvoa6KFtXhywMBgUgRAjWxT_bqqtb0YNKI1S-epzZ2YYRQx5cWro6oNpFPKMvfyIVXtCHEAhMy1afRmVRzmkWmpT9MnkLptUsj3M_wPFYDThEgY4COLcLDDYSaSO9JMg89mCQexXPtx5jNnlMrnO9UfD2ZhojUJo?purpose=inline">First Steps Toward the RFID Edition | Details | Hackaday.io</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/WGXRHJf59Ibmaox3n34i5HowKi8qcBe1YWWZwBAhNoc8QWo4JmoivPC4-u7vBVViw9Wec14nm7DhkGiEWxhzN5F3zMFE-Gut_52aVMMJxSJanU3_6VWCq19vwjF6XW0-wCcQfIQC-IdPZCVJPDcPZjN8k6PdGEdc5y6rnfpcQlM?purpose=inline">Kreativ-Tonie mit Spotify bespielen – 2 einfache Methoden (2026)</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/-_Nru4XjTWFe5CiWvwva1DGtABorh3G_51I5rFDWJg_USJ7k98q9DTxgH-soAqU1c8okzwVep27ZRZIRLdPu-4Lf_s7UJLssi66CQIu9JxZ8gSP8sPwWbqQZn7Z59-VYJgo4qwzruLs4k_-Uh0YA4m0yfN1bINHsSzg_2aJhrLc?purpose=inline">Reworked software - modular approach · OMOTE-Community OMOTE-Firmware · Discussion #58 · GitHub</a></p>
+<p>14</p>
+<h4><strong>8.1 NFC 玩具的基本工作原理</strong></h4>
+<p>假設有一個音樂播放基座，以及十個不同的小玩偶。</p>
+<p>每個玩偶底部具有一個 RFID/NFC 識別標籤。</p>
+<p>不同玩偶代表不同音樂或故事。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>玩偶識別碼</th>
+<th>對應內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAG001</td>
+<td>唐詩故事</td>
+</tr>
+<tr>
+<td>TAG002</td>
+<td>英文兒歌</td>
+</tr>
+<tr>
+<td>TAG003</td>
+<td>古典音樂</td>
+</tr>
+<tr>
+<td>TAG004</td>
+<td>老子道德經</td>
+</tr>
+<tr>
+<td>TAG005</td>
+<td>世界童話</td>
+</tr>
+</tbody>
+</table>
+<p>當玩偶放在播放基座上時：</p>
+<ol>
+<li>基座內部讀取器偵測標籤。</li>
+<li>ESP32 讀取 UID。</li>
+<li>ESP32 查詢本地資料庫或雲端伺服器。</li>
+<li>找出對應的音樂檔案。</li>
+<li>啟動音訊播放器。</li>
+<li>透過喇叭播放。</li>
+</ol>
+<p>整個系統可以不需要手機參與。</p>
+<h4><strong>8.2 硬體設計</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/KMizELQ55Hwq-tTXY_fD-G0cL0XcpnWWO4TXq50hJp_B5oLZLCsYGbsoq8JZ6dq8l3IONziVn2tiH5_fHsGVNkR8cyTvv7l5fFTjiJzbCKNr07RlaBCad7P37HmxvbiWXpGry65fPizUc1EG8BKCCjMVmQLWkqvs8OeBx9G3VMc?purpose=inline">DFPlayer Mini on ESP32 30 pin devkit - Programming - Arduino Forum</a></p>
+<p><a href="https://forum.arduino.cc/t/dfplayer-mini-on-esp32-30-pin-devkit/1285375?utm_source=chatgpt.com">forum.arduino.cc</a></p>
+<p>建議硬體：</p>
+<table>
+<thead>
+<tr>
+<th>零件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32</td>
+<td>主控制器</td>
+</tr>
+<tr>
+<td>PN532</td>
+<td>NFC 標籤讀取</td>
+</tr>
+<tr>
+<td>DFPlayer Mini</td>
+<td>MP3 解碼播放</td>
+</tr>
+<tr>
+<td>MicroSD</td>
+<td>音樂儲存</td>
+</tr>
+<tr>
+<td>3W 喇叭</td>
+<td>音訊輸出</td>
+</tr>
+<tr>
+<td>OLED</td>
+<td>顯示播放內容</td>
+</tr>
+<tr>
+<td>按鈕</td>
+<td>音量、上一首、下一首</td>
+</tr>
+<tr>
+<td>磁鐵</td>
+<td>玩偶定位</td>
+</tr>
+<tr>
+<td>電池</td>
+<td>攜帶式電源</td>
+</tr>
+</tbody>
+</table>
+<p>這裡可以採用 ESP32 加 DFPlayer Mini，也可以直接使用 ESP32 的 I²S 介面搭配數位音訊 DAC。</p>
+<h4><strong>8.3 軟體架構</strong></h4>
+<p>可以建立一個 JSON 對照資料庫：</p>
+<pre><code class="language-json">{
+  "TAG001": {
+    "title": "唐詩故事",
+    "file": "/music/tangshi.mp3",
+    "volume": 20
+  },
+  "TAG002": {
+    "title": "英文兒歌",
+    "file": "/music/english.mp3",
+    "volume": 18
+  },
+  "TAG003": {
+    "title": "古典音樂",
+    "file": "/music/classical.mp3",
+    "volume": 22
+  }
+}
+</code></pre>
+<p>當標籤被讀取時：</p>
+<pre><code class="language-plaintext">讀取 UID
+   |
+   v
+查詢 JSON
+   |
+   v
+取得音樂檔案路徑
+   |
+   v
+檢查是否正在播放
+   |
+   v
+播放指定 MP3
+</code></pre>
+<p>更進一步，可以建立一個網頁管理介面，讓使用者不必修改韌體，就能新增玩偶及修改對應音樂。</p>
+<h4><strong>8.4 磁性定位與 NFC 識別是兩回事</strong></h4>
+<p>這是製作互動玩具時很容易混淆的問題。</p>
+<p>磁鐵本身不會自動產生 NFC 識別碼。</p>
+<p>磁鐵的用途主要是：</p>
+<ul>
+<li>讓玩偶正確定位。</li>
+<li>讓玩偶穩定吸附在底座。</li>
+<li>讓使用者容易放置及取下玩偶。</li>
+</ul>
+<p>真正負責識別的是 RFID/NFC 晶片及天線。</p>
+<p>因此可以把兩者結合：</p>
+<ul>
+<li>玩偶底部安裝磁鐵。</li>
+<li>玩偶底部另外安裝 NFC 標籤。</li>
+<li>基座內部安裝 NFC 讀取線圈。</li>
+<li>ESP32 負責判斷玩偶身分。</li>
+</ul>
+<p>這種方式可以自行製作出一套相當完整的互動音樂玩具。</p>
+<h4><strong>8.5 更進階的玩法</strong></h4>
+<p>除了音樂，也可以把 NFC 玩具設計成多媒體互動平台。</p>
+<p>例如：</p>
+<ul>
+<li>感應不同玩偶播放不同故事。</li>
+<li>感應不同角色播放不同語言。</li>
+<li>透過雲端更新故事內容。</li>
+<li>記錄孩子已經聽過的故事。</li>
+<li>依照播放進度繼續播放。</li>
+<li>透過手機網頁管理玩具內容。</li>
+<li>讓不同玩偶組合形成互動遊戲。</li>
+</ul>
+<p>如果使用 Raspberry Pi，甚至可以直接執行 Linux、Rust、Python、SQLite 及網頁伺服器，形成一個完整的多媒體播放系統。</p>
+<h4><strong>第九章：RFID/NFC 的安全性及防止偽造</strong></h4>
+<p>無線識別技術雖然方便，但也有一些重要的安全問題。</p>
+<h4><strong>9.1 UID 複製問題</strong></h4>
+<p>最基本的 RFID 系統可能只根據 UID 判斷身分。</p>
+<p>例如：</p>
+<pre><code class="language-plaintext">如果 UID == 04A39172BC5D80
+    開門
+</code></pre>
+<p>這種方式很容易理解，但有些標籤可以被複製或模擬。</p>
+<p>因此不能把 UID 當成真正的身分認證密碼。</p>
+<h4><strong>9.2 標籤內容遭到修改</strong></h4>
+<p>某些 NFC 標籤允許使用者重新寫入資料。</p>
+<p>例如原本是：</p>
+<pre><code class="language-plaintext">https://mywebsite.com/product/001
+</code></pre>
+<p>可能被改成惡意網站：</p>
+<pre><code class="language-plaintext">https://fake-website.example
+</code></pre>
+<p>因此，使用 NFC 標籤開啟網址時，應注意：</p>
+<ul>
+<li>不要自動執行未經確認的程式。</li>
+<li>不要將 NFC 標籤當成可信任的授權來源。</li>
+<li>重要操作應由伺服器驗證。</li>
+<li>網址應採用 HTTPS。</li>
+<li>對可寫入標籤進行鎖定或存取控制。</li>
+</ul>
+<h4><strong>9.3 安全 NFC 晶片</strong></h4>
+<p>對於高安全需求，可以採用具有密碼學功能的晶片，例如：</p>
+<ul>
+<li>MIFARE DESFire EV3。</li>
+<li>NTAG 424 DNA。</li>
+<li>ST25TA 系列中的安全型產品。</li>
+</ul>
+<p>安全認證可以採用 AES 等密碼學演算法。</p>
+<p>例如，使用者讀取標籤時：</p>
+<ol>
+<li>讀取器向標籤發送隨機挑戰值。</li>
+<li>標籤使用內部金鑰計算認證結果。</li>
+<li>讀取器或後端伺服器驗證結果。</li>
+<li>確認標籤持有正確金鑰。</li>
+<li>通過認證後才允許執行操作。</li>
+</ol>
+<p>這種方式比單純檢查 UID 安全得多。</p>
+<h4><strong>9.4 網路傳輸安全</strong></h4>
+<p>如果 RFID/NFC 裝置透過網際網路連接伺服器，還必須處理：</p>
+<table>
+<thead>
+<tr>
+<th>安全項目</th>
+<th>解決方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>網路竊聽</td>
+<td>HTTPS / TLS</td>
+</tr>
+<tr>
+<td>偽造裝置</td>
+<td>裝置憑證或金鑰</td>
+</tr>
+<tr>
+<td>偽造標籤</td>
+<td>密碼學挑戰回應</td>
+</tr>
+<tr>
+<td>未授權操作</td>
+<td>API Token、權限驗證</td>
+</tr>
+<tr>
+<td>重複傳送請求</td>
+<td>Nonce、時間戳及防重放機制</td>
+</tr>
+<tr>
+<td>資料庫外洩</td>
+<td>權限管理及資料加密</td>
+</tr>
+<tr>
+<td>惡意網址</td>
+<td>網址驗證及白名單</td>
+</tr>
+</tbody>
+</table>
+<p>尤其是門禁、付款及重要設備控制，不應只依賴標籤提供的靜態資料。</p>
+<h4><strong>第十章：自行製作 RFID/NFC 系統的實作規劃</strong></h4>
+<p>如果要從零開始學習，建議不要一開始就製作複雜的門禁或工業系統，而是依照不同階段逐步完成。</p>
+<h4><strong>10.1 第一階段：手機讀取 NFC 標籤</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/wGl7V85ze_G80VVwPMG3WL07pxu147E_1QSFuwtJFy3iLo4-ZJjNRKjMo6aApnZBHuboBMbydQPK94AOMood4EErZSWEr5aJ7PSeqU5Duuo4Wdy_565H6N69y7eHA653nMKrrlHMp_cm-5-hSwTsajWTaMs9Uv7KU-qYIWGoy6c?purpose=inline">Shop RFID NFC Sticker Ntag213 Label Tags| SRK – SRK Innovation</a></p>
+<p><a href="https://www.srkinnovations.com/products/robodo-be0058-nfc-sticker-tags-13-56mhz-iso14443a-ntag213-rfid-nfc-tag-25mm?utm_source=chatgpt.com">srkinnovations.com</a></p>
+<p>所需材料：</p>
+<ul>
+<li>Android 手機或支援 NFC 的 iPhone。</li>
+<li>NTAG213 NFC 貼紙。</li>
+<li>NFC Tools 等標籤讀寫應用程式。</li>
+</ul>
+<p>實作步驟：</p>
+<ol>
+<li>購買 NTAG213 標籤。</li>
+<li>在手機安裝 NFC 讀寫應用程式。</li>
+<li>將手機靠近標籤。</li>
+<li>讀取標籤 UID。</li>
+<li>寫入一段文字。</li>
+<li>再次感應並讀取。</li>
+<li>寫入一個 HTTPS 網址。</li>
+<li>感應後開啟網站。</li>
+</ol>
+<p>這個實驗可以讓你直接了解 NFC 的實際使用方式。</p>
+<h4><strong>10.2 第二階段：Arduino / ESP32 讀取 NFC</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/431m5IAOd_u5vfmpt903V0o5jS0ySFsskJaBd1F5dgqTQOKyhITN2ChkBxzS2eXwYqUmcqyLW-zU1umRi9B-6GfMyr58Sh-9r89uR0ad0VR6az26VMaDKITcWneSmqDM1ShjuYUjDQpinLQnd6c87BojAKJLkTsdM4-YV84x49o?purpose=inline">・ESP32 I2C 接続で PN532 FeliCa card リーダーを使ってみた : Skyzoo ヨッシーの備忘録</a></p>
+<p><a href="https://gijin77.blog.jp/archives/31488050.html?utm_source=chatgpt.com">gijin77.blog.jp</a></p>
+<p>所需材料：</p>
+<table>
+<thead>
+<tr>
+<th>零件</th>
+<th>數量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 開發板</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PN532 模組</td>
+<td>1</td>
+</tr>
+<tr>
+<td>NFC 標籤</td>
+<td>5</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>2</td>
+</tr>
+<tr>
+<td>蜂鳴器</td>
+<td>1</td>
+</tr>
+<tr>
+<td>杜邦線</td>
+<td>若干</td>
+</tr>
+</tbody>
+</table>
+<p>完成目標：</p>
+<ul>
+<li>讀取 NFC UID。</li>
+<li>判斷不同標籤。</li>
+<li>顯示讀取結果。</li>
+<li>感應成功發出聲音。</li>
+<li>對不同標籤執行不同動作。</li>
+</ul>
+<h4><strong>10.3 第三階段：加入 Wi-Fi 與雲端資料庫</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/vI9WPlAxni-6NeqQ85VmD9qKQFX87wzLJHBKjRb-weOtkwa2Vg2qpVFX-o74228JPaAkXKrWBdeLKFcsREsKNza3a2PUAM2wFQ3BZXFZ_iUo6i75TuOauqyyTpHhtYDKxq55w1rc32YWwLLMRoH_5nhVSPWmRSHbFObzw3iLTQg?purpose=inline">ESP32 RFID User Management System with Web Server | Random Nerd Tutorials</a></p>
+<p><a href="https://randomnerdtutorials.com/esp32-rfid-user-management-web-server/?utm_source=chatgpt.com">randomnerdtutorials.com</a></p>
+<p>加入：</p>
+<ul>
+<li>Wi-Fi。</li>
+<li>HTTP API。</li>
+<li>SQLite 或 PostgreSQL。</li>
+<li>Web Server。</li>
+<li>使用者管理介面。</li>
+</ul>
+<p>此時系統就能：</p>
+<ul>
+<li>在網頁新增標籤。</li>
+<li>修改標籤代表的內容。</li>
+<li>查詢每個標籤的使用紀錄。</li>
+<li>追蹤標籤最後使用時間。</li>
+<li>透過手機遠端管理。</li>
+</ul>
+<h4><strong>10.4 第四階段：建立完整智慧控制系統</strong></h4>
+<p>例如：</p>
+<pre><code class="language-plaintext">       NFC TAG
+          |
+          v
+       PN532
+          |
+          v
+        ESP32
+          |
+     +----+----+
+     |         |
+   Wi-Fi     GPIO
+     |         |
+     v         v
+  Cloud     電子設備
+  Server    喇叭/燈光
+     |
+     v
+  Database
+     |
+     v
+ Web Dashboard
+</code></pre>
+<p>完成後就能把 NFC 擴展成：</p>
+<ul>
+<li>智慧家庭控制。</li>
+<li>音樂播放設備。</li>
+<li>電子書籍管理。</li>
+<li>玩具互動系統。</li>
+<li>個人數位物品管理。</li>
+<li>設備維修管理。</li>
+</ul>
+<h4><strong>第十一章：RFID、NFC、Bluetooth、Wi-Fi 與 QR Code 的比較</strong></h4>
+<p>這幾種技術經常同時出現在 IoT 產品中，但它們的工作目的並不相同。</p>
+<p><a href="https://images.openai.com/static-rsc-4/AaauCPjqQMGfuf8Izm0ArGAQwOEOBs1ipBWv5Hyb96GCt61nEF3lwaeRFvmASzcRVPF7jl47eYgBEdJfJThGGlieW8K4Bwb2KtF-nNvvK_Y3exwRsxG0-zIw3VmitXZp8Wk7GnkRZqOWSPuXdYw66ziJ806otOze61pfnPh8vIs?purpose=inline">RFID System for Solving Tracking &amp; Inventory Issues</a></p>
+<p><a href="https://aidcindia.org/rfid-system-for-solving-tracking-inventory-issues/?utm_source=chatgpt.com">aidcindia.org</a></p>
+<table>
+<thead>
+<tr>
+<th>技術</th>
+<th>主要功能</th>
+<th>通訊距離</th>
+<th>是否需要電池</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RFID</td>
+<td>無線識別</td>
+<td>數公分至數公尺以上</td>
+<td>不一定</td>
+</tr>
+<tr>
+<td>NFC</td>
+<td>近距離識別及資料交換</td>
+<td>通常數公分</td>
+<td>標籤不需要</td>
+</tr>
+<tr>
+<td>Bluetooth BLE</td>
+<td>低功耗無線通訊</td>
+<td>通常數公尺至數十公尺</td>
+<td>通常需要</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>高速無線網路</td>
+<td>通常數十公尺</td>
+<td>通常需要</td>
+</tr>
+<tr>
+<td>QR Code</td>
+<td>光學識別</td>
+<td>需攝影機看得到</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>UWB</td>
+<td>精確距離及位置測量</td>
+<td>數公尺至數十公尺</td>
+<td>通常需要</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>11.1 各種技術如何互相配合？</strong></h4>
+<p>最有價值的系統，通常不是只採用一種技術，而是讓不同技術負責不同工作。</p>
+<p>例如智慧家庭：</p>
+<ul>
+<li>NFC：決定使用者要執行哪一個操作。</li>
+<li>Bluetooth：連接附近的感測設備。</li>
+<li>Wi-Fi：將資料傳到網際網路。</li>
+<li>MQTT：傳遞設備控制命令。</li>
+<li>Cloud Server：管理資料及執行自動化。</li>
+<li>QR Code：提供設備初次設定及配對入口。</li>
+</ul>
+<p>例如，使用者在客廳感應 NFC 標籤，ESP32 接收命令，透過 Wi-Fi 傳送到 MQTT Broker，最後控制燈光及音響。</p>
+<p>這種分工比讓 NFC 負責所有工作更合理。</p>
+<h4><strong>第十二章：未來發展與技術趨勢</strong></h4>
+<h4><strong>12.1 Digital Product Passport（數位產品護照）</strong></h4>
+<p><a href="https://images.openai.com/static-rsc-4/vRQWhfiP8EC293DUnxzHqL4zeQibW-upvun0mz9E7TL74vQwyxdcVUrYBkeNQUgHc2Fw_heUw27QlJCb01YnhJIo33WOuLzB5PQ6BCXmPj_BSE0Ptn9NM1ivuP58WIcERq11ij6r4Rn1mYwObBKctwl60BVpI_OaxvhVRafXQTQ?purpose=inline">The digital product passport with NFC: A sustainable pioneer of the circular economy | NFC-Tag-Shop.de</a></p>
+<p><a href="https://www.nfc-tag-shop.de/info/en/knowledge/nfc-business-applications/the-digital-product-passport-with-nfc-a-sustainable-pioneer-of-the-circular-economy/?utm_source=chatgpt.com">nfc-tag-shop.de</a></p>
+<p>未來商品可能逐漸具有數位身分。</p>
+<p>例如，一台電子設備附有 NFC 標籤，消費者可以讀取：</p>
+<ul>
+<li>製造商。</li>
+<li>生產批次。</li>
+<li>零件來源。</li>
+<li>維修紀錄。</li>
+<li>保固期限。</li>
+<li>回收方式。</li>
+<li>環境資訊。</li>
+</ul>
+<p>這種概念稱為 Digital Product Passport（DPP）。</p>
+<p>NFC Forum 已經制定相關的 NFC Digital Product Passport 技術規格，利用 NFC 標籤連接線上產品護照，並可以在標籤內保留部分離線資料。</p>
+<p>參考：<a href="https://nfc-forum.org/build/specifications/?utm_source=chatgpt.com">NFC Forum Digital Product Passport 規格</a>。</p>
+<h4><strong>12.2 NFC 與 IoT 的直接互動</strong></h4>
+<p>傳統 NFC 標籤通常只儲存固定資訊。</p>
+<p>未來更進階的應用則是讓手機直接與智慧設備交換資料。</p>
+<p>例如：</p>
+<ul>
+<li>透過 NFC 設定智慧燈泡。</li>
+<li>讀取智慧電表資料。</li>
+<li>設定溫控器。</li>
+<li>讀取設備維修資訊。</li>
+<li>設定工業機器參數。</li>
+</ul>
+<p>NFC Forum 的 TNEP（Tag NDEF Exchange Protocol）便是為 NFC 標籤與設備間的雙向資料交換提供技術基礎。</p>
+<p>這使 NFC 不再只是讀取固定網址，也能成為 IoT 設備的近距離設定介面。</p>
+<p><a href="https://www.google.com/s2/favicons?domain=https://nfc-forum.org&amp;sz=32">image</a></p>
+<p>nfc-forum.org+1</p>
+<h4><strong>12.3 RFID 與人工智慧結合</strong></h4>
+<p>RFID 可以提供大量物品識別及活動紀錄，AI 則能進一步分析這些資料。</p>
+<p>例如：</p>
+<p><strong>智慧倉儲：</strong></p>
+<ul>
+<li>RFID 自動記錄貨物流動。</li>
+<li>AI 預測庫存需求。</li>
+<li>系統自動安排補貨。</li>
+</ul>
+<p><strong>智慧醫療：</strong></p>
+<ul>
+<li>RFID 記錄醫療設備使用情形。</li>
+<li>AI 分析設備使用率。</li>
+<li>預測設備維護時間。</li>
+</ul>
+<p><strong>智慧家庭：</strong></p>
+<ul>
+<li>NFC 感應記錄使用者選擇。</li>
+<li>AI 分析日常操作習慣。</li>
+<li>自動調整照明、音樂及環境設定。</li>
+</ul>
+<p><strong>智慧圖書館：</strong></p>
+<ul>
+<li>RFID 管理書籍借閱。</li>
+<li>AI 分析閱讀需求。</li>
+<li>推薦相關書籍。</li>
+</ul>
+<p>這裡 RFID 負責取得可信的事件資料，AI 負責從資料中找出規律，兩者相互補充。</p>
+<h4><strong>第十三章：實際開發時應該如何選擇技術？</strong></h4>
+<p>以下整理不同開發目標所適合的硬體及軟體。</p>
+<table>
+<thead>
+<tr>
+<th>開發目標</th>
+<th>建議硬體</th>
+<th>軟體／通訊</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手機讀取 NFC 貼紙</td>
+<td>NTAG213</td>
+<td>NFC Tools</td>
+</tr>
+<tr>
+<td>自製 NFC 讀取器</td>
+<td>ESP32 + PN532</td>
+<td>Arduino</td>
+</tr>
+<tr>
+<td>智慧門禁</td>
+<td>安全 NFC 讀取器</td>
+<td>Rust / SQL</td>
+</tr>
+<tr>
+<td>智慧家庭</td>
+<td>ESP32 + PN532</td>
+<td>MQTT / Home Assistant</td>
+</tr>
+<tr>
+<td>音樂互動玩具</td>
+<td>ESP32 + PN532</td>
+<td>MP3 / JSON</td>
+</tr>
+<tr>
+<td>倉儲管理</td>
+<td>UHF RFID Reader</td>
+<td>Rust / PostgreSQL</td>
+</tr>
+<tr>
+<td>智慧圖書館</td>
+<td>UHF RFID</td>
+<td>Web API</td>
+</tr>
+<tr>
+<td>商品防偽</td>
+<td>安全 NFC 晶片</td>
+<td>HTTPS / AES</td>
+</tr>
+<tr>
+<td>工業設備管理</td>
+<td>NFC / RFID Reader</td>
+<td>Rust / MQTT</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>13.1 軟體開發技術建議</strong></h4>
+<p>如果要建立一套完整的 RFID/NFC 網路應用，可以採用以下技術組合：</p>
+<p><strong>嵌入式端</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/QmrZrF7maYHWQ1fNmmxj-aOmP_pzzRBDUH7U-1JNLcM5OGsA0ygjgkZkGFxp3Y5V9g9fxCVMR4pblRzh-GX2GK33HaIW7RuXYt3mucJ1m4yCX5p4zO-OVuG-pT-I6traCZ6Cnbq5NDMiC4vT7OeG2vvK6GUpMNLgbZ8sjGGXmD0?purpose=inline">ESP32 DevKit V1開發板-板載天線CP2102(Type-C)</a></p>
+<p><strong>ESP32 + PN532</strong></p>
+<p>讀取 NFC、控制硬體、Wi-Fi 通訊</p>
+<p><strong>通訊層</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/kbQE6uPWG8dFWwPRszGfJBLUIk6osAyI7ENo1QN87Nx1HDKEq5BKOu6Gp6Xqv8tJkk-UOoj77qfZl9F9mnfqRG0ADtjtzbVv5ET4fp-py4OXASx5LWbwue8cZoTYC_jyg4WIb2WJzFAXom3dYDj3sWKVOJUDW2DGvSCvo5qJAw4?purpose=inline">MQTT Specification</a></p>
+<p><strong>MQTT / HTTP / HTTPS</strong></p>
+<p>設備與伺服器之間的資料傳輸</p>
+<p><strong>伺服器端</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/wTXQ50IyD8kvZH5hU0t1QPHRBama6xIkZN_J9Pomwidtrp8eAyDAiNOnRaRvVHC402z2Cf90OAx9sMsQOJ0-_0oZSSJ13_vZkzL51fikCDjwNaEHK8w-2r4VzrmLpwPOhRNQZr9np7uI--9WrxWHevxHi6j9njMh5iIpfa2bSjM?purpose=inline">File:Rust programming language black logo.svg - Wikimedia Commons</a></p>
+<p><strong>Rust + Axum</strong></p>
+<p>API、設備管理、使用者驗證及業務邏輯</p>
+<p><strong>資料庫</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/i7ROn7AH9CKGtN0iIeD__Ahux_c3DnOd4DA46AjDZGVJlQhhNW35sP3QRBo_Cg_JXJlBpxdDRUjzkGEJQ7EFtF7icMFJF2REglOKf8h-U5Q88e36WJd2R7-aVhH19aLt7zjUkTAdAGdPJe6Gj65pTQGvrr-pZggbjKbTAQAi1Ug?purpose=inline">SQLite vs PostgreSQL: A Detailed Comparison | DataCamp</a></p>
+<p><strong>SQLite / PostgreSQL</strong></p>
+<p>標籤資料、設備資料及操作紀錄</p>
+<p><strong>使用者介面</strong></p>
+<p><a href="https://images.openai.com/static-rsc-4/uhsyx7u36VlC4YfmVFsOfDEMGoFwJL7D7GlGmEMmRfnES-AxrmbJLIHOXZ6fI-mhz0H6tG32hyaqeevA-IaMEBWMqRAsOe4nfF9uE2XVAuw-rihMuq4w9pHR6Hc5SwgLmefKWf0EUcOhnTTnT2GKAoYLL3u946MOXAxRdPiGE-c?purpose=inline">ezyrentalsweb</a></p>
+<p><strong>HTML + JavaScript</strong></p>
+<p>網頁管理、設備設定、資料查詢</p>
+<p>這個架構有一項優點：硬體與軟體可以分開開發。</p>
+<p>例如未來將 ESP32 改成 Raspberry Pi，或將 PN532 改成其他 NFC 讀取器，伺服器的資料庫及網頁管理系統不一定需要跟著修改。</p>
+<h4><strong>結論：RFID/NFC 不只是感應卡，而是實體世界與數位世界之間的橋梁</strong></h4>
+<p>RFID 與 NFC 技術的真正價值，在於讓每一件實體物品都可以擁有數位身分。</p>
+<p>過去我們管理物品，必須依賴人員記憶、紙本紀錄、條碼或人工輸入。</p>
+<p>現在只需要一個小型電子標籤，就可以將物品與資料庫、網際網路及自動化設備連接起來。</p>
+<p>從技術發展角度來看，可以將整套技術理解成五個層次：</p>
+<ol>
+<li><strong>識別層：</strong> RFID/NFC，負責辨識物品。</li>
+<li><strong>控制層：</strong> ESP32、Arduino、Raspberry Pi，負責執行操作。</li>
+<li><strong>通訊層：</strong> Wi-Fi、Bluetooth、MQTT、HTTP，負責資料傳遞。</li>
+<li><strong>資料層：</strong> SQLite、PostgreSQL、雲端資料庫，負責資訊管理。</li>
+<li><strong>應用層：</strong> 網頁、手機 App、AI、自動化服務，負責提供使用者功能。</li>
+</ol>
+<p>這五個層次組合起來，就構成了完整的物聯網應用系統。</p>
+<p><strong>如果以實際學習與自行開發為目的，我最推薦從 ESP32 + PN532 + NTAG213 + Wi-Fi 開始。</strong></p>
+<p>這套組合成本相對低廉，卻能逐步延伸出智慧門禁、互動音樂玩具、智慧家庭、圖書管理、設備維護及物品追蹤等應用。</p>
+<p>尤其值得注意的是，NFC 標籤本身可以非常簡單，真正有價值的功能卻可以放在 Rust 伺服器、資料庫及網頁系統中。這種設計使實體標籤不必隨著軟體功能增加而更換，具有很好的擴充性。</p>
+<p><strong>值得深入研究的方向，是將 NFC 作為實體物品的唯一入口，再以 Rust 建立一套通用的物品識別、數位內容管理與設備控制平台。</strong> 如此一來，任何貼有 NFC 標籤的物品，都可以透過同一套系統取得專屬的數位服務。</p>
+<h4><strong>延伸閱讀與技術資源</strong></h4>
+<ol>
+<li><a href="https://nfc-forum.org/learn/nfc-technology/?utm_source=chatgpt.com">NFC Forum：NFC Technology</a></li>
+<li><a href="https://nfc-forum.org/build/specifications?utm_source=chatgpt.com">NFC Forum：技術標準及規格</a></li>
+<li><a href="https://www.nxp.com/products/rfid-nfc/nfc-hf%3AMC_71110?tid=FSH&amp;utm_source=chatgpt.com">NXP：RFID/NFC 產品及開發資源</a></li>
+<li><a href="https://www.st.com/resource/en/technical_note/tn1216-st25-nfc-guide-stmicroelectronics.pdf?utm_source=chatgpt.com#page=24">STMicroelectronics：ST25 NFC 技術指南</a></li>
+<li><a href="https://nfc-forum.org/build/specifications/digital-protocol-technical-specification/?utm_source=chatgpt.com">NFC Digital Protocol Specification</a></li>
+</ol>
+<p>如果進一步實作，我可以將上述概念發展成一套完整的 <strong>ESP32 + PN532 + Rust + SQLite NFC 智慧識別與音樂播放系統</strong>，包含電路接線圖、ESP32 韌體、Rust 後端、網頁管理介面及可直接編譯的 Windows 開發專案。</p>
+<h1 id="h000010">代理</h1>
 
 <p>議題:</p>
 <p style="padding-left: 30px;">如何使用近端 AI 代理整理 CMS 資料? 給定特定類別與主題，由 AI 代理自行尋找資料，整理納入 CMS 系統且自動提交推送到 Github 後回報結果。</p>
-<h2>Openworker</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000011">Openworker</h2>
 
 
 <h4><strong>OpenWorker + LM Studio：Windows 11 本地 AI Agent 完整安裝與使用教學</strong></h4>
@@ -2314,16 +3733,7 @@ Windows 電腦上的檔案。
 <li>Ryzen 9 + Radeon 獨立 GPU</li>
 </ul>
 <p>實際能跑的模型大小及速度可能差很多。</p>
-<h2>Kozuchi</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000012">Kozuchi</h2>
 
 
 <!-- MathJax Configuration -->
@@ -3157,16 +4567,7 @@ window.MathJax = {
 <p>對富士通而言，真正的機會不在於短期內超越 OpenAI 或 Google 的全部模型能力，而是找到一個具有技術差異、企業需求及日本產業優勢的切入點。</p>
 <p>對全球 AI 產業而言，PHOTON 是值得持續觀察的技術，但目前仍處於從研究與企業概念驗證走向可廣泛採用產品的階段。</p>
 <p><strong>初步評價是：Kozuchi PHOTON 35B A3B 的模型能力尚未得到足夠的獨立驗證，但 PHOTON 所代表的階層式資訊處理與推論效率研究，具有比單一模型排名更值得重視的長期價值。</strong></p>
-<h1>音訊</h1>
-
-
-
-
-
-
-
-
-
+<h1 id="h000013">音訊</h1>
 
 
 <p>利用電腦播放 mp3 音樂，可以透過 <a href="https://vb-audio.com/Voicemeeter/banana.htm">Voicemeeter Banana</a> 軟體，將音訊同時送到兩個藍芽喇叭。</p>
@@ -3180,16 +4581,7 @@ window.MathJax = {
 <p>將 audio cd 轉為無損 <a href="https://en.wikipedia.org/wiki/FLAC">FLAC</a>: <a href="/downloads/cd2flac.7z">cd2flac.7z</a></p>
 <p><img src="/images/cd_to_flac.png" alt="" width="300" height="376"><br></p>
 <p><br></p>
-<h2>flac_mp3_player</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000014">flac_mp3_player</h2>
 
 
 <p><a href="https://github.com/cycuorg/flac_mp3_player">https://github.com/cycuorg/flac_mp3_player</a> </p>
@@ -4741,43 +6133,16 @@ playback_started: Option&lt;Instant&gt;,
 </tbody>
 </table>
 <p>| Option</p>
-<h2>cd2flac</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000015">cd2flac</h2>
 
 
 <p><a href="https://github.com/cycuorg/cd2flac">https://github.com/cycuorg/cd2flac</a> </p>
-<h2>txt2mp3</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000016">txt2mp3</h2>
 
 
 <p><a href="/downloads/rust_tts_studio.7z">rust_tts_studio.7z</a></p>
 <p>上傳帶有文字內容的 pdf、txt 檔案，透過網際 Google 語音轉換系統轉為 mp3。</p>
-<h2>藍芽喇叭</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000017">藍芽喇叭</h2>
 
 
 <p>音瀚 40mm 4 歐姆全音域小喇叭單體兩個</p>
@@ -5175,15 +6540,15 @@ playback_started: Option&lt;Instant&gt;,
 <p>螺絲固定優先於膠黏：開孔處預留 M3 熱熔螺母（Heat-set Inserts） 孔位，用螺絲把單體與背蓋鎖緊，並在單體邊框貼一圈 EVA 泡棉膠帶，既氣密又方便日後拆裝調音。</p>
 <p>TPU 軟料減震腳墊：若有多色／多材質列印機，或另印四顆 TPU 95A 軟料腳墊 黏在底部四角，可徹底阻絕立方體把震動傳導到桌面上。 如果你想進一步精算結構尺寸，可以告訴我：</p>
 <p>• 預期的立方體邊長大小（例如 8cm、10cm 或 12cm）</p>
-<h1>二手煙害</h1>
+<h1 id="h000018">家居</h1>
 
 
-
+<h2 id="h000018">二手煙害</h2>
 
 
 <!-- MathJax Configuration -->
 <p>
-<script>
+<script>// <![CDATA[
 window.MathJax = {
     tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
@@ -5194,13 +6559,13 @@ window.MathJax = {
         typeset: true
     }
 };
-</script>
+// ]]></script>
 </p>
 <!-- MathJax Loader -->
 <p>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">// <![CDATA[
 
-</script>
+// ]]></script>
 </p>
 <h4><strong>高密度公寓住宅中的二手菸防堵：如何以最簡便、有效的方式，維持家居清淨空氣</strong></h4>
 <h4><strong>一、現代公寓住宅的隱形空氣污染：二手菸為什麼如此難以防範？</strong></h4>
@@ -5769,14 +7134,7 @@ window.MathJax = {
 <p><strong>住宅應該是一個能夠讓家人安心呼吸的地方，而不是一個被迫承受鄰居空氣污染的空間。</strong></p>
 <p>真正理想的家居空氣管理，是不必每天聞到菸味、不必隨時開關門窗、不必不斷購買除臭劑，也不必等到空氣污染發生後才開始補救。</p>
 <p>透過適當的氣密、空氣流向控制、過濾及監測，讓住宅本身具有持續維持清淨空氣的能力，才是現代高密度公寓生活值得追求的方向。</p>
-<h1>定時澆水</h1>
-
-
-
-
-
-
-
+<h2 id="h000019">定時澆水</h2>
 
 
 <p><img src="/images/山綿羊自動澆水器.png" alt="" width="300" height="297"><br></p>
@@ -5786,15 +7144,10 @@ window.MathJax = {
 <p><img src="/images/止漏帶.png" alt="" width="300" height="264"></p>
 <p>管材與接頭</p>
 <p><img src="/images/管材與接頭.png" alt="" width="300" height="207"></p>
-<h1>無鉛汽油</h1>
+<h1 id="h000020">科學技術</h1>
 
 
-
-
-
-
-
-
+<h2 id="h000020">無鉛汽油</h2>
 
 
 <h4><strong>克萊爾・帕特森（<a href="https://zh.wikipedia.org/zh-tw/%E5%85%8B%E8%8E%B1%E5%B0%94%C2%B7%E5%8D%A1%E6%A2%85%E4%BC%A6%C2%B7%E5%B8%95%E7%89%B9%E6%A3%AE">Clair Cameron Patterson</a>）：以科學對抗鉛污染，改變全球無鉛汽油歷史的先驅</strong></h4>
@@ -6268,28 +7621,10 @@ window.MathJax = {
 <p>含鉛汽油曾經被視為汽車工業的重大進步，最後卻成為二十世紀最具代表性的環境公共衛生教訓之一。</p>
 <p>帕特森以數十年的研究與抗爭，讓這個錯誤逐漸獲得修正。</p>
 <p>他的故事值得人類永遠記住。</p>
-<h1>航太</h1>
+<h2 id="h000021">航太</h2>
 
 
-
-
-
-
-
-
-
-
-
-<h2>BlueOrigin</h2>
-
-
-
-
-
-
-
-
-
+<h3 id="h000022">BlueOrigin</h3>
 
 
 <h4><strong>Blue Origin 因 New Glenn 災難性事故而脫胎換骨？與 SpaceX 的競爭、技術路線及未來太空產業格局</strong></h4>
@@ -7114,16 +8449,7 @@ window.MathJax = {
 <p>SpaceX 已經把火箭回收變成商業營運能力；Blue Origin 正在把火箭製造及發射能力轉化成規模化商業系統。</p>
 <p><strong>未來太空產業最值得觀察的，不是 Bezos 能不能追上 Musk，而是兩家公司能不能共同把太空運輸從昂貴、稀少的特殊任務，轉變成可大量使用的基礎建設。</strong></p>
 <p>當這件事情真正實現時，人類的產業活動、能源供應、通訊、AI 運算，甚至月球及火星的經濟發展，都可能因此進入全新的階段。</p>
-<h2>小行星</h2>
-
-
-
-
-
-
-
-
-
+<h2 id="h000023">小行星</h2>
 
 
 <p>一般人只要具備適當的天文觀測設備、掌握小行星搜尋技術，並依照國際天文學界的規範提交觀測資料，確實有機會成為小行星的發現者，甚至取得為小行星提出正式名稱的資格。</p>
