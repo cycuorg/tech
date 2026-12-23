@@ -1,6 +1,12 @@
 <h1 id="h000001">About</h1>
 
 
+
+
+
+
+
+
 <p>all: <a href="https://cycu.org/all">https://cycu.org/all</a> (包羅萬象)</p>
 <p>health: <a href="https://cycu.org/health">https://cycu.org/health</a> (健康)</p>
 <p>history: <a href="https://cycu.org/history">https://cycu.org/history</a> (歷史)</p>
@@ -15,13 +21,31 @@
 <h2 id="h000002">Git</h2>
 
 
+
+
+
+
+
+
 <p>議題:</p>
 <p>git 少量多次推送與集合大量資料後少批推送的差別何在? 比較推薦哪種方式進行資料維護？</p>
 <h2 id="h000003">jgp2pdf</h2>
 
 
+
+
+
+
+
+
 <p><a href="/downloads/get_url_jpg_to_pdf.7z">get_url_jpg_to_pdf.7z</a></p>
 <h2 id="h000004">OCR</h2>
+
+
+
+
+
+
 
 
 <p>Python 繁體中文／簡體中文 <strong>OCR 影像與 PDF 辨識轉檔工具開發</strong>需求</p>
@@ -50,6 +74,12 @@
 <h2 id="h000005">math_eq</h2>
 
 
+
+
+
+
+
+
 <pre class="brush:html;auto-links:false;toolbar:false" contenteditable="false">&lt;!-- MathJax Configuration --&gt;
 &lt;script&gt;
 window.MathJax = {
@@ -72,8 +102,20 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 <h2 id="h000006">Podcast</h2>
 
 
+
+
+
+
+
+
 <p><a href="https://open.spotify.com/episode/3AVbDpEiZqgYyqJSq9FXCY">Untold Story of SQLite</a></p>
 <h2 id="h000008">啟動</h2>
+
+
+
+
+
+
 
 
 <p><a href="https://drive.google.com/file/d/1WZp3pJY7NpLk16F-EdHH9Vx2eqfiUcES/view?usp=sharing">portable_rust</a> (Online TW) 啟動 startup.bat:</p>
@@ -404,8 +446,20 @@ EXIT
 <h3 id="h000009">轉檔</h3>
 
 
+
+
+
+
+
+
 <p><a href="/downloads/md2html.7z">md2html.7z</a> 配合 rustcms 使用，將 Markdown 轉為 Html，並將 H1、H2、H3 標註一律轉為 H4。</p>
 <h1 id="h000007">Tonies</h1>
+
+
+
+
+
+
 
 
 <p>Tonies 玩具套件的的核心運作原理是「<strong>磁鐵負責物理固定，內建的 NFC 晶片負責無線辨識並觸發音訊播放</strong>」。</p>
@@ -1396,7 +1450,13 @@ void loop() {
 <p>3D 列印內部結構，外部再以木材裝飾</p>
 <p>建議採用第三種開發方式：先讓 RFID、音訊與磁性玩偶穩定運作，再將系統改寫成 Rust。如此可以避免一開始就同時面對 RFID 驅動、音訊驅動及硬體相容性三種問題。</p>
 <h2 id="h000010">NFC</h2>
+
+
+
+
+
 <!-- MathJax Configuration -->
+<p>
 <script>
 window.MathJax = {
     tex: {
@@ -1409,10 +1469,13 @@ window.MathJax = {
     }
 };
 </script>
+</p>
 <!-- MathJax Loader -->
+<p>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
 
 </script>
+</p>
 <h4><strong>RFID／NFC 無線識別技術：原理、電子硬體、網際網路整合與實際應用</strong></h4>
 <h4><strong>從一張感應卡到萬物互聯的智慧識別系統</strong></h4>
 <p>在現代電子科技與網際網路快速融合的環境中，RFID（Radio Frequency Identification，無線射頻識別）與 NFC（Near Field Communication，近場通訊）已經成為非常重要的基礎技術。</p>
@@ -1601,7 +1664,6 @@ window.MathJax = {
 <h4><strong>第三章：RFID/NFC 的頻率種類與技術規格</strong></h4>
 <p>不同頻率的 RFID，其天線尺寸、讀取距離、穿透能力及適用環境都有很大差異。</p>
 <h4><strong>3.1 三種主要 RFID 頻率</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/k5Ce5vGqcwX2lgDGp_TJdTf0KbO3pNu-0HhdBDRWcs17VdKXM8eg0QUSlzSIK2CFdtP_6-_ywTsiza4bxmaOayGucOachTZUDEFqZIgpLOkziTIkHVQw8UAXf4NGNEBhz0NAfcH4jU5XPd6rHk2cLHq2XIYN-1S1VpLZP8XXjkg?purpose=inline">Brelok zbliżeniowy ATLO-514S/N*P100 opakowanie 100 • Cena, Opinie - Allegro</a></p>
 <p><strong>LF：低頻 RFID</strong></p>
 <p>125–134.2 kHz</p>
 <ul>
@@ -1610,7 +1672,6 @@ window.MathJax = {
 <li>對水分環境的敏感程度通常較低。</li>
 <li>資料容量通常較小。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/dq5iBHb6hr_flKn9VXlZj1Ov72XrjzPdJhcgQZYaK7l0jCOSfLEzMy5ZVF_8pMCn_WNhq98MKqayxvKIdbyLrFmSB0-712--Brl9SrKc28ualRa2KmWgs4oCYFBmKNa7l41oSjYuAdcv58Ma3aIcfeRk7BA7QJQb928SfUUJp4g?purpose=inline">NTAG213 13.56 MHz 144 Bytes NFC Tag Sticker – QuartzComponents</a></p>
 <p><strong>HF：高頻 RFID</strong></p>
 <p>13.56 MHz</p>
 <ul>
@@ -1619,7 +1680,6 @@ window.MathJax = {
 <li>支援 NFC、智慧卡及圖書館管理。</li>
 <li>可儲存文字、網址及其他資料。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/3snE0lLP37IWSp6-W3rKTxacejjwGt2hNln9TR0hWMk2oijtOBpjniRY0XuPmCFPWr6ULCgvDG9YRx9wSbNU-qEbPtN7Db8oJSb3Hka35TG4nx3DKU62CPZp2lO_s4nj5PP9CogcatXnt4s1ZDRQgIALrShSIxq0MqzFO5bbPhY?purpose=inline">Long Range 860mhz-960mhz ISO18000-6C UHF RFID Asset Tags EPC Class1 Gen2 Rewritable Printable Sticker Inlay</a></p>
 <p><strong>UHF：超高頻 RFID</strong></p>
 <p>約 860–960 MHz</p>
 <ul>
@@ -1631,7 +1691,7 @@ window.MathJax = {
 <p>上述距離是常見應用概況，不是保證值。實際距離會受到發射功率、天線增益、標籤方向、金屬遮蔽、環境反射及法規限制影響。</p>
 <h4><strong>3.2 主要 RFID/NFC 國際標準</strong></h4>
 <p>實際開發產品時，不能只看工作頻率，還必須注意通訊協定。</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>標準</th>
@@ -1709,7 +1769,6 @@ window.MathJax = {
 <h4><strong>第四章：NFC 標籤的種類及電子晶片</strong></h4>
 <p>如果想自行製作 NFC 電子產品，首先要了解標籤內部的晶片。</p>
 <h4><strong>4.1 常見 NFC 晶片</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/X6AsFhzT4reVApYmWlYVDAWRUqq0MMmZFq-s2Hus7-5FHe2Rw8gvP4NWIWuJB5L3HRXWm39xxnlrrI_RBIfboRAFLMTPvHqgU_f2JaSzJneh4QAawo04quPG-GDXXisjW99h8O5DN8VdnR6cEAYkVumlCMgT0sqr0bRBOpoT1U4?purpose=inline">NFC chips for NFC Tools</a></p>
 <p><strong>NTAG213</strong></p>
 <p>144 bytes 使用者記憶體</p>
 <ul>
@@ -1717,7 +1776,6 @@ window.MathJax = {
 <li>成本低。</li>
 <li>手機相容性廣。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/F-MBfs4QKLLWWRoOCeDcXU2vFYxMCDgUP278zKCXCMF3pSvdRtHnUCYkpbC7qgXHPQtVebfF6W3fbJlqQIjFzgYiJ2fruly_KowInMOOwUhgUzndCwOapdMjG1TeHnKjpy0_X4LkL6rejBI1n4ZkJx9mDGV5fMqBsUJZuucDfpc?purpose=inline">NFC Sticker - NXP NTAG215 (white) - NFC.CARDS</a></p>
 <p><strong>NTAG215</strong></p>
 <p>504 bytes 使用者記憶體</p>
 <ul>
@@ -1725,7 +1783,6 @@ window.MathJax = {
 <li>常見於互動玩具及收藏品。</li>
 <li>適合一般 DIY。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/VyUiWNpe_lOuntDExHMEBRoUtDzX-36bP6hWWOpKMOFkKW83zLfsYaaAe8bOip5nvOOvSwNABWT1dOVfhZ9p1Cb13veBamyZaV7mSbALJ612epzSZsjwKu3eDTn7Ow0F38FoQkp8y-ECXP9K9tVQYzJtxy0PsjxiW_Eq5g8Y63w?purpose=inline">NFC SUPPLY – günstige NFC tags, nachhaltige NFC Holzkarten, Ntag215 Coins…</a></p>
 <p><strong>NTAG216</strong></p>
 <p>888 bytes 使用者記憶體</p>
 <ul>
@@ -1733,7 +1790,6 @@ window.MathJax = {
 <li>適合較複雜的資料。</li>
 <li>可儲存較長網址或文字。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/KTfftcfXfgs0PeKuqUmoE7kDTpq98zHd0S3RQ-0_7aePWXRGyeXSlEMhUhn3aAzIZuk8r1D1kClOvx6BtAICfxnWFJilxIump6-q4SlnL7qTcJdMzgZOWDXfVuQe1QH_nxiwUavyxLaT-oMMGbwbUQBSJT15QzJZGUJFO2tTbXY?purpose=inline">Best-in-Class NFC Frontend with Integrated MCU | NXP Semiconductors</a></p>
 <p><strong>MIFARE DESFire EV3</strong></p>
 <p>安全智慧卡系列</p>
 <ul>
@@ -1743,8 +1799,6 @@ window.MathJax = {
 </ul>
 <p>上述容量是各型號的使用者記憶體容量，不是晶片全部記憶體。實際可用空間還要扣除格式及系統資訊。</p>
 <h4><strong>4.2 NFC 標籤內部構造</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/S7VjsRHTjpL8NNhk4P6hWgBoIK8KtsoNfVsszZxzC1cbHMruxQT-7v1i0TF8Oc09PlCTFzSwoFZbrn3ECzNWy3-XpQp5eFMOfifpHk5hkY3dhnSpFRKPL1XZcR5mxYDeWgeL1SGylIqRfaMOMtDxVwuZqeTj5Mpdrei0FXH-wXk?purpose=inline">Etiquetas RFID Programables Fudan 213 NFC Wet Inlay de 25 mm Redondas - 13.56MHz ISO14443A para Gestión de Inventario / Wearables</a></p>
-<p><a href="https://mx.bestdealplus.com/product/110297405/Etiquetas-RFID-Programables-Fudan-213-NFC-Wet-Inlay-de-25-mm-Redondas-13-56MHz-ISO14443A-para-Gestion-de-Inventario?utm_source=chatgpt.com">mx.bestdealplus.com</a></p>
 <p>一般 NFC 貼紙由以下部分組成：</p>
 <ol>
 <li>天線線圈：接收電磁能量及傳送訊號。</li>
@@ -1775,7 +1829,6 @@ window.MathJax = {
 <h4><strong>第五章：NFC 讀取器及電子控制硬體</strong></h4>
 <p>如果想自行製作一套 NFC 感應裝置，最重要的就是選擇讀取器晶片。</p>
 <h4><strong>5.1 常見 NFC 讀取模組</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/SO_Ofal3PDOXpZD5ERtAYaG3NjVxBgK-nODWEF7MLC8xxUZ4PdqKINYIigiCjhO_HO3BMHdOBnmUk5hDJeSk1JpK0nlJCdk2c04Q8Qk0fP4BLv3Izd7pGwJsCS8cZArx_BgcdybkhPjZlEiczUBaIMvHG0eAcEqCb2X-KrzhSXo?purpose=inline">RFID MFRC-522 RC522 RF IC Card Sensor Module With S50 Key Card Keychain For Arduino UNO Mega 2560 R3 Nano Raspberry Pi NFC RFID Card Reader Module Kit | Daraz.com.bd</a></p>
 <p><strong>MFRC522</strong></p>
 <p>入門推薦</p>
 <ul>
@@ -1786,7 +1839,6 @@ window.MathJax = {
 <li>適合 Arduino 入門實驗。</li>
 </ul>
 <p>注意：不是完整通用 NFC 讀取器，不能讀取所有 NFC 協定或卡片。</p>
-<p><a href="https://images.openai.com/static-rsc-4/913C8YjVhKOXSsOdjAvYAMGwKoC1E8ceBdP4hN0uUYBQKHdXfuTfBgjEiH9-jlCZ6BCDsus2QPPk8YU0GuhFjoOvXAWpsF50oMPrM9Aui06epayHZLt2J6LRF8Ye1GyClq271rScYacn3BSNkWqIGV-lRuCZfxm3gYldt6GAaec?purpose=inline">PN532 NFC RFID V3 Reader/Writer Module for Arduino | SCCCLTD</a></p>
 <p><strong>PN532</strong></p>
 <p>DIY NFC 推薦</p>
 <ul>
@@ -1797,7 +1849,6 @@ window.MathJax = {
 <li>適合製作讀寫器及互動裝置。</li>
 </ul>
 <p>是相當適合學習 NFC 的模組。</p>
-<p><a href="https://images.openai.com/static-rsc-4/fD4H-ODNyfytJZD7ZgLoZk05bmAPqOAsJY-Z3n3SYhHk6OnZORKvPeerZ5nE3d1RqZpBXfg4HfM8lpNg7q_GK2KPFnvvT7tsQi7cGskedDMOuydyUbAoP9jrOUVrwsJTwKkTUEHIazeUBXBXX8Pz70y1-evtzZaG5R-C3QIocUA?purpose=inline">NXP SEMICONDUCTORS PN7160 USER MANUAL Pdf Download | ManualsLib</a></p>
 <p><strong>PN7160</strong></p>
 <ul>
 <li>新一代 NFC 控制器。</li>
@@ -1806,7 +1857,6 @@ window.MathJax = {
 <li>可用於工業設備及智慧家庭。</li>
 <li>比較適合進階產品開發。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/qJCDUxSQaiqJMYAv-1mTQL99aAd4ZqN7F6AAhrtcXmmiFf8zzQG3WRZPzCCzKx1r7RPBeOO3S6pQnJDFlY-0CgI1Wv23QeyhWOZILgYVHL7QkHzSLCteuOXPc0zPXosII2LKi3OAoJBCK5jsb0-uHJzamYQgkk5PpvLCP5qwF_c?purpose=inline">ST25R3916-DISCO STMicroelectronics | Development Boards, Kits, Programmers | DigiKey</a></p>
 <p><strong>ST25R3916</strong></p>
 <ul>
 <li>高性能 NFC 讀取器系列。</li>
@@ -1818,7 +1868,6 @@ window.MathJax = {
 <h4><strong>5.2 微控制器（MCU）</strong></h4>
 <p>NFC 讀取器本身通常不負責全部業務邏輯，還需要一個微控制器。</p>
 <p>常見選擇如下：</p>
-<p><a href="https://images.openai.com/static-rsc-4/PqshDIx-JfU9TgpWAN5KhKQJWxIK3NOi87G0lwzTVUuNpi8BVLJ4v4c5sjXula-uYtVDYco4NvG7GLhWxTa_ZXridVWLX6F0Io_lIz914hoYo-b9QMx43nqBP8vQ8lxGkpgOZKeu0rrkj1_Ar7sY9pvHJ-iKc6K8D12Gg1aoLng?purpose=inline">ESP32 Development Board WiFi Bluetooth Module Dual Core ESP-WROOM-32 CH9102- | eBay</a></p>
 <p><strong>ESP32</strong></p>
 <ul>
 <li>Wi-Fi。</li>
@@ -1827,7 +1876,6 @@ window.MathJax = {
 <li>SPI、I²C、UART。</li>
 <li>適合 IoT 裝置。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/vbjr2b7lNz16-Vcmshp__unq_aFD0_CKTBptKKmv0oX-0SI9KqtJesJsAOkFsVQ6yRPp85yI_G3QrVIaFzZaUKjV3uTv9T5FKFKmAjy7GGg7O-DxjLPCCf80lHGWzUtg4WKeHyxHb7Um0-hHjV9pQRDryzZyuT6ZJ7umSorJOKI?purpose=inline">Buy Arduino UNO R4 WiFi | Buy in Australia | Pakronics | ARD-ABX00087 Arduino AG</a></p>
 <p><strong>Arduino Uno</strong></p>
 <ul>
 <li>入門容易。</li>
@@ -1835,7 +1883,6 @@ window.MathJax = {
 <li>適合學習電子電路。</li>
 <li>網路功能需另外搭配硬體。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/DmWcWuWiE_1p1n8KM0anJgO7TMv1lPTVbtc5dCUctcM_vjm0oA5vd4VcghuzcavAHEJ5CG-z743lbnYRfQBJg6AV-jIrZa0MGmR6Utsbpwj7Z-OTrPb6XrjYkKjGQxMXdhUOLbkSlxLgXSCWmlG9sWwNV_oQ1QSRne5V1V7B0jU?purpose=inline">Raspberry Pi 5</a></p>
 <p><strong>Raspberry Pi</strong></p>
 <ul>
 <li>Linux 作業系統。</li>
@@ -1843,7 +1890,6 @@ window.MathJax = {
 <li>可直接建立 Web Server。</li>
 <li>適合複雜的網路應用。</li>
 </ul>
-<p><a href="https://images.openai.com/static-rsc-4/uSKQrzQ_fFDEgFGBmkKRksvMnKj48KHP0o2piAM5XIViW_WtGLay8TfTRRvchf3XBVaZucusmzGiAyRsEBgJZpIY-GF474MkZ9FNh82IHKHnKxhYigkZxNKFanDgwlXabXLIJhT2IXHcUbLc3baZQeZvQdRQVGShyVirQakPKCI?purpose=inline">STM32F401RE NUCLEO Development Board</a></p>
 <p><strong>STM32</strong></p>
 <ul>
 <li>工業級嵌入式應用。</li>
@@ -1853,10 +1899,8 @@ window.MathJax = {
 <p>如果希望製作可以連接網際網路的 NFC 裝置，我會優先考慮 ESP32。</p>
 <p>因為它本身具有 Wi-Fi 和 Bluetooth，不必另外購買網路通訊模組。</p>
 <h4><strong>5.3 NFC 電子系統的基本架構</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/6nJz_eXpLSctEllT9pa6C0d5pbb0kmd3wlJUayaqEy2627jaqw1Qk7YFBpD3-3R9c9mpuF2n2kIdhZwSHZJap1j7HoUO6W9bB8xg29TGC4CsBFTVKoemVVFZ0Ouvf5mAnNEOiquKvmFn7vwJk8iHa7EpyOV_P-ADduUT6NgIKd8?purpose=inline">No Tag scnned ESP32 with PN532 testes oder SPI and I2C - ESPHome - Home Assistant Community</a></p>
-<p><a href="https://community.home-assistant.io/t/no-tag-scnned-esp32-with-pn532-testes-oder-spi-and-i2c/348601?utm_source=chatgpt.com">community.home-assistant.io</a></p>
 <p>一套基本系統可以由以下硬體組成：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>元件</th>
@@ -1900,7 +1944,7 @@ window.MathJax = {
 </table>
 <h4><strong>5.4 電路連接方式</strong></h4>
 <p>以 ESP32 搭配 PN532 的 I²C 模式為例：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>PN532</th>
@@ -1929,7 +1973,7 @@ window.MathJax = {
 <p>注意：不同 ESP32 開發板的腳位配置可能不同，PN532 模組的供電及邏輯電壓也要依電路板規格確認，不可以直接假設所有模組都能承受 5V 邏輯訊號。</p>
 <h4><strong>5.5 韌體程式的基本邏輯</strong></h4>
 <p>以下是簡化的 Arduino 程式邏輯：</p>
-<pre><code class="language-cpp">#include &lt;Wire.h&gt;
+<pre class="brush:cpp;auto-links:false;toolbar:false" contenteditable="false">#include &lt;Wire.h&gt;
 #include &lt;Adafruit_PN532.h&gt;
 
 #define SDA_PIN 21
@@ -1976,16 +2020,13 @@ void loop() {
         Serial.println();
         delay(1000);
     }
-}
-</code></pre>
+}</pre>
 <p>這段程式展示的是讀取 ISO/IEC 14443A 標籤 UID 的基本方式，尚未包含 NDEF 解析、網路連線及安全驗證。</p>
 <h4><strong>第六章：RFID/NFC 與網際網路結合的技術架構</strong></h4>
 <p>這是 RFID/NFC 真正產生巨大應用價值的地方。</p>
 <p>單純的 NFC 標籤，只能提供有限的識別及資料儲存能力。</p>
 <p>當它與 Wi-Fi、Bluetooth、TCP/IP、HTTP、資料庫及雲端伺服器結合後，就可以形成一套完整的 IoT（Internet of Things，物聯網）系統。</p>
 <h4><strong>6.1 從標籤到雲端的資料流</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/YPZLWy5GGrBnydXdc49I76O-eeNtXnU-VWz4y5UwGG-HKTQJY1XUr5RC4Bs636E8kTsIcThdbvVHpQzWFu81bhA_tuiGyISYhmDRP20TJUa_5agb0sH3CmIQVP7pF4X68ozNoWBsvJ3Juwdwizq1WNCtGm3xRFTsTk-OPt31RrY?purpose=inline">ESP32 RFID User Management System with Web Server | Random Nerd Tutorials</a></p>
-<p><a href="https://randomnerdtutorials.com/esp32-rfid-user-management-web-server/?utm_source=chatgpt.com">randomnerdtutorials.com</a></p>
 <p>完整資料流程：</p>
 <ol>
 <li>NFC 標籤提供 UID 或 NDEF 資料。</li>
@@ -2073,7 +2114,7 @@ FROM nfc_tags
 WHERE uid = '04A39172BC5D80';
 </code></pre>
 <p>假設資料庫有以下紀錄：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>UID</th>
@@ -2146,8 +2187,6 @@ WHERE uid = '04A39172BC5D80';
 <p>例如原本標籤代表一首歌曲，日後可以在資料庫中改成另一首歌曲。</p>
 <h4><strong>第七章：RFID/NFC 與網際技術結合的常見應用</strong></h4>
 <h4><strong>7.1 智慧門禁與社區管理</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/-vfnz0YBzQmEFAMfPZfRKVviU69sVSlslSCVlItYdwqBdi6pjJU4oKZHqAfLF1D1FBlw9TuBHjK-6uUYVJPlBk01oX1gWD9ggybRU0dpdpfNX_Hs9YrWH04UuN35bz0TlwkTYM-S8wo7l-cbYNdp81eHKwnCakTb9YJf60d81EM?purpose=inline">NFC Keyless Entry for Access Control and Door Intercoms</a></p>
-<p><a href="https://cie-group.com/how-to-av/videos-and-blogs/nfc-keyless-entry?utm_source=chatgpt.com">cie-group.com</a></p>
 <p>這是 RFID 最普遍的應用之一。</p>
 <p>住戶持有感應卡或手機，靠近門口讀取器，系統就會判斷是否具有進入權限。</p>
 <p>基本流程：</p>
@@ -2169,8 +2208,6 @@ WHERE uid = '04A39172BC5D80';
 </ul>
 <p>但要注意，UID 複製風險不能忽視。真正的門禁安全應採用具有密碼學認證的智慧卡及安全的後端授權機制。</p>
 <h4><strong>7.2 智慧圖書館</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/uorvw037KC4thV5u1gcWp73zgcyKHted0qwbCA8IKLyiXRCebYVpzk6-LY8D5RsVbpLNGtZ0Yjga5mKNN0iRUPfjWviASU-N3yXuiI0VuRgk5GPTecEsnLaveX4MyGjWL0-4cpyQUCPaX1lBsHs048CL3s9vDK5m02Zcag6PSSA?purpose=inline">Library Management System | Biometric &amp; RFID Library Solution | Mantra Softech</a></p>
-<p><a href="https://www.mantratec.com/Solutions/Library-Solution?utm_source=chatgpt.com">mantratec.com</a></p>
 <p>圖書館可在每一本書上貼上 RFID 標籤。</p>
 <p>讀取器能一次辨識多本書，不必逐一掃描條碼。</p>
 <p>系統可以完成：</p>
@@ -2184,8 +2221,6 @@ WHERE uid = '04A39172BC5D80';
 </ul>
 <p>如果在每本書上增加 NFC 標籤，讀者還可以使用手機感應，開啟該書的作者介紹、電子目錄及相關閱讀資料。</p>
 <h4><strong>7.3 智慧物流及倉儲</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/kHWyCRn55NA7p_eAlA74XqyRd42pc7NRG07LZVSwHalcEqC7vcGRDSvb18AxGRVyNNHFmFKtIviz1Lxo_pdp27585G4ho_49zRTAb-XlD0hDGMwhTsULPiwKldB0Omn4iyybmBIIgXidF-FeWWJ-GYhEUvjUWnhXxkJuq0IPQ6A?purpose=inline">Warehouse RFID Scanners: How to Choose the Best (2024 Guide) | Cykeo</a></p>
-<p><a href="https://www.cykeorfid.com/how-to-choose-a-handheld-rfid-scanner-for-warehouse-operations/?utm_source=chatgpt.com">cykeorfid.com</a></p>
 <p>物流系統非常適合使用 UHF RFID。</p>
 <p>例如，一批商品有 500 個紙箱，每個紙箱貼上 RFID 標籤。</p>
 <p>當貨物通過讀取區域時，系統可以同時辨識多個標籤。</p>
@@ -2201,8 +2236,6 @@ WHERE uid = '04A39172BC5D80';
 <p>相較於逐個掃描條碼，RFID 可以在適當的讀取環境下大幅減少人工操作。</p>
 <p>但倉儲環境中仍需要處理金屬貨架、液體及標籤方向所造成的讀取盲點。</p>
 <h4><strong>7.4 智慧醫療</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/Nj5gqCLQq7Mz26I27ghpsLYpwS2rzRfhQr41NS66I2SYykHUazPxTr8Cj3bnFfzXFnDLLyEczv7HIakZeeGE3wL9MeZztb_rBoE2W476MVtPUYqVwYoLghN-YYMpHujYIxan9Ltb8q0M-QRjfAV7_-AcXcgzClQ5KXxY4BiaiJU?purpose=inline">用RFID打通醫療安全與效率的任督二脈 | iThome</a></p>
-<p><a href="https://www.ithome.com.tw/tech/64356?utm_source=chatgpt.com">ithome.com.tw</a></p>
 <p>醫療院所可利用 RFID 管理：</p>
 <ul>
 <li>病患識別。</li>
@@ -2214,8 +2247,6 @@ WHERE uid = '04A39172BC5D80';
 <p>例如，病患配戴具有 RFID 的識別手環，護理人員可以利用讀取器確認病患身分及相關照護資訊。</p>
 <p>但醫療系統不能只憑 RFID 標籤就決定給藥或執行醫療處置，仍然需要多重身分核對及人工確認。</p>
 <h4><strong>7.5 智慧商品及防偽</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/q_v_kVIoHtDRbs5S3O6lm4nZ_7qu6-210vm_4PVG71jOn_MZpOUA82M2VavTnzA9yz2E3bpLT89d_M3xDwAEMkGJR06DUw8rYhyws2Jfee-LGmcruEnHNZciA5-DSwkJeNR5iww673hYfCEo_6mPhm-EX7Ggr8HYGVHJOFulGoo?purpose=inline">TROOF — Anti-counterfeiting: prove your products are genuine, with NFC</a></p>
-<p><a href="https://troof.io/?utm_source=chatgpt.com">troof.io</a></p>
 <p>在高價值商品上加入安全 NFC 晶片，可以讓消費者利用手機驗證產品。</p>
 <p>例如：</p>
 <ul>
@@ -2230,11 +2261,9 @@ WHERE uid = '04A39172BC5D80';
 <p>一般 NFC 標籤只提供一個可複製的網址或 UID，不能真正保證商品真偽。</p>
 <p>具有安全認證能力的 NFC 晶片，則可以利用密碼學機制提高防偽能力。</p>
 <h4><strong>7.6 智慧家庭控制</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/H4GXV7G8i4m_i3iZ-8iezCEBjNmO89ict2F1PwfL2F6QNd8Pa_O7rs09oyyi6nc2AIlc1TLotVBBGwGqmPmSYfFI8RwsKBPoJ0w9VbnlKzIzgTe6XdvzLcuQGc5s9CrMjGJtHykIGpiigdsA9HuWkCx7gLDm6krahAv1KJKeDZE?purpose=inline">Sonoff NFC-TAG - TAG's autocolantes NFC de proximidade por radiofrequência (2 pcs em 1 cartão) — Mauser</a></p>
-<p><a href="https://mauser.pt/095-1159/sonoff-nfc-tag-tag-s-autocolantes-nfc-de-proximidade-por-radiofrequencia-2-pcs-em-1-cartao?utm_source=chatgpt.com">mauser.pt</a></p>
 <p>在家中不同位置貼上 NFC 標籤，便能讓手機快速執行不同操作。</p>
 <p>例如：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>標籤位置</th>
@@ -2271,8 +2300,6 @@ WHERE uid = '04A39172BC5D80';
 <p>手機感應標籤後，可以透過 Home Assistant、HTTP API 或 MQTT 控制家中的設備。</p>
 <p>這種應用不一定需要 ESP32，因為手機本身就能讀取 NFC 標籤。</p>
 <h4><strong>7.7 NFC 智慧名片</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/rKDq7oSpb6yrXH7pBh4YNhWYH6CcMj87PqmLA_sSfIfYHU3G9Wy_q28YQpkh39fQ9GwlG_roRaLGj0tNywSIeF5NcVD9RV5PmqChYzcqmXdGh5RRfxGomfED1Nv5ztIh2DKGjvciGmmEFy3_KUp1CYWJkRD8xQcm_Q8pPY4118Y?purpose=inline">TAPiTAG Matte Shimmy PVC NFC Business Cards</a></p>
-<p><a href="https://tapitag.co/en-ca/products/contactless-digital-business-card-shimmy?utm_source=chatgpt.com">tapitag.co</a></p>
 <p>將 NFC 標籤放在名片上。</p>
 <p>手機碰觸後，可以開啟：</p>
 <ul>
@@ -2290,17 +2317,12 @@ WHERE uid = '04A39172BC5D80';
 <p>這是一個非常值得研究的應用方向。</p>
 <p>例如前面提到的 Tonies 類型音樂玩具，其核心概念就是：</p>
 <p><strong>利用一個具有識別功能的實體物件，觸發數位內容的播放。</strong></p>
-<p><a href="https://images.openai.com/static-rsc-4/BUh8GENtXQ6MkeDePxAYwVBK6HDchzQvD1b5CtuEt9AMgvE_jpNLlJ5fURBnWNeJ8fpHQInPl8zWQZNhqAT-217QgW-XKSZKx0LuOCt9yBHwo1H6ILbkPv3FXEvNXRpDbqSle7I_2le3wn7KCkDwwmuDTNQ5zl74UDBUEG-RJ6w?purpose=inline">Australian Toniebox review – Pickr</a></p>
-<p><a href="https://images.openai.com/static-rsc-4/sho08azYDZfIvoa6KFtXhywMBgUgRAjWxT_bqqtb0YNKI1S-epzZ2YYRQx5cWro6oNpFPKMvfyIVXtCHEAhMy1afRmVRzmkWmpT9MnkLptUsj3M_wPFYDThEgY4COLcLDDYSaSO9JMg89mCQexXPtx5jNnlMrnO9UfD2ZhojUJo?purpose=inline">First Steps Toward the RFID Edition | Details | Hackaday.io</a></p>
-<p><a href="https://images.openai.com/static-rsc-4/WGXRHJf59Ibmaox3n34i5HowKi8qcBe1YWWZwBAhNoc8QWo4JmoivPC4-u7vBVViw9Wec14nm7DhkGiEWxhzN5F3zMFE-Gut_52aVMMJxSJanU3_6VWCq19vwjF6XW0-wCcQfIQC-IdPZCVJPDcPZjN8k6PdGEdc5y6rnfpcQlM?purpose=inline">Kreativ-Tonie mit Spotify bespielen – 2 einfache Methoden (2026)</a></p>
-<p><a href="https://images.openai.com/static-rsc-4/-_Nru4XjTWFe5CiWvwva1DGtABorh3G_51I5rFDWJg_USJ7k98q9DTxgH-soAqU1c8okzwVep27ZRZIRLdPu-4Lf_s7UJLssi66CQIu9JxZ8gSP8sPwWbqQZn7Z59-VYJgo4qwzruLs4k_-Uh0YA4m0yfN1bINHsSzg_2aJhrLc?purpose=inline">Reworked software - modular approach · OMOTE-Community OMOTE-Firmware · Discussion #58 · GitHub</a></p>
-<p>14</p>
 <h4><strong>8.1 NFC 玩具的基本工作原理</strong></h4>
 <p>假設有一個音樂播放基座，以及十個不同的小玩偶。</p>
 <p>每個玩偶底部具有一個 RFID/NFC 識別標籤。</p>
 <p>不同玩偶代表不同音樂或故事。</p>
 <p>例如：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>玩偶識別碼</th>
@@ -2341,10 +2363,8 @@ WHERE uid = '04A39172BC5D80';
 </ol>
 <p>整個系統可以不需要手機參與。</p>
 <h4><strong>8.2 硬體設計</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/KMizELQ55Hwq-tTXY_fD-G0cL0XcpnWWO4TXq50hJp_B5oLZLCsYGbsoq8JZ6dq8l3IONziVn2tiH5_fHsGVNkR8cyTvv7l5fFTjiJzbCKNr07RlaBCad7P37HmxvbiWXpGry65fPizUc1EG8BKCCjMVmQLWkqvs8OeBx9G3VMc?purpose=inline">DFPlayer Mini on ESP32 30 pin devkit - Programming - Arduino Forum</a></p>
-<p><a href="https://forum.arduino.cc/t/dfplayer-mini-on-esp32-30-pin-devkit/1285375?utm_source=chatgpt.com">forum.arduino.cc</a></p>
 <p>建議硬體：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>零件</th>
@@ -2503,7 +2523,7 @@ WHERE uid = '04A39172BC5D80';
 <p>這種方式比單純檢查 UID 安全得多。</p>
 <h4><strong>9.4 網路傳輸安全</strong></h4>
 <p>如果 RFID/NFC 裝置透過網際網路連接伺服器，還必須處理：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>安全項目</th>
@@ -2545,8 +2565,6 @@ WHERE uid = '04A39172BC5D80';
 <h4><strong>第十章：自行製作 RFID/NFC 系統的實作規劃</strong></h4>
 <p>如果要從零開始學習，建議不要一開始就製作複雜的門禁或工業系統，而是依照不同階段逐步完成。</p>
 <h4><strong>10.1 第一階段：手機讀取 NFC 標籤</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/wGl7V85ze_G80VVwPMG3WL07pxu147E_1QSFuwtJFy3iLo4-ZJjNRKjMo6aApnZBHuboBMbydQPK94AOMood4EErZSWEr5aJ7PSeqU5Duuo4Wdy_565H6N69y7eHA653nMKrrlHMp_cm-5-hSwTsajWTaMs9Uv7KU-qYIWGoy6c?purpose=inline">Shop RFID NFC Sticker Ntag213 Label Tags| SRK – SRK Innovation</a></p>
-<p><a href="https://www.srkinnovations.com/products/robodo-be0058-nfc-sticker-tags-13-56mhz-iso14443a-ntag213-rfid-nfc-tag-25mm?utm_source=chatgpt.com">srkinnovations.com</a></p>
 <p>所需材料：</p>
 <ul>
 <li>Android 手機或支援 NFC 的 iPhone。</li>
@@ -2566,10 +2584,8 @@ WHERE uid = '04A39172BC5D80';
 </ol>
 <p>這個實驗可以讓你直接了解 NFC 的實際使用方式。</p>
 <h4><strong>10.2 第二階段：Arduino / ESP32 讀取 NFC</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/431m5IAOd_u5vfmpt903V0o5jS0ySFsskJaBd1F5dgqTQOKyhITN2ChkBxzS2eXwYqUmcqyLW-zU1umRi9B-6GfMyr58Sh-9r89uR0ad0VR6az26VMaDKITcWneSmqDM1ShjuYUjDQpinLQnd6c87BojAKJLkTsdM4-YV84x49o?purpose=inline">・ESP32 I2C 接続で PN532 FeliCa card リーダーを使ってみた : Skyzoo ヨッシーの備忘録</a></p>
-<p><a href="https://gijin77.blog.jp/archives/31488050.html?utm_source=chatgpt.com">gijin77.blog.jp</a></p>
 <p>所需材料：</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>零件</th>
@@ -2612,8 +2628,6 @@ WHERE uid = '04A39172BC5D80';
 <li>對不同標籤執行不同動作。</li>
 </ul>
 <h4><strong>10.3 第三階段：加入 Wi-Fi 與雲端資料庫</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/vI9WPlAxni-6NeqQ85VmD9qKQFX87wzLJHBKjRb-weOtkwa2Vg2qpVFX-o74228JPaAkXKrWBdeLKFcsREsKNza3a2PUAM2wFQ3BZXFZ_iUo6i75TuOauqyyTpHhtYDKxq55w1rc32YWwLLMRoH_5nhVSPWmRSHbFObzw3iLTQg?purpose=inline">ESP32 RFID User Management System with Web Server | Random Nerd Tutorials</a></p>
-<p><a href="https://randomnerdtutorials.com/esp32-rfid-user-management-web-server/?utm_source=chatgpt.com">randomnerdtutorials.com</a></p>
 <p>加入：</p>
 <ul>
 <li>Wi-Fi。</li>
@@ -2665,9 +2679,7 @@ WHERE uid = '04A39172BC5D80';
 </ul>
 <h4><strong>第十一章：RFID、NFC、Bluetooth、Wi-Fi 與 QR Code 的比較</strong></h4>
 <p>這幾種技術經常同時出現在 IoT 產品中，但它們的工作目的並不相同。</p>
-<p><a href="https://images.openai.com/static-rsc-4/AaauCPjqQMGfuf8Izm0ArGAQwOEOBs1ipBWv5Hyb96GCt61nEF3lwaeRFvmASzcRVPF7jl47eYgBEdJfJThGGlieW8K4Bwb2KtF-nNvvK_Y3exwRsxG0-zIw3VmitXZp8Wk7GnkRZqOWSPuXdYw66ziJ806otOze61pfnPh8vIs?purpose=inline">RFID System for Solving Tracking &amp; Inventory Issues</a></p>
-<p><a href="https://aidcindia.org/rfid-system-for-solving-tracking-inventory-issues/?utm_source=chatgpt.com">aidcindia.org</a></p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>技術</th>
@@ -2730,8 +2742,6 @@ WHERE uid = '04A39172BC5D80';
 <p>這種分工比讓 NFC 負責所有工作更合理。</p>
 <h4><strong>第十二章：未來發展與技術趨勢</strong></h4>
 <h4><strong>12.1 Digital Product Passport（數位產品護照）</strong></h4>
-<p><a href="https://images.openai.com/static-rsc-4/vRQWhfiP8EC293DUnxzHqL4zeQibW-upvun0mz9E7TL74vQwyxdcVUrYBkeNQUgHc2Fw_heUw27QlJCb01YnhJIo33WOuLzB5PQ6BCXmPj_BSE0Ptn9NM1ivuP58WIcERq11ij6r4Rn1mYwObBKctwl60BVpI_OaxvhVRafXQTQ?purpose=inline">The digital product passport with NFC: A sustainable pioneer of the circular economy | NFC-Tag-Shop.de</a></p>
-<p><a href="https://www.nfc-tag-shop.de/info/en/knowledge/nfc-business-applications/the-digital-product-passport-with-nfc-a-sustainable-pioneer-of-the-circular-economy/?utm_source=chatgpt.com">nfc-tag-shop.de</a></p>
 <p>未來商品可能逐漸具有數位身分。</p>
 <p>例如，一台電子設備附有 NFC 標籤，消費者可以讀取：</p>
 <ul>
@@ -2759,8 +2769,6 @@ WHERE uid = '04A39172BC5D80';
 </ul>
 <p>NFC Forum 的 TNEP（Tag NDEF Exchange Protocol）便是為 NFC 標籤與設備間的雙向資料交換提供技術基礎。</p>
 <p>這使 NFC 不再只是讀取固定網址，也能成為 IoT 設備的近距離設定介面。</p>
-<p><a href="https://www.google.com/s2/favicons?domain=https://nfc-forum.org&amp;sz=32">image</a></p>
-<p>nfc-forum.org+1</p>
 <h4><strong>12.3 RFID 與人工智慧結合</strong></h4>
 <p>RFID 可以提供大量物品識別及活動紀錄，AI 則能進一步分析這些資料。</p>
 <p>例如：</p>
@@ -2791,7 +2799,7 @@ WHERE uid = '04A39172BC5D80';
 <p>這裡 RFID 負責取得可信的事件資料，AI 負責從資料中找出規律，兩者相互補充。</p>
 <h4><strong>第十三章：實際開發時應該如何選擇技術？</strong></h4>
 <p>以下整理不同開發目標所適合的硬體及軟體。</p>
-<table>
+<table border="1">
 <thead>
 <tr>
 <th>開發目標</th>
@@ -2850,23 +2858,18 @@ WHERE uid = '04A39172BC5D80';
 <h4><strong>13.1 軟體開發技術建議</strong></h4>
 <p>如果要建立一套完整的 RFID/NFC 網路應用，可以採用以下技術組合：</p>
 <p><strong>嵌入式端</strong></p>
-<p><a href="https://images.openai.com/static-rsc-4/QmrZrF7maYHWQ1fNmmxj-aOmP_pzzRBDUH7U-1JNLcM5OGsA0ygjgkZkGFxp3Y5V9g9fxCVMR4pblRzh-GX2GK33HaIW7RuXYt3mucJ1m4yCX5p4zO-OVuG-pT-I6traCZ6Cnbq5NDMiC4vT7OeG2vvK6GUpMNLgbZ8sjGGXmD0?purpose=inline">ESP32 DevKit V1開發板-板載天線CP2102(Type-C)</a></p>
 <p><strong>ESP32 + PN532</strong></p>
 <p>讀取 NFC、控制硬體、Wi-Fi 通訊</p>
 <p><strong>通訊層</strong></p>
-<p><a href="https://images.openai.com/static-rsc-4/kbQE6uPWG8dFWwPRszGfJBLUIk6osAyI7ENo1QN87Nx1HDKEq5BKOu6Gp6Xqv8tJkk-UOoj77qfZl9F9mnfqRG0ADtjtzbVv5ET4fp-py4OXASx5LWbwue8cZoTYC_jyg4WIb2WJzFAXom3dYDj3sWKVOJUDW2DGvSCvo5qJAw4?purpose=inline">MQTT Specification</a></p>
 <p><strong>MQTT / HTTP / HTTPS</strong></p>
 <p>設備與伺服器之間的資料傳輸</p>
 <p><strong>伺服器端</strong></p>
-<p><a href="https://images.openai.com/static-rsc-4/wTXQ50IyD8kvZH5hU0t1QPHRBama6xIkZN_J9Pomwidtrp8eAyDAiNOnRaRvVHC402z2Cf90OAx9sMsQOJ0-_0oZSSJ13_vZkzL51fikCDjwNaEHK8w-2r4VzrmLpwPOhRNQZr9np7uI--9WrxWHevxHi6j9njMh5iIpfa2bSjM?purpose=inline">File:Rust programming language black logo.svg - Wikimedia Commons</a></p>
 <p><strong>Rust + Axum</strong></p>
 <p>API、設備管理、使用者驗證及業務邏輯</p>
 <p><strong>資料庫</strong></p>
-<p><a href="https://images.openai.com/static-rsc-4/i7ROn7AH9CKGtN0iIeD__Ahux_c3DnOd4DA46AjDZGVJlQhhNW35sP3QRBo_Cg_JXJlBpxdDRUjzkGEJQ7EFtF7icMFJF2REglOKf8h-U5Q88e36WJd2R7-aVhH19aLt7zjUkTAdAGdPJe6Gj65pTQGvrr-pZggbjKbTAQAi1Ug?purpose=inline">SQLite vs PostgreSQL: A Detailed Comparison | DataCamp</a></p>
 <p><strong>SQLite / PostgreSQL</strong></p>
 <p>標籤資料、設備資料及操作紀錄</p>
 <p><strong>使用者介面</strong></p>
-<p><a href="https://images.openai.com/static-rsc-4/uhsyx7u36VlC4YfmVFsOfDEMGoFwJL7D7GlGmEMmRfnES-AxrmbJLIHOXZ6fI-mhz0H6tG32hyaqeevA-IaMEBWMqRAsOe4nfF9uE2XVAuw-rihMuq4w9pHR6Hc5SwgLmefKWf0EUcOhnTTnT2GKAoYLL3u946MOXAxRdPiGE-c?purpose=inline">ezyrentalsweb</a></p>
 <p><strong>HTML + JavaScript</strong></p>
 <p>網頁管理、設備設定、資料查詢</p>
 <p>這個架構有一項優點：硬體與軟體可以分開開發。</p>
@@ -2896,12 +2899,23 @@ WHERE uid = '04A39172BC5D80';
 <li><a href="https://www.st.com/resource/en/technical_note/tn1216-st25-nfc-guide-stmicroelectronics.pdf?utm_source=chatgpt.com#page=24">STMicroelectronics：ST25 NFC 技術指南</a></li>
 <li><a href="https://nfc-forum.org/build/specifications/digital-protocol-technical-specification/?utm_source=chatgpt.com">NFC Digital Protocol Specification</a></li>
 </ol>
-<p>如果進一步實作，我可以將上述概念發展成一套完整的 <strong>ESP32 + PN532 + Rust + SQLite NFC 智慧識別與音樂播放系統</strong>，包含電路接線圖、ESP32 韌體、Rust 後端、網頁管理介面及可直接編譯的 Windows 開發專案。</p>
-<h1 id="h000010">代理</h1>
+<h1 id="h000024">代理</h1>
+
+
+
+
+
+
 
 <p>議題:</p>
 <p style="padding-left: 30px;">如何使用近端 AI 代理整理 CMS 資料? 給定特定類別與主題，由 AI 代理自行尋找資料，整理納入 CMS 系統且自動提交推送到 Github 後回報結果。</p>
 <h2 id="h000011">Openworker</h2>
+
+
+
+
+
+
 
 
 <h4><strong>OpenWorker + LM Studio：Windows 11 本地 AI Agent 完整安裝與使用教學</strong></h4>
@@ -3734,6 +3748,12 @@ Windows 電腦上的檔案。
 </ul>
 <p>實際能跑的模型大小及速度可能差很多。</p>
 <h2 id="h000012">Kozuchi</h2>
+
+
+
+
+
+
 
 
 <!-- MathJax Configuration -->
@@ -4570,6 +4590,12 @@ window.MathJax = {
 <h1 id="h000013">音訊</h1>
 
 
+
+
+
+
+
+
 <p>利用電腦播放 mp3 音樂，可以透過 <a href="https://vb-audio.com/Voicemeeter/banana.htm">Voicemeeter Banana</a> 軟體，將音訊同時送到兩個藍芽喇叭。</p>
 <p><a href="https://vb-audio.com/Voicemeeter/banana.htm">Voicemeeter Banana</a> 安裝後，C:\Program Files (x86)\VB\Voicemeeter\voicemeeter_x64.exe 為 standard 版，而 C:\Program Files (x86)\VB\Voicemeeter\voicemeeterpro_x64.exe 則為 pro 版。</p>
 <p>以 voicemeeterpro_x64.exe 為例，最右上方的 Hardware Out 可透過 A1、A2 與 A3 選擇後，分別對應到電腦已經連線的實體 Speaker、藍芽喇叭、藍芽耳機或實體耳機，上方 Hardware Out 左邊的 Virtual Input 則可透過電腦的設定 - 音訊 - 輸出 選擇 Voicemeeter Input。之後所有電腦的音訊輸出都會經過 Voicemeeter Input 進行轉訊，然後再由 Voicemeeter 設定的 A1、A2 與 A3 同時播放。</p>
@@ -4582,6 +4608,12 @@ window.MathJax = {
 <p><img src="/images/cd_to_flac.png" alt="" width="300" height="376"><br></p>
 <p><br></p>
 <h2 id="h000014">flac_mp3_player</h2>
+
+
+
+
+
+
 
 
 <p><a href="https://github.com/cycuorg/flac_mp3_player">https://github.com/cycuorg/flac_mp3_player</a> </p>
@@ -6136,13 +6168,31 @@ playback_started: Option&lt;Instant&gt;,
 <h2 id="h000015">cd2flac</h2>
 
 
+
+
+
+
+
+
 <p><a href="https://github.com/cycuorg/cd2flac">https://github.com/cycuorg/cd2flac</a> </p>
 <h2 id="h000016">txt2mp3</h2>
+
+
+
+
+
+
 
 
 <p><a href="/downloads/rust_tts_studio.7z">rust_tts_studio.7z</a></p>
 <p>上傳帶有文字內容的 pdf、txt 檔案，透過網際 Google 語音轉換系統轉為 mp3。</p>
 <h2 id="h000017">藍芽喇叭</h2>
+
+
+
+
+
+
 
 
 <p>音瀚 40mm 4 歐姆全音域小喇叭單體兩個</p>
@@ -6543,7 +6593,19 @@ playback_started: Option&lt;Instant&gt;,
 <h1 id="h000018">家居</h1>
 
 
-<h2 id="h000018">二手煙害</h2>
+
+
+
+
+
+
+<h2 id="h000025">二手煙害</h2>
+
+
+
+
+
+
 
 
 <!-- MathJax Configuration -->
@@ -7137,6 +7199,12 @@ window.MathJax = {
 <h2 id="h000019">定時澆水</h2>
 
 
+
+
+
+
+
+
 <p><img src="/images/山綿羊自動澆水器.png" alt="" width="300" height="297"><br></p>
 <p>鍊式水栓用四分牙接頭 (適合無螺牙水龍頭)</p>
 <p><img src="/images/鍊式水栓用四分牙接頭.png" alt="" width="300" height="252"></p>
@@ -7147,7 +7215,19 @@ window.MathJax = {
 <h1 id="h000020">科學技術</h1>
 
 
-<h2 id="h000020">無鉛汽油</h2>
+
+
+
+
+
+
+<h2 id="h000026">無鉛汽油</h2>
+
+
+
+
+
+
 
 
 <h4><strong>克萊爾・帕特森（<a href="https://zh.wikipedia.org/zh-tw/%E5%85%8B%E8%8E%B1%E5%B0%94%C2%B7%E5%8D%A1%E6%A2%85%E4%BC%A6%C2%B7%E5%B8%95%E7%89%B9%E6%A3%AE">Clair Cameron Patterson</a>）：以科學對抗鉛污染，改變全球無鉛汽油歷史的先驅</strong></h4>
@@ -7624,7 +7704,19 @@ window.MathJax = {
 <h2 id="h000021">航太</h2>
 
 
+
+
+
+
+
+
 <h3 id="h000022">BlueOrigin</h3>
+
+
+
+
+
+
 
 
 <h4><strong>Blue Origin 因 New Glenn 災難性事故而脫胎換骨？與 SpaceX 的競爭、技術路線及未來太空產業格局</strong></h4>
@@ -8449,7 +8541,901 @@ window.MathJax = {
 <p>SpaceX 已經把火箭回收變成商業營運能力；Blue Origin 正在把火箭製造及發射能力轉化成規模化商業系統。</p>
 <p><strong>未來太空產業最值得觀察的，不是 Bezos 能不能追上 Musk，而是兩家公司能不能共同把太空運輸從昂貴、稀少的特殊任務，轉變成可大量使用的基礎建設。</strong></p>
 <p>當這件事情真正實現時，人類的產業活動、能源供應、通訊、AI 運算，甚至月球及火星的經濟發展，都可能因此進入全新的階段。</p>
+<h3 id="h000023">SpaceX</h3>
+<p>Starship Flight 16：SpaceX 下一代太空運輸革命、技術突破與全球太空競爭</p>
+<p>一、Starship Flight 16 的歷史意義：</p>
+<p>過去六十多年，人類發展太空運輸主要採取的是「一次性使用火箭」模式。無論是美國 NASA 的 Saturn V、俄羅斯的 Soyuz、歐洲的 Ariane，還是美國早期的 Space Shuttle（太空梭），都必須承擔相當高的製造、維護、發射與地面作業成本。</p>
+<p>SpaceX 的技術方向則有一個根本性的不同：</p>
+<p>不是單純製造一枚能夠把衛星送上太空的火箭，而是要建立一套<strong>可以反覆使用、快速整備、大規模運輸貨物與人員的太空交通系統</strong>。</p>
+<p>這項構想如果完全實現，將改變的不只是火箭價格，也包括：</p>
+<ol>
+<li>衛星發射與大型太空基礎設施的建造方式。</li>
+<li>月球與火星的載人運輸模式。</li>
+<li>太空燃料補給與軌道物流。</li>
+<li>大型太空望遠鏡、太空工廠與軌道資料中心的建造。</li>
+<li>人類未來進入太空的經濟門檻。</li>
+</ol>
+<p>二、Flight 16 的實際飛行過程與創舉</p>
+<p>2.1 發射任務基本資料</p>
+<p>根據 SpaceX 公布的任務資料，以及 2026 年 12 月 22 日的飛行結果，Flight 16 有幾項值得特別注意的成果。</p>
+<p>項目 Flight 16 成果</p>
+<ol>
+<li>發射日期 2026 年 12 月 21 日</li>
+<li>上層飛船返回 12 月 22 日 發射地點美國德州</li>
+<li>Starbase 整體高度 約 124 公尺</li>
+<li>推進系統 33 具 Raptor 3 系列引擎</li>
+<li>起飛總推力 超過 1,800 萬磅力</li>
+<li>軌道酬載 24 顆 Starlink V3 衛星</li>
+<li>第一級回收 成功，由發射塔機械臂捕捉</li>
+<li>第二級回收 成功，由發射塔機械臂捕捉</li>
+</ol>
+<p>任務重要成果: 首次完整回收一套已進入軌道飛行任務的兩級火箭系統</p>
+<p>這次任務最重要的不是單純把火箭送上太空，而是第一次在同一項軌道飛行任務中，完成 Super Heavy 第一級與 Starship 上層飛船的雙重回收。這是人類軌道火箭技術的一個重大歷史里程碑。</p>
+<p>2.2 第一階段：</p>
+<p>Super Heavy 巨型助推器升空</p>
+<p>Starship 並不是傳統意義上的單節火箭，而是由兩個主要部分組成：</p>
+<ul>
+<li>Super Heavy： 第一級大型助推器，負責克服地球重力及大氣阻力。</li>
+<li>Starship： 第二級飛船，負責進入軌道、運送貨物、執行太空任務及返回地球。 Flight 16 的 Super Heavy 使用 33 具 Raptor 引擎，起飛總推力超過 1,800 萬磅力。</li>
+</ul>
+<p>這種推力規模使 Starship 成為目前人類歷史上推力最大的運載火箭系統。</p>
+<p>其技術特點在於：</p>
+<ol>
+<li>採用液態甲烷與液態氧作為推進劑。</li>
+<li>使用多具引擎並聯運作。</li>
+<li>透過引擎控制系統進行推力調整。</li>
+<li>透過不同引擎組合執行升空、姿態控制及返回著陸。 33 具引擎同時工作，代表控制系統必須持續處理燃燒壓力、渦輪泵轉速、推力分配、引擎溫度與振動等問題。</li>
+</ol>
+<p>與傳統大型火箭相比，這不只是增加引擎數量，而是將整套推進系統設計成可以高度整合控制的動力平台。</p>
+<p>2.3 第二階段：</p>
+<p>Hot Staging 熱分離技術</p>
+<p>Flight 16 使用的另一項重要技術是 Hot Staging（熱分離）。</p>
+<p>傳統兩級火箭通常先讓第一級引擎停止運轉，再進行級間分離，最後點燃第二級引擎。</p>
+<p>Hot Staging 則不同：</p>
+<p>第二級引擎先啟動，接著第一級與第二級分離。</p>
+<p>這種設計有幾個優點：</p>
+<ul>
+<li>減少兩級之間的推進動力中斷時間。</li>
+<li>改善分離階段的飛行效率。</li>
+<li>讓上層飛船在分離後迅速取得推進能力。</li>
+<li>有助於提高整體運載性能。 但它也帶來更複雜的工程問題，例如級間結構承受的熱負荷、排氣導流、分離瞬間的壓力，以及兩級飛行控制系統的協調。</li>
+</ul>
+<p>這是 Starship 與一般傳統火箭在架構上相當不同的地方。</p>
+<p>2.4 第三階段：</p>
+<p>第一級返回與 Mechazilla 捕捉</p>
+<p>這是 Flight 16 第一個最受矚目的創舉。</p>
+<p>Super Heavy 在完成主要推進任務後，並沒有像傳統火箭一樣直接墜入海洋，而是執行一連串返回程序：</p>
+<ol>
+<li>第一級與 Starship 分離。</li>
+<li>調整自身姿態。</li>
+<li>進行 Boostback Burn（返回推進燃燒）。</li>
+<li>將飛行方向修正至 Starbase 發射場。</li>
+<li>進行大氣層返回。</li>
+<li>啟動著陸引擎。</li>
+<li>精準調整位置與速度。</li>
+<li>由發射塔兩側機械臂捕捉。</li>
+</ol>
+<p>這套機械臂系統俗稱 Mechazilla，也被稱為 Chopsticks（筷子）。</p>
+<p>它的功能不是一般意義上的火箭降落架，而是直接在空中捕捉整個助推器。</p>
+<p>這個設計非常重要。</p>
+<p>傳統垂直回收火箭通常必須攜帶著陸支架、著陸腿及相關機構，還要考慮落地後的固定、搬運與檢查。</p>
+<p>Starship 的回收構想則是讓發射塔兼具：</p>
+<ul>
+<li>發射支撐。</li>
+<li>火箭捕捉。</li>
+<li>火箭固定。</li>
+<li>回收後搬運。</li>
+<li>下一次發射前的整備支援。 換句話說，<strong>發射塔不再只是火箭起飛的平台，而成為整個太空運輸系統的回收與維修基礎設施</strong>。</li>
+</ul>
+<p>Flight 16 的 Super Heavy V3 成功完成塔架捕捉，是這項架構的一次重要實證。</p>
+<p>2.5 第四階段：</p>
+<p>Starship 上層飛船進入軌道並部署衛星</p>
+<p>Flight 16 的 Starship 上層飛船並非只為了測試回收而升空。</p>
+<p>它還承擔實際的軌道酬載任務，成功部署 24 顆 Starlink V3 衛星。</p>
+<p>這代表 Starship 開始從單純的實驗性飛行平台，進一步走向具有實際商業任務價值的太空運輸工具。</p>
+<p>Starlink V3 的重要性在於衛星容量。</p>
+<p>SpaceX 公布的目標是每顆 V3 衛星增加約 1 Tbps 的網路容量。這類衛星將有助於提高整個 Starlink 星系的通訊總容量及使用者傳輸速度。。</p>
+<p>但這次任務已證明 Starship 可以將大型新一代衛星送入軌道，具有重要的商業意義。</p>
+<p>2.6 第五階段：</p>
+<p>Starship 上層飛船返回與第二次捕捉</p>
+<p>這是整個 Flight 16 最具歷史意義的部分。</p>
+<p>Super Heavy 回收成功後，Starship 並沒有立即返回，而是在地球低軌道附近繼續飛行，完成衛星部署及軌道任務。</p>
+<p>接著，它必須<strong>面對比第一級回收更複雜的工程問題</strong>。</p>
+<p>第一級主要是大氣層內的返回與減速，而 <strong>Starship 必須從軌道速度進入地球大氣層</strong>。</p>
+<p>軌道飛行速度約為<strong>每秒 7.8 公里</strong>，返回時必須承受極高的氣動加熱。</p>
+<p>其返回程序包括：</p>
+<ul>
+<li>執行 Deorbit Burn（離軌減速燃燒）。</li>
+<li>調整飛行姿態。</li>
+<li>以特殊姿勢進入大氣層。</li>
+<li>透過熱防護系統抵禦高溫。</li>
+<li>透過氣動控制面調整飛行方向。</li>
+<li>降低速度並轉為接近垂直的姿態。</li>
+<li>啟動著陸引擎。</li>
+<li>完成最後的姿態翻轉。</li>
+<li>由 Mechazilla 機械臂捕捉。 這裡最困難的是熱防護系統。</li>
+</ul>
+<p>Starship 使用大量隔熱瓦保護不鏽鋼結構，隔熱瓦必須承受反覆熱循環、氣流衝擊及結構振動。</p>
+<p>Flight 16 的熱防護設計也延續了先前的改良，包括增加隔熱瓦固定機構、使用特殊曲面瓦片，以及在非關鍵區域測試新的設計。</p>
+<p>最終，<strong>Ship 43 在 12 月 22 日完成返回與塔架捕捉</strong>。</p>
+<p>整個任務從起飛到上層飛船返回，歷時約 22.5 小時。</p>
+<p>因此，這次飛行真正完成的是：</p>
+<p>同一套軌道運輸系統的第一級與第二級都被成功回收，而且 SpaceX 表示兩者均可再次飛行。</p>
+<p>這是人類軌道火箭發展史上的重要分水嶺。</p>
+<p>三、Flight 16 背後的五項關鍵技術突破</p>
+<p>Flight 16 並不是單一技術成功，而是多個技術系統開始整合運作。</p>
+<p>以下幾項技術，才是它可能改變全球太空運輸產業的真正原因。</p>
+<p>3.1 Raptor 引擎：</p>
+<p>液態甲烷與液態氧的組合</p>
+<p>傳統大型火箭經常使用液態氫、液態氧，或煤油、液態氧作為推進劑。</p>
+<p>Starship 選擇的是：</p>
+<ul>
+<li>液態甲烷（CH₄）。</li>
+<li>液態氧（LOX）。</li>
+</ul>
+<p>這個選擇具有幾項戰略意義。</p>
+<p>第一，<strong>甲烷具有較好的燃燒清潔性</strong>。</p>
+<p>相較於煤油，<strong>甲烷燃燒產生的煙塵與碳沉積較少</strong>，<strong>有利於引擎重複使用及維護</strong>。</p>
+<p>第二，<strong>甲烷可以在火星製造</strong>。</p>
+<p>如果未來人類要在火星建立基地，理論上可以利用火星大氣中的二氧化碳與水冰，透過化學反應製造甲烷及氧氣。</p>
+<p>其中一種可能途徑是 Sabatier Reaction：</p>
+<p>[ CO_2+4H_2\rightarrow CH_4+2H_2O ]</p>
+<p>再利用電解方式取得氧氣與氫氣。</p>
+<p>這意味著未來火星任務不一定要把所有返航燃料從地球攜帶過去。</p>
+<p>第三，Raptor 採用全流量分級燃燒循環（Full-Flow Staged Combustion）。</p>
+<p>這種設計讓燃料與氧化劑分別經過預燃室，形成高壓工作氣體後再進入主燃燒室。</p>
+<p>其工程優點包括：</p>
+<ul>
+<li>可以提高推進系統的工作效率。</li>
+<li>降低部分渦輪泵系統的熱負荷。</li>
+<li>有利於高壓燃燒室設計。</li>
+<li>提供高性能引擎的發展空間。</li>
+</ul>
+<p>但它的缺點是系統複雜，對材料、密封、冷卻及製造精度要求極高。</p>
+<p>值得注意的是，甲烷燃料並不是完全沒有缺點。液態甲烷仍然需要低溫儲存，而液態氫的比衝通常更高。</p>
+<p>因此，Starship 選擇甲烷並非單純追求最高推進效率，而是綜合考慮重複使用、燃料取得、儲存與未來火星應用。</p>
+<p>3.2 不鏽鋼結構：</p>
+<p>為何不用傳統鋁合金？</p>
+<p>這是 Starship 非常具有特色的設計。</p>
+<p>傳統火箭常使用鋁合金、鋁鋰合金或複合材料。SpaceX 卻選擇以不鏽鋼作為主要結構材料。</p>
+<h4>不鏽鋼與鋁合金材料特性比較</h4>
+<table border="1"><caption>Starship 火箭結構材料比較</caption>
+<thead>
+<tr>
+<th scope="col">比較特性</th>
+<th scope="col">不鏽鋼</th>
+<th scope="col">鋁合金</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">密度</th>
+<td>較高</td>
+<td>較低</td>
+</tr>
+<tr>
+<th scope="row">高溫性能</th>
+<td>相對較佳</td>
+<td>高溫強度下降明顯</td>
+</tr>
+<tr>
+<th scope="row">低溫性能</th>
+<td>部分鋼種低溫韌性良好</td>
+<td>取決於合金種類</td>
+</tr>
+<tr>
+<th scope="row">製造加工</th>
+<td>焊接與成形技術成熟</td>
+<td>加工技術成熟</td>
+</tr>
+<tr>
+<th scope="row">原材料成本</th>
+<td>通常較低</td>
+<td>視合金種類而定</td>
+</tr>
+<tr>
+<th scope="row">高溫返回需求</th>
+<td>有利於高溫結構設計</td>
+<td>通常需要額外防熱保護</td>
+</tr>
+</tbody>
+</table>
+<p><strong>補充說明：</strong><br> 不鏽鋼的主要缺點是重量較重，其密度通常約為 7.8～8.0 g/cm³，而常見鋁合金約為 2.7～2.8 g/cm³。 因此，SpaceX 選擇不鏽鋼並不是單純追求重量最輕， 而是<strong>綜合考量高溫性能、低溫韌性、材料成本、 焊接製造及火箭重複使用的整體經濟效益</strong>。</p>
+<p>但 SpaceX 的考量是：如果使用不鏽鋼可以降低材料成本、簡化製造、改善高溫結構表現，並且讓整個系統更容易重複製造與維護，那麼增加一些結構重量可能值得。</p>
+<p>這是一種與傳統航空太空工業不同的工程哲學：</p>
+<p>不是只追求單次飛行的重量最佳化，而是追求整個生命週期的製造、維護及重複使用最佳化。</p>
+<p>3.3 Mechazilla：</p>
+<p>把發射塔變成火箭回收機器</p>
+<p>Mechazilla 的意義不只是能夠抓住火箭。</p>
+<p>它真正的創新是把火箭的回收動作與地面設施整合。</p>
+<p>傳統回收模式：</p>
+<p>火箭降落 → 固定 → 搬運 → 檢查 → 維修 → 重新安裝 → 發射。</p>
+<p>Starship 理想中的流程：</p>
+<p>火箭返回 → 發射塔捕捉 → 固定 → 檢查與整備 → 再次發射。</p>
+<p>如果這套系統能夠可靠地運作，就可能大幅縮短火箭回收後的周轉時間。</p>
+<p>真正的競爭指標將是：</p>
+<ul>
+<li>一枚火箭可以飛行多少次？</li>
+<li>每次飛行後需要多少維修工時？</li>
+<li>兩次發射之間需要多少天？</li>
+<li>每公斤酬載的實際成本是多少？</li>
+<li>長期運作的事故率如何？ 這些指標比單純的回收成功率更重要。 3.4 熱防護系統：解決重複進入大氣層的問題</li>
+</ul>
+<p>這是 Starship 能否實現完整重複使用的關鍵之一。</p>
+<p>火箭第一級回收與太空船第二級回收，難度完全不同。</p>
+<p>Starship 必須從接近軌道速度的狀態返回地球，並在大氣層中承受極端熱環境。</p>
+<p>為此，它使用隔熱瓦覆蓋重要結構區域。</p>
+<p>隔熱瓦面臨的問題包括：</p>
+<ol>
+<li>高溫造成材料熱膨脹。</li>
+<li>不同材料之間的熱膨脹係數不同。</li>
+<li>高速氣流可能造成瓦片脫落。</li>
+<li>瓦片接縫可能產生局部高溫。</li>
+<li>長期反覆使用可能造成材料疲勞。 Flight 16 使用改良過的隔熱瓦固定機構及曲面瓦片設計，並且透過衛星搭載的攝影設備觀察熱防護系統狀態。</li>
+</ol>
+<p>這些技術資料有助於建立每次飛行後的檢測與維修標準。</p>
+<p>從商業角度來說，這項技術的重要性甚至不亞於引擎。</p>
+<p>因為如果每次返回都必須更換大量隔熱瓦，那麼即使火箭能夠回收，也不一定能達到低成本的目的。</p>
+<p>3.5 軌道燃料補給：</p>
+<p>真正通往月球與火星的關鍵</p>
+<p>這項技術可能是 Starship 未來最重要、同時也最具挑戰性的技術。</p>
+<p>地球軌道上的 Starship 如果要直接前往月球或火星，必須攜帶大量推進劑。</p>
+<p>然而，若從地球起飛時就將全部燃料攜帶在同一艘飛船上，會大幅限制有效載荷與任務能力。</p>
+<p>因此 SpaceX 採取類似太空加油站的概念。</p>
+<p>其運作方式是：</p>
+<ol>
+<li>先將一艘燃料儲存船送入地球軌道。</li>
+<li>再以多次 Starship 加油船任務運送液態甲烷及液態氧。</li>
+<li>加油船與儲存船進行軌道交會。</li>
+<li>兩艘飛船對接。</li>
+<li>透過低溫管線轉移推進劑。</li>
+<li>將燃料儲存於軌道中的補給平台。</li>
+<li>最後讓月球或火星任務飛船補充燃料後出發。</li>
+</ol>
+<p>這和今天航空業的加油機概念有些相似，但難度高得多。</p>
+<p>因為液態甲烷與液態氧都必須維持極低溫，並且在微重力環境下控制液體位置、氣液分離、壓力及流量。</p>
+<p>SpaceX 已經在先前的試驗中完成約 5 公噸低溫推進劑的軌道內轉移測試，這是重要的技術進展，完整商業規模的燃料補給作業則仍待後續驗證。</p>
+<p>四、Starship 究竟能節省多少太空運輸經費？</p>
+<p>這是最值得從經濟學角度討論的問題。</p>
+<p>如果只看火箭是否可以回收，還不足以判斷它的經濟價值。</p>
+<p>必須從整個太空運輸產業的成本結構來分析。</p>
+<p>4.1 傳統火箭為何昂貴？</p>
+<p>一枚傳統一次性火箭的成本，主要來自：</p>
+<ul>
+<li>第一級結構與引擎。</li>
+<li>第二級結構與引擎。</li>
+<li>酬載整流罩。</li>
+<li>推進劑。</li>
+<li>地面發射設施。</li>
+<li>發射前檢測與人力。</li>
+<li>任務控制與保險。</li>
+<li>火箭製造與品質管理。 一次性火箭的問題在於，完成一次任務後，昂貴的第一級與第二級通常不再使用。</li>
+</ul>
+<p>假設製造一枚火箭需要數億美元，那麼下一次發射便需要重新製造相當大部分的火箭結構。</p>
+<p>這使得火箭運輸難以像航空業一樣，透過大量重複使用來攤提固定成本。</p>
+<p>4.2 Falcon 9 已經證明重複使用具有經濟價值</p>
+<p>在 Starship 出現以前，SpaceX 已經透過 Falcon 9 改變全球火箭產業。</p>
+<p>Falcon 9 的主要特色是第一級助推器可以返回地球，再經過檢查與整備後重複發射。</p>
+<p>其商業價值包括：</p>
+<ul>
+<li>降低重新製造第一級的頻率。</li>
+<li>提高火箭的年發射次數。</li>
+<li>讓同一枚助推器執行多次任務。</li>
+<li>透過大量發射攤提地面設施成本。</li>
+<li>形成較成熟的火箭回收與維護產業鏈。</li>
+</ul>
+<p>SpaceX 在其 2026 年向美國證券監管機關提交的資料中，表示部分回收式運輸系統，相較歷史平均每公斤 18,500 美元的太空運輸成本，已經降低約 85%。</p>
+<p>這是 SpaceX 在其申報文件中提出的比較數字。</p>
+<p>4.3 Starship 的成本優勢可能更大</p>
+<p>Starship 與 Falcon 9 最大的差異，是未來希望連第二級都能重複使用。</p>
+<table border="1"><caption>Falcon 9 與 Starship 技術及運輸能力比較</caption>
+<thead>
+<tr>
+<th scope="col">比較項目</th>
+<th scope="col">Falcon 9</th>
+<th scope="col">Starship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">第一級</th>
+<td>可重複使用</td>
+<td>設計為可重複使用</td>
+</tr>
+<tr>
+<th scope="row">第二級</th>
+<td>一次性使用</td>
+<td>設計為可重複使用</td>
+</tr>
+<tr>
+<th scope="row">整流罩</th>
+<td>可回收再利用</td>
+<td>整合於飛船本體</td>
+</tr>
+<tr>
+<th scope="row">推進劑</th>
+<td>液氧、煤油</td>
+<td>液氧、甲烷</td>
+</tr>
+<tr>
+<th scope="row">主要回收方式</th>
+<td>著陸腿或海上平台</td>
+<td>發射塔機械臂捕捉</td>
+</tr>
+<tr>
+<th scope="row">設計運載規模</th>
+<td>中大型</td>
+<td>超大型</td>
+</tr>
+<tr>
+<th scope="row">月球運輸能力</th>
+<td>需其他大型系統配合</td>
+<td>以軌道補給方式發展</td>
+</tr>
+<tr>
+<th scope="row">長期目標</th>
+<td>高頻率衛星運輸</td>
+<td>全面太空物流</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Starship V3 運載能力設計目標：</strong></p>
+<p>根據 SpaceX 在 2026 年申報文件中的說明， Starship V3 在完全可重複使用的設計條件下， 目標是向低地球軌道（LEO）運送約 100 公噸酬載。 </p>
+<p>未來世代則希望將運載能力進一步提高到約 200 公噸。</p>
+<p>4.4 用實際數字理解可能的成本節省</p>
+<p>建立一個簡化模型。</p>
+<p>假設某一太空建設計畫需要將 1,000 公噸材料運送到低地球軌道。</p>
+<p>若使用一種一次只能運送 20 公噸的運載工具： [ N=\frac{1000}{20}=50\text{ 次} ]</p>
+<p>若使用一種每次可以運送 100 公噸的運載工具： [ N=\frac{1000}{100}=10\text{ 次} ]</p>
+<p>不同運載能力所需的發射次數 假設總運輸需求為 1,000 公噸，且每次都能滿載。</p>
+<p>0 次15 次30 次45 次60 次20 公噸級100 公噸級</p>
+<p>這代表在理想條件下，發射次數可以減少 80%。</p>
+<p>但這並不表示總成本必然降低 80%，因為還要考慮：</p>
+<ul>
+<li>每次發射的實際成本。</li>
+<li>火箭維修與翻修費用。</li>
+<li>酬載整合成本。</li>
+<li>地面設施的固定投資。</li>
+<li>火箭是否真正達到設計運載能力。</li>
+<li>是否需要軌道燃料補給。</li>
+<li>是否能維持高頻率發射。</li>
+</ul>
+<p>4.5 不能忽略 Starship 的研發投資</p>
+<p>根據 Reuters 在 2026 年 5 月的報導，SpaceX 在 Starship 上的累計研發支出已超過 150 億美元，2025 年單年研發支出約 30 億美元。</p>
+<p>這說明 Starship 並不是一個便宜的火箭專案。</p>
+<p>它的經濟邏輯是先投入龐大的研發、製造及發射基礎設施成本，再透過長期、大量、高頻率的運輸任務來攤提投資。</p>
+<table border="1"><caption>太空運輸成本的三種類型</caption>
+<thead>
+<tr>
+<th scope="col">成本種類</th>
+<th scope="col">意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">研發成本</th>
+<td>設計、測試及技術開發所需的投資。</td>
+</tr>
+<tr>
+<th scope="row">單次任務成本</th>
+<td>執行一次發射、回收及整備的實際支出。</td>
+</tr>
+<tr>
+<th scope="row">長期平均運輸成本</th>
+<td>將研發、設備、維修及營運成本攤提到全部有效酬載，計算長期平均每單位酬載的運輸成本。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>成本評估說明：</strong> 目前 Flight 16 還不足以提供可靠的 Starship 商業運輸單價。 必須累積更多實際飛行、回收、檢修及重複使用數據， 才能合理估算其長期平均運輸成本。</p>
+<p>尤其是完整回收之後，仍必須觀察火箭能否以合理的維護成本再次發射。</p>
+<p>Starship 最大的經濟革命，不是讓一次發射便宜一點，而是有機會讓太空運輸從昂貴的專案工程，轉變成可規模化的物流服務。</p>
+<p>五、與美國、中國、歐洲、日本及俄羅斯太空技術的詳細比較</p>
+<p>Starship Flight 16 的重要性，還必須放在全球太空運輸競爭中觀察。</p>
+<p>截至 2026 年 12 月，各國已經開始發展不同形式的可重複使用火箭，但它們的技術路線並不相同。</p>
+<p>5.1 美國:</p>
+<p>SpaceX 與 Blue Origin 美國目前有兩家最值得比較的公司。</p>
+<p>A. SpaceX</p>
+<p>SpaceX 的發展路線可以分成三個階段：</p>
+<ol>
+<li>Falcon 9：建立第一級火箭回收技術。</li>
+<li>Falcon Heavy：透過多個助推器整合提高運載能力。</li>
+<li>Starship：建立第一級與第二級都能重複使用的完整系統。 其最大的優勢是已經具有相當成熟的 Falcon 9 商業發射經驗。</li>
+</ol>
+<p>截至 2026 年，SpaceX 已經累積超過 570 次 Falcon 9 助推器成功著陸，並且有大量重複飛行紀錄。</p>
+<p>這代表 SpaceX 不只是擁有回收技術，而是已經建立完整的商業營運能力。</p>
+<p>B. Blue Origin</p>
+<p>Blue Origin 的 New Glenn 是另一個非常重要的競爭者。</p>
+<p>它的主要特點：</p>
+<ul>
+<li>第一級使用 7 具 BE-4 甲烷引擎。</li>
+<li>第二級使用液態氫與液態氧。</li>
+<li>第一級可以返回海上平台。</li>
+<li>設計可將約 45 公噸酬載送入低地球軌道。</li>
+<li>第一級設計目標至少重複使用 25 次。 Blue Origin 已經成功回收 New Glenn 第一級，並在 2026 年完成重複使用助推器的飛行。</li>
+</ul>
+<p>不過，2026 年 4 月的一次任務中，第一級雖然成功回收，第二級卻未能將酬載送入預定軌道，顯示整體系統仍在成熟過程中。</p>
+<table border="1"><caption>SpaceX Starship 與 Blue Origin New Glenn 技術比較</caption>
+<thead>
+<tr>
+<th scope="col">比較項目</th>
+<th scope="col">SpaceX Starship</th>
+<th scope="col">Blue Origin New Glenn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">第一級</th>
+<td>可回收</td>
+<td>可回收</td>
+</tr>
+<tr>
+<th scope="row">第二級</th>
+<td>設計為可回收</td>
+<td>目前採一次性使用</td>
+</tr>
+<tr>
+<th scope="row">燃料</th>
+<td>甲烷、液氧</td>
+<td>第一級：甲烷、液氧<br> 第二級：液氫、液氧</td>
+</tr>
+<tr>
+<th scope="row">回收方式</th>
+<td>發射塔機械臂捕捉</td>
+<td>海上回收船</td>
+</tr>
+<tr>
+<th scope="row">完全重複使用</th>
+<td>Flight 16 首次完成完整回收（依原始資料所述）</td>
+<td>尚未完成</td>
+</tr>
+<tr>
+<th scope="row">設計運載量</th>
+<td>V3 目標約 100 公噸</td>
+<td>約 45 公噸</td>
+</tr>
+<tr>
+<th scope="row">月球任務</th>
+<td>Starship HLS</td>
+<td>Blue Moon</td>
+</tr>
+<tr>
+<th scope="row">長期方向</th>
+<td>月球、火星、大型太空物流</td>
+<td>重型運輸、月球及商業太空</td>
+</tr>
+</tbody>
+</table>
+<p>Blue Origin 並不是沒有競爭力，而是採取相對漸進的發展路線。 相較於 SpaceX 追求整套運載系統的完全重複使用， Blue Origin 目前更重視逐步建立重型運輸能力、 第一級回收技術及月球商業運輸市場。</p>
+<p>SpaceX 想要建立整套太空運輸系統；Blue Origin 則先建立大型、可重複使用的第一級運載工具，再逐步擴張太空業務。</p>
+<p>5.2 中國：</p>
+<p>朱雀三號與長征十號乙</p>
+<p>中國近年的可重複使用火箭發展值得特別注意。</p>
+<p>其中有兩個重要技術路線。</p>
+<p>A. 朱雀三號</p>
+<p>由中國民營公司藍箭航天（LandSpace）發展。</p>
+<p>它的特色包括：</p>
+<ul>
+<li>不鏽鋼箭體。</li>
+<li>液態甲烷與液態氧。</li>
+<li>第一級使用九具引擎。</li>
+<li>設計低地球軌道一次性運載能力約 14.2 公噸。</li>
+<li>第一級設計目標重複使用 20 次。</li>
+</ul>
+<p>根據 2026 年 8 月的報導，朱雀三號已經完成中國民營火箭首次成功的軌道級第一級地面著陸回收。</p>
+<p>這是中國商業火箭產業的重要進展。</p>
+<p>B. 長征十號乙</p>
+<p>中國另一個值得注意的技術是海上網捕回收。</p>
+<p>其構想不是完全仿效 SpaceX 的著陸腿，而是透過火箭上的掛鉤，與海上回收平台的鋼索或網狀結構配合，捕捉返回的助推器。</p>
+<p>這樣可以減少火箭本身攜帶的著陸結構重量。</p>
+<p>2026 年 7 月，中國已經完成這種海上網捕方式的軌道級火箭回收試驗。</p>
+<table border="1"><caption>SpaceX 與中國可重複使用火箭技術比較</caption>
+<thead>
+<tr>
+<th scope="col">比較技術</th>
+<th scope="col">SpaceX</th>
+<th scope="col">中國</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">燃料</th>
+<td>甲烷、液氧</td>
+<td>甲烷、液氧及其他燃料路線</td>
+</tr>
+<tr>
+<th scope="row">結構材料</th>
+<td>不鏽鋼</td>
+<td>不鏽鋼等材料</td>
+</tr>
+<tr>
+<th scope="row">第一級回收</th>
+<td>發射塔機械臂捕捉</td>
+<td>地面著陸或海上網捕</td>
+</tr>
+<tr>
+<th scope="row">第二級回收</th>
+<td>Flight 16 已完成（依原始資料所述）</td>
+<td>尚未達到同等成果</td>
+</tr>
+<tr>
+<th scope="row">商業化經驗</th>
+<td>非常成熟</td>
+<td>正快速發展</td>
+</tr>
+<tr>
+<th scope="row">技術特色</th>
+<td>全系統整合</td>
+<td>多種回收路線並進</td>
+</tr>
+</tbody>
+</table>
+<p><strong>中國太空產業的優勢：</strong></p>
+<p>中國的優勢是國家級太空工業體系、製造能力及政策資源。</p>
+<p>這些條件有助於集中資源投入火箭研發、地面設施建設、 供應鏈整合及可重複使用技術的持續測試。</p>
+<p>但 SpaceX 的優勢在於大量實際飛行資料、成熟的商業發射市場，以及完整的火箭回收營運經驗。</p>
+<p>值得注意的是，中國目前已經不是單純追趕傳統一次性火箭，而是直接進入可回收火箭的技術競爭。</p>
+<p>5.3 歐洲：</p>
+<p>Ariane 6 的不同發展路線</p>
+<p>Ariane 6 是歐洲太空運輸的重要工具。</p>
+<p>其主要特點：</p>
+<ul>
+<li>使用液態氫與液態氧作為主級推進劑。</li>
+<li>採用固體助推器增加起飛推力。</li>
+<li>第二級能執行多次點火。</li>
+<li>可依任務需求採用不同構型。</li>
+<li>目前不是完整可重複使用火箭。</li>
+</ul>
+<p>歐洲的發展策略比較重視自主進入太空的能力、政府與商業衛星發射需求，以及供應鏈的自主性。</p>
+<p>這與 SpaceX 的商業模式不同。</p>
+<p>SpaceX 希望利用高頻率發射與重複使用降低成本；歐洲則必須同時考慮各國工業分工、技術自主與國防安全。</p>
+<p>因此，Ariane 6 即使在單次運輸成本上難以與未來成熟的 Starship 競爭，也仍然具有戰略價值。</p>
+<p>5.4 日本：</p>
+<p>H3 火箭</p>
+<p>H3 是日本新世代主力火箭。</p>
+<p>其技術方向：</p>
+<ul>
+<li>液態氫與液態氧主引擎。</li>
+<li>使用 LE-9 引擎。</li>
+<li>可以搭配固體助推器。</li>
+<li>重視製造成本降低與發射服務可靠性。</li>
+<li>目前並非可回收式火箭。</li>
+</ul>
+<p>日本的優勢是精密製造、材料工程、引擎技術及可靠性管理。</p>
+<p>然而，在大規模低成本軌道物流方面，H3 並沒有採用 Starship 的完整回收策略。 5</p>
+<p>.5 俄羅斯：</p>
+<p>Soyuz 與 Angara</p>
+<p>俄羅斯的 Soyuz 系列具有長期載人及衛星運輸經驗。</p>
+<p>其優點是：</p>
+<ul>
+<li>成熟的火箭技術。</li>
+<li>長期累積的飛行經驗。</li>
+<li>完整的載人飛行體系。</li>
+<li>傳統推進系統可靠性及工業基礎。</li>
+</ul>
+<p>但其主要火箭仍以一次性使用為主。</p>
+<p>俄羅斯也曾提出可重複使用火箭及相關新世代運載系統構想，但尚未建立與 SpaceX 相同的軌道火箭完整回收營運能力。</p>
+<p>5.6 全球技術競爭總整理</p>
+<table border="1"><caption>全球主要火箭系統可重複使用技術比較</caption>
+<thead>
+<tr>
+<th scope="col">國家／公司</th>
+<th scope="col">代表系統</th>
+<th scope="col">第一級回收</th>
+<th scope="col">第二級回收</th>
+<th scope="col">主要優勢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">美國 SpaceX</th>
+<td>Starship</td>
+<td>已成功</td>
+<td>已成功</td>
+<td>全系統回收及高運載能力</td>
+</tr>
+<tr>
+<th scope="row">美國 Blue Origin</th>
+<td>New Glenn</td>
+<td>已成功</td>
+<td>尚未</td>
+<td>大型甲烷火箭</td>
+</tr>
+<tr>
+<th scope="row">中國藍箭航天</th>
+<td>朱雀三號</td>
+<td>已成功</td>
+<td>尚未</td>
+<td>不鏽鋼、甲烷及地面回收</td>
+</tr>
+<tr>
+<th scope="row">中國航天</th>
+<td>長征十號乙</td>
+<td>已測試</td>
+<td>尚未</td>
+<td>海上網捕回收</td>
+</tr>
+<tr>
+<th scope="row">歐洲</th>
+<td>Ariane 6</td>
+<td>尚未</td>
+<td>尚未</td>
+<td>自主發射及高可靠性</td>
+</tr>
+<tr>
+<th scope="row">日本</th>
+<td>H3</td>
+<td>尚未</td>
+<td>尚未</td>
+<td>精密製造及氫氧引擎</td>
+</tr>
+<tr>
+<th scope="row">俄羅斯</th>
+<td>Soyuz／Angara</td>
+<td>尚未</td>
+<td>尚未</td>
+<td>成熟的傳統運載系統</td>
+</tr>
+</tbody>
+</table>
+<p>綜合而言，Starship Flight 16 最突出的地方，是它目前在全球大型軌道火箭中，率先完成了第一級與第二級同一任務的完整回收。</p>
+<p>六、Starship 未來可能帶來的六大應用革命</p>
+<p>它不只是把現有衛星發射服務變便宜，而是可能創造過去因運輸費用過高而無法實現的太空產業。</p>
+<p>6.1 第一項：</p>
+<p>建立大型太空資料中心</p>
+<p>這個構想可能成為未來十年太空經濟的重要發展方向。</p>
+<p>目前 AI 資料中心面臨幾個問題：</p>
+<ul>
+<li>電力需求龐大。</li>
+<li>冷卻系統消耗大量能源。</li>
+<li>土地及電力建設成本高。</li>
+<li>電網負載增加。</li>
+<li>高密度運算設備散熱困難。 如果未來能夠將部分 AI 運算設備送到地球軌道，理論上可以利用太陽能供電，並透過輻射散熱排出熱量。</li>
+</ul>
+<p>但必須注意：太空並不是天然的低成本冷卻環境。</p>
+<p>在真空中沒有空氣對流，熱量主要依靠輻射排出，因此大型散熱器可能需要占據相當大的面積。</p>
+<p>此外還要面對：</p>
+<ul>
+<li>太空輻射。</li>
+<li>設備故障維修。</li>
+<li>通訊延遲。</li>
+<li>衛星間高速資料傳輸。</li>
+<li>軌道碎片。</li>
+<li>設備更換與報廢。 因此，最先適合太空資料中心的可能不是所有一般 AI 工作，而是對地面能源、通訊或特殊任務具有明確價值的運算工作。</li>
+</ul>
+<p>Starship 如果能夠大幅降低大型運算設備的運輸成本，便可能使這種構想從概念進入實驗及商業評估階段。</p>
+<p>6.2 第二項：</p>
+<p>大型太空望遠鏡與科學設備</p>
+<p>目前大型太空望遠鏡受到火箭整流罩尺寸與重量限制。</p>
+<p>例如 James Webb 太空望遠鏡必須採取複雜的摺疊結構，進入太空後再展開。</p>
+<p>如果 Starship 能夠提供大型酬載空間，未來可能直接運送：</p>
+<ul>
+<li>大直徑望遠鏡鏡面。</li>
+<li>大型紅外線觀測設備。</li>
+<li>空間干涉儀。</li>
+<li>大型天文光學平台。</li>
+<li>深空探測設備。</li>
+</ul>
+<p>甚至可以在軌道上組裝直徑遠超過目前望遠鏡的觀測系統。</p>
+<p>這將使人類有機會觀察更遙遠的星系、研究系外行星大氣，並進一步探索宇宙生命存在的可能性。</p>
+<p>6.3 第三項：</p>
+<p>月球基地與月球資源開發</p>
+<p>這是 NASA 與 SpaceX 合作的重要方向。</p>
+<p>Starship HLS（Human Landing System）是為 Artemis 月球任務設計的載人月球登陸系統。</p>
+<p>其概念不是傳統的單次登月火箭，而是利用多次軌道補給，將大量燃料累積在地球軌道，再讓登月飛船前往月球。</p>
+<p>未來可能運送：</p>
+<ul>
+<li>月球基地居住模組。</li>
+<li>太陽能發電設備。</li>
+<li>月球探測車。</li>
+<li>水冰開採設備。</li>
+<li>生命維持系統。</li>
+<li>月球通訊設備。</li>
+<li>科學研究實驗室。</li>
+</ul>
+<p>NASA 的規劃明確包含軌道燃料儲存、加油船及登月飛船之間的協同運作。</p>
+<p>但必須注意，Flight 16 的完整回收並不代表 Starship 已經具備載人登月能力。</p>
+<p>仍然必須完成軌道燃料補給、長時間低溫儲存、無人登月測試、生命維持系統與載人安全認證等重要工作。</p>
+<p>6.4 第四項：</p>
+<p>火星移民與跨行星運輸 </p>
+<p>這是 Elon Musk 最具代表性的長期目標。</p>
+<p>火星任務有一個根本問題：</p>
+<p>從地球運送物資到火星的成本非常高，而且火星距離地球極遠。</p>
+<p>如果 Starship 能夠重複使用，再配合軌道燃料補給，便有機會大幅增加每次火星任務能攜帶的物資。</p>
+<p>可能的運輸內容包括：</p>
+<ol>
+<li>建築材料。</li>
+<li>太陽能發電設備。</li>
+<li>核能發電設備。</li>
+<li>水資源開採設備。</li>
+<li>氧氣製造設備。</li>
+<li>食物生產系統。</li>
+<li>居住與防輻射設施。</li>
+<li>工業製造設備。</li>
+</ol>
+<p>未來如果火星能利用當地資源製造燃料，就可能形成地球與火星之間的長期物流循環。</p>
+<p>但這必須先解決火星環境下的能源、水、氧氣、輻射防護、醫療及生態維持問題。</p>
+<p>所以，火星移民不是一項單純的火箭工程，而是涉及化學、材料、能源、醫學、生物及工業系統的綜合工程。</p>
+<p>6.5 第五項：</p>
+<p>太空製造業與特殊材料生產 </p>
+<p>在地球上製造產品，必須面對重力、沉降、對流及環境污染等因素。</p>
+<p>在微重力環境中，某些特殊製程可能具有不同的物理條件。</p>
+<p>未來可能發展：</p>
+<ul>
+<li>特殊晶體生長。</li>
+<li>高純度光學材料。</li>
+<li>特殊生物製品。</li>
+<li>低重力環境下的材料研究。</li>
+<li>大型空間結構製造。</li>
+<li>特殊纖維與合金研究。</li>
+</ul>
+<p>但不是所有產品都適合在太空生產。</p>
+<p>太空製造還必須考慮設備送上去的成本、能源供應、品質控制，以及產品如何運回地球。</p>
+<p>因此，初期最有可能發展的是高價值、對微重力環境有明確需求的產品，而不是一般消費品。</p>
+<p>6.6 第六項：</p>
+<p>全球衛星網路與太空基礎設施</p>
+<p>Flight 16 已經展示這方面的商業價值。</p>
+<p>如果 Starship 能夠大量運送新型衛星，未來將可能降低衛星網路建設的時間與物流成本。</p>
+<p>應用包括：</p>
+<ul>
+<li>全球高速網際網路。</li>
+<li>海洋與偏遠地區通訊。</li>
+<li>緊急災害通訊。</li>
+<li>全球航空通訊。</li>
+<li>偏遠地區物聯網。</li>
+<li>衛星間雷射通訊。</li>
+<li>全球氣象監測。</li>
+<li>地球環境與氣候觀測。</li>
+</ul>
+<p>對台灣而言，這方面也有特殊意義。</p>
+<p>台灣位處地震與颱風頻繁區域，海底電纜及地面通訊基礎設施需要具備備援能力。</p>
+<p>低軌衛星通訊未來可能成為地面光纖、海纜與行動通訊之外的重要備援網路。</p>
+<p>不過，實際部署仍涉及頻譜、通訊監管、地面閘道站、資安及國家安全政策。</p>
+<p>七、Starship 成功後，全球太空產業將出現什麼經濟變化？</p>
+<table border="1"><caption>大型可重複使用火箭對未來太空產業的影響</caption>
+<thead>
+<tr>
+<th scope="col">產業</th>
+<th scope="col">可能受到的影響</th>
+<th scope="col">長期發展方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">衛星製造</th>
+<td>大型衛星更容易運送，降低大型衛星部署的運輸限制。</td>
+<td>更大型、高容量衛星。</td>
+</tr>
+<tr>
+<th scope="row">太空通訊</th>
+<td>衛星星系部署速度提高，擴大全球通訊覆蓋範圍。</td>
+<td>全球衛星網路。</td>
+</tr>
+<tr>
+<th scope="row">太空能源</th>
+<td>大型能源設備及相關基礎設施的運輸更可行。</td>
+<td>太陽能與軌道能源系統。</td>
+</tr>
+<tr>
+<th scope="row">太空建築</th>
+<td>大型結構及建築材料的運輸成本有機會下降。</td>
+<td>軌道工廠及太空站。</td>
+</tr>
+<tr>
+<th scope="row">月球及火星</th>
+<td>大量物資運輸門檻降低，有利於建立長期駐留設施。</td>
+<td>跨行星物流。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心結論：太空產業的規模經濟</strong></p>
+<p>其中最重要的是太空產業的規模經濟。 當火箭能夠以較低成本、高頻率及大運載量反覆執行任務， 過去因運輸費用過高而無法實現的太空建設與商業活動， 就有機會逐漸轉變為可行的產業。</p>
+<p>過去太空任務通常是：</p>
+<p>先設計一個昂貴的任務，再設計一枚專用火箭，最後將有限的酬載送入太空。</p>
+<p>未來可能變成：</p>
+<p>先建立一套固定的太空物流系統，再由不同企業透過這套物流系統運送貨物、建設設備及提供服務。</p>
+<p>這兩種商業模式有本質上的差異。</p>
+<p>前者是以太空任務為中心，後者則是以太空基礎設施為中心。</p>
+<p>Starship 真正可能創造的，是第二種經濟模式。</p>
+<p>八、Starship Flight 16 仍然存在的重大風險與挑戰</p>
+<p>對 Flight 16 的成就給予肯定，並不代表應該忽略它尚未解決的問題。</p>
+<p>至少有七項。</p>
+<p>8.1 重複使用壽命</p>
+<p>成功回收一次，不代表能夠重複使用 10 次、50 次或 100 次。</p>
+<p>必須實際驗證：</p>
+<ul>
+<li>引擎使用壽命。</li>
+<li>燃料管線壽命。</li>
+<li>結構疲勞。</li>
+<li>隔熱瓦損耗。</li>
+<li>電子設備可靠性。</li>
+<li>維修所需工時。</li>
+</ul>
+<p>8.2 熱防護系統</p>
+<p>這是上層飛船最重要的技術風險之一。</p>
+<p>如果每次返回都必須大量更換隔熱瓦，便會增加成本與周轉時間。</p>
+<p>8.3 軌道燃料補給 這是月球與火星任務的核心。</p>
+<p>必須證明低溫燃料能夠在軌道上安全、有效地儲存及轉移。</p>
+<p>8.4 發射頻率 SpaceX 的遠期構想是讓 Starship 具有類似航空公司的高頻率發射能力。</p>
+<p>但發射頻率越高，地面設施、環境影響、空域協調、火箭整備及安全管理的要求就越高。</p>
+<p>8.5 發射場建設 Starship 的規模非常龐大，需要特殊的發射塔、燃料儲存設施、冷卻系統及地面運輸設施。</p>
+<p>未來擴大到佛羅里達州發射場，也是一項重要的營運考驗。</p>
+<p>8.6 商業市場需求 即使每次可以運送 100 公噸，也必須有足夠多的客戶需要這種運載能力。</p>
+<p>如果沒有足夠的貨物需求，便無法透過高頻率發射攤提成本。</p>
+<p>8.7 太空環境與軌道安全 大型衛星星系及高頻率發射，可能增加軌道碎片、碰撞風險、無線電頻譜競爭及大氣環境方面的問題。</p>
+<p>因此，未來的太空經濟不能只追求運輸效率，也必須建立合理的國際管理制度。</p>
+<p>九、未來五年的發展預測：2027～2031 年 以下是根據目前技術進度所作的情境推估，不是 SpaceX 或 NASA 已經保證完成的時程。 Starship 未來發展路線</p>
+<ol>
+<li>2027 年：建立較高頻率的發射能力
+<ul>
+<li>佛羅里達發射場開始執行任務。</li>
+<li>進一步測試 V3 火箭重複使用。</li>
+<li>增加 Starlink V3 衛星部署。</li>
+<li>改善火箭回收後的整備流程。</li>
+</ul>
+</li>
+<li>2028 年：軌道燃料補給與大型任務驗證
+<ul>
+<li>持續進行軌道燃料轉移。</li>
+<li>驗證低溫燃料儲存。</li>
+<li>完成更多月球登陸相關測試。</li>
+<li>提高有效載荷能力。</li>
+</ul>
+</li>
+<li>2029 年：月球運輸能力逐步成熟
+<ul>
+<li>發展大型月球貨物運輸。</li>
+<li>測試月球基地建設物資運輸。</li>
+<li>發展軌道燃料儲存設施。</li>
+</ul>
+</li>
+<li>2030 年：太空物流商業化擴張
+<ul>
+<li>大型衛星運輸。</li>
+<li>軌道基礎設施建設。</li>
+<li>太空製造業試驗。</li>
+<li>可能開始更多深空貨運任務。</li>
+</ul>
+</li>
+<li>2031 年：跨行星運輸技術進一步成熟
+<ul>
+<li>火星運輸準備。</li>
+<li>火星燃料製造技術。</li>
+<li>長期太空居住設備。</li>
+<li>大型太空基礎設施。 以上是技術發展情境，不代表已確定的任務日期。載人火星移民仍有重大技術與安全障礙。 十、最終評論：Starship Flight 16 對人類文明的真正意義 我認為，Starship Flight 16 最重要的意義，不應該只用「世界最大火箭成功回收」來描述。</li>
+</ul>
+</li>
+</ol>
+<p>它代表的是人類太空運輸技術開始跨越一個重要門檻：</p>
+<p>從一次性消耗型火箭，邁向完整、可重複使用的軌道運輸系統。</p>
+<p>回顧人類交通工具的發展：</p>
+<ul>
+<li>馬車時代，運輸能力受到牲畜及道路限制。</li>
+<li>蒸汽機時代，運輸能力開始突破人力及自然動力限制。</li>
+<li>汽車與航空時代，運輸逐漸成為大規模商業服務。</li>
+<li>太空時代初期，運輸成本極高，只有政府及少數大型機構能夠負擔。</li>
+</ul>
+<p>Starship 想要做的，就是讓太空運輸進入類似航空運輸的工業化階段。</p>
+<p>當然，火箭不可能完全照搬民航飛機的營運模式。火箭面對的環境更極端，安全要求、維護及推進系統也更加複雜。</p>
+<p>但如果未來真的可以做到：</p>
+<ol>
+<li>第一級與第二級都能重複使用。</li>
+<li>回收後只需有限整備。</li>
+<li>每週甚至每天執行多次發射。</li>
+<li>每次運送數十至上百公噸貨物。</li>
+<li>在軌道上進行燃料補給。</li>
+<li>將大型設備運往月球及火星。</li>
+</ol>
+<p>那麼太空運輸的經濟結構就會發生根本改變。</p>
+<p>最值得關注的三個競爭指標</p>
+<p>第一 真正的重複使用能力</p>
+<p>不是只看回收成功，而是觀察同一枚火箭經過多少次飛行後，仍然能以合理成本繼續運作。</p>
+<p>第二 每公斤有效酬載的實際運輸成本</p>
+<p>必須將製造、燃料、維修、回收、地面設施及研發攤提全部納入計算。</p>
+<p>第三 軌道燃料補給的商業化</p>
+<p>這將決定 Starship 能不能從地球軌道運輸工具，真正變成月球與火星運輸工具。</p>
 <h2 id="h000023">小行星</h2>
+
+
 
 
 <p>一般人只要具備適當的天文觀測設備、掌握小行星搜尋技術，並依照國際天文學界的規範提交觀測資料，確實有機會成為小行星的發現者，甚至取得為小行星提出正式名稱的資格。</p>
