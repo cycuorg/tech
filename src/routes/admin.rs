@@ -8,7 +8,10 @@ use std::fs;
 use std::process::{Command, Output};
 
 use crate::auth::{self, is_admin};
-use crate::content::{escape_html, load_pages, normalize_preformatted_html};
+use crate::content::{
+    atomic_write, content_hash, escape_html, load_pages, lock_content,
+    normalize_preformatted_html, parse_pages,
+};
 use crate::templates::{render_public_page, render_simple_message};
 use crate::AppState;
 
@@ -89,12 +92,24 @@ pub async fn save_config(
         return r.into_response();
     }
 
-    auth::save_sitetitle(&state.base_dir, &form.title);
+    let mut result = auth::save_sitetitle(&state.base_dir, &form.title);
 
-    if let Some(pw) = form.password {
-        if !pw.is_empty() {
-            auth::save_password(&state.base_dir, &pw);
+    if let Some(pw) = form.password.filter(|p| !p.is_empty()) {
+        if result.is_ok() {
+            result = auth::save_password(&state.base_dir, &pw);
+            if result.is_ok() {
+                auth::destroy_other_sessions(&headers);
+            }
         }
+    }
+
+    if let Err(e) = result {
+        return Html(render_simple_message(
+            &auth::load_sitetitle(&state.base_dir),
+            "設定儲存失敗",
+            &e.to_string(),
+        ))
+        .into_response();
     }
 
     // 儲存後導回編輯頁面並顯示成功訊息，而非另開簡單訊息頁
@@ -108,6 +123,8 @@ pub async fn save_config(
 #[derive(Deserialize)]
 pub struct SaveAllForm {
     content: String,
+    #[serde(default)]
+    base_hash: String,
 }
 
 pub async fn save_page(
@@ -123,14 +140,33 @@ pub async fn save_page(
         let _ = fs::create_dir_all(parent);
     }
 
+    // Edit All 與單頁儲存使用相同規則，避免舊版 <pre><br> 再次寫回檔案。
+    let normalized_content = normalize_preformatted_html(&form.content);
+
+    let _guard = lock_content();
+    let current = fs::read_to_string(&state.content_path).unwrap_or_default();
+    let problem = if content_hash(&current) != form.base_hash {
+        Some("content.htm 在您編輯期間已被修改。請複製下方內容，重新開啟 Edit All 後再合併。")
+    } else if parse_pages(&normalized_content).is_err() {
+        Some("內容至少需要一個非空白的 h1、h2 或 h3 標題。")
+    } else {
+        None
+    };
+    if let Some(reason) = problem {
+        return Html(render_simple_message(
+            &auth::load_sitetitle(&state.base_dir),
+            "未存檔",
+            &format!("{}\n\n{}", reason, form.content),
+        ))
+        .into_response();
+    }
+
     let _ = fs::copy(
         &state.content_path,
         state.content_path.with_extension("htm.bak"),
     );
 
-    // Edit All 與單頁儲存使用相同規則，避免舊版 <pre><br> 再次寫回檔案。
-    let normalized_content = normalize_preformatted_html(&form.content);
-    match fs::write(&state.content_path, normalized_content.as_bytes()) {
+    match atomic_write(&state.content_path, normalized_content.as_bytes()) {
         Ok(_) => {
             eprintln!(
                 "[cms-rust] EditAll saved {} bytes -> {}",
@@ -210,17 +246,71 @@ pub struct GitCommitForm {
 // 避免「Author identity unknown」導致 commit 失敗。
 // ============================================================
 
-fn run_git(base_dir: &std::path::Path, args: &[&str]) -> Result<Output, String> {
+fn has_git_config(base_dir: &std::path::Path, key: &str) -> bool {
     Command::new("git")
+        .args(["config", "--get", key])
+        .current_dir(base_dir)
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false)
+}
+
+fn run_git(base_dir: &std::path::Path, args: &[&str]) -> Result<Output, String> {
+    let mut command = Command::new("git");
+    command
         .args(args)
         .current_dir(base_dir)
         .env("GIT_TERMINAL_PROMPT", "0")
-        .env("GIT_AUTHOR_NAME", "CMS-Rust")
-        .env("GIT_AUTHOR_EMAIL", "cms-rust@localhost")
-        .env("GIT_COMMITTER_NAME", "CMS-Rust")
-        .env("GIT_COMMITTER_EMAIL", "cms-rust@localhost")
+        // 固定英文訊息，"nothing to commit" 判斷才可靠
+        .env("LC_ALL", "C");
+    // 僅在使用者未設定 git 身分時提供預設值
+    if !has_git_config(base_dir, "user.name") {
+        command
+            .env("GIT_AUTHOR_NAME", "CMS-Rust")
+            .env("GIT_COMMITTER_NAME", "CMS-Rust");
+    }
+    if !has_git_config(base_dir, "user.email") {
+        command
+            .env("GIT_AUTHOR_EMAIL", "cms-rust@localhost")
+            .env("GIT_COMMITTER_EMAIL", "cms-rust@localhost");
+    }
+    command
         .output()
         .map_err(|e| format!("無法執行 git {:?}: {}", args, e))
+}
+
+/// 避免私鑰與建置產物被 `git add .` 推送到遠端。
+fn protect_secrets(base_dir: &std::path::Path) -> Result<(), String> {
+    let path = base_dir.join(".gitignore");
+    let mut text = match fs::read_to_string(&path) {
+        Ok(t) => t,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(e) => return Err(format!("無法讀取 .gitignore：{}", e)),
+    };
+    let original_len = text.len();
+    for rule in ["certs/", "*_key.pem", "target/", "*.tmp", "*.bak"] {
+        if !text.lines().any(|l| l.trim() == rule) {
+            if !text.is_empty() && !text.ends_with('\n') {
+                text.push('\n');
+            }
+            text.push_str(rule);
+            text.push('\n');
+        }
+    }
+    if text.len() != original_len {
+        fs::write(&path, text).map_err(|e| format!("無法寫入 .gitignore：{}", e))?;
+    }
+
+    // .gitignore 對已追蹤的檔案無效，需另外檢查
+    let out = run_git(base_dir, &["ls-files", "--", "*_key.pem"])?;
+    let tracked = String::from_utf8_lossy(&out.stdout);
+    if !tracked.trim().is_empty() {
+        return Err(format!(
+            "下列私鑰已被 git 追蹤，為安全起見中止。請先執行 git rm --cached 移除，並更換憑證：\n{}",
+            tracked
+        ));
+    }
+    Ok(())
 }
 
 /// 確保 base_dir 是 git 倉庫；若尚無 .git 則執行 git init
@@ -278,15 +368,24 @@ pub async fn do_acp(
         return r.into_response();
     }
 
-    let commit = form.commit.trim();
+    // git（尤其 push）可能耗時很久，移到 blocking thread 避免卡住伺服器
+    tokio::task::spawn_blocking(move || run_acp(&state, form.commit.trim()))
+        .await
+        .unwrap_or_else(|e| {
+            tracing::error!("ACP task failed: {}", e);
+            StatusCode::INTERNAL_SERVER_ERROR.into_response()
+        })
+}
+
+fn run_acp(state: &AppState, commit: &str) -> Response {
 
     if commit.is_empty() {
-        return acp_result_page(&state, "ACP 失敗", "Commit message 不可為空白", true);
+        return acp_result_page(state, "ACP 失敗", "Commit message 不可為空白", true);
     }
 
     if commit.chars().count() > 200 {
         return acp_result_page(
-            &state,
+            state,
             "ACP 失敗",
             "Commit message 不可超過 200 個字元",
             true,
@@ -298,22 +397,26 @@ pub async fn do_acp(
 
     // 0. 若尚未是 git 倉庫，先 init（對齊原版腳本可在新目錄直接使用）
     if let Err(e) = ensure_git_repo(base_dir) {
-        return acp_result_page(&state, "ACP 失敗", &e, true);
+        return acp_result_page(state, "ACP 失敗", &e, true);
     }
     log.push_str("git 倉庫就緒\n");
+
+    if let Err(e) = protect_secrets(base_dir) {
+        return acp_result_page(state, "ACP 中止", &e, true);
+    }
 
     // 1. git add .
     let add = match run_git(base_dir, &["add", "."]) {
         Ok(output) => output,
         Err(e) => {
-            return acp_result_page(&state, "ACP 失敗", &e, true);
+            return acp_result_page(state, "ACP 失敗", &e, true);
         }
     };
 
     if !add.status.success() {
         let err = String::from_utf8_lossy(&add.stderr);
         return acp_result_page(
-            &state,
+            state,
             "ACP 失敗",
             &format!("git add 失敗：\n{}", err),
             true,
@@ -327,7 +430,7 @@ pub async fn do_acp(
         Ok(output) => output,
         Err(e) => {
             return acp_result_page(
-                &state,
+                state,
                 "ACP 失敗",
                 &format!("無法執行 git commit：{}", e),
                 true,
@@ -352,7 +455,7 @@ pub async fn do_acp(
             ));
         } else {
             return acp_result_page(
-                &state,
+                state,
                 "ACP 失敗",
                 &format!("git commit 失敗：\n{}", combined),
                 true,
@@ -370,7 +473,7 @@ pub async fn do_acp(
         Ok(output) => output,
         Err(e) => {
             return acp_result_page(
-                &state,
+                state,
                 "ACP 部分完成",
                 &format!("{}\n已完成 add/commit，但 git push 無法執行：{}", log, e),
                 true,
@@ -384,7 +487,7 @@ pub async fn do_acp(
     if !push.status.success() {
         // 常見：尚未設定 upstream 或無遠端，仍回報部分完成而非完全失敗
         return acp_result_page(
-            &state,
+            state,
             "ACP 部分完成",
             &format!(
                 "{}\n已完成 add/commit，但 git push 失敗：\n{}{}",
@@ -397,7 +500,7 @@ pub async fn do_acp(
     log.push_str(&format!("git push 完成\n{}{}", p_stdout, p_stderr));
 
     acp_result_page(
-        &state,
+        state,
         "ACP 完成",
         &format!(
             "Git 新增、提交與推送完成！\n\nCommit message：{}\n\n{}",

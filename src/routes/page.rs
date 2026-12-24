@@ -9,7 +9,8 @@ use serde::Deserialize;
 
 use crate::auth::{self, is_admin};
 use crate::content::{
-    decode_url, encode_url, escape_html, load_pages, normalize_preformatted_html, search_content,
+    content_hash, decode_url, encode_url, escape_html, load_pages, normalize_preformatted_html,
+    search_content,
 };
 use crate::templates::{
     render_edit_prev_next, render_editor_page, render_prev_next, render_public_page,
@@ -53,7 +54,7 @@ pub async fn index(State(state): State<AppState>, headers: HeaderMap) -> impl In
         Err(e) => Html(render_public_page(
             &title,
             &[],
-            &format!("<pre>{}</pre>", e),
+            &format!("<pre>{}</pre>", escape_html(&e.to_string())),
             admin,
             None,
             &state.ip,
@@ -99,10 +100,6 @@ async fn get_page_inner(
     headers: &HeaderMap,
     show_saved: bool,
 ) -> Response {
-    let mut heading = decode_url(heading_raw);
-    if heading.contains('%') {
-        heading = decode_url(&heading);
-    }
     let title = auth::load_sitetitle(&state.base_dir);
     let admin = is_admin(headers);
 
@@ -112,7 +109,7 @@ async fn get_page_inner(
             return Html(render_public_page(
                 &title,
                 &[],
-                &format!("<pre>{}</pre>", e),
+                &format!("<pre>{}</pre>", escape_html(&e.to_string())),
                 admin,
                 None,
                 &state.ip,
@@ -122,12 +119,15 @@ async fn get_page_inner(
         }
     };
 
-    let found = pages.iter().enumerate().find(|(_, p)| {
-        p.title == heading
-            || p.title == heading_raw
-            || encode_url(&p.title) == heading_raw
-            || encode_url(&p.title) == heading
-    });
+    // axum 的 Path 已做過百分比解碼，先精確比對；舊式連結才再解碼一次
+    let found = pages
+        .iter()
+        .enumerate()
+        .find(|(_, p)| p.title == heading_raw)
+        .or_else(|| {
+            let decoded = decode_url(heading_raw);
+            pages.iter().enumerate().find(|(_, p)| p.title == decoded)
+        });
 
     let Some((idx, page)) = found else {
         return (
@@ -135,7 +135,7 @@ async fn get_page_inner(
             Html(render_public_page(
                 &title,
                 &pages,
-                &format!("<p>找不到：{}</p>", escape_html(&heading)),
+                &format!("<p>找不到：{}</p>", escape_html(heading_raw)),
                 admin,
                 None,
                 &state.ip,
@@ -151,10 +151,9 @@ async fn get_page_inner(
         }
         // 載入編輯器前先修復 pre 內舊 <br>/實體換行，避免存回後仍是一行
         let fixed_body = normalize_preformatted_html(&page.body);
-        let editor_content = format!(
-            "<h{} id=\"{}\">{}</h{}>\n{}",
-            page.level, escape_html(&page.id), page.title, page.level, fixed_body
-        );
+        // 直接使用原始標題 HTML，避免跳脫字元與行內格式遺失
+        let editor_content = format!("{}{}", page.heading, fixed_body);
+        let page_hash = content_hash(&format!("{}{}", page.heading, page.body));
         let saved_banner = if show_saved {
             r#"<div class="notice" style="display:block">已成功儲存至 config/content.htm</div>"#
         } else {
@@ -168,6 +167,7 @@ async fn get_page_inner(
 <form id="cms-edit-form" action="/save_single_page" method="post" accept-charset="UTF-8">
 <input type="hidden" name="page_order" value="{idx}">
 <input type="hidden" name="action" value="save">
+<input type="hidden" name="page_hash" value="{page_hash}">
 <textarea class="cms-editor" name="page_content">{content}</textarea>
 </form>
 <p style="margin-top:10px">
@@ -182,6 +182,7 @@ async fn get_page_inner(
             path = escape_html(&state.content_path.display().to_string()),
             edit_nav = edit_nav,
             idx = idx,
+            page_hash = page_hash,
             content = escape_html(&editor_content),
             enc = encode_url(&page.title),
             id = escape_html(&page.id),
@@ -250,7 +251,7 @@ pub async fn sitemap(State(state): State<AppState>, headers: HeaderMap) -> impl 
         Err(e) => Html(render_public_page(
             &title,
             &[],
-            &format!("<pre>{}</pre>", e),
+            &format!("<pre>{}</pre>", escape_html(&e.to_string())),
             admin,
             None,
             &state.ip,
@@ -303,7 +304,7 @@ pub async fn search(
         Err(e) => Html(render_public_page(
             &title,
             &[],
-            &format!("<pre>{}</pre>", e),
+            &format!("<pre>{}</pre>", escape_html(&e.to_string())),
             admin,
             None,
             &state.ip,
@@ -355,14 +356,29 @@ pub struct LoginForm {
 }
 
 pub async fn check_login(State(state): State<AppState>, Form(form): Form<LoginForm>) -> Response {
+    // 序列化登入嘗試，失敗時延遲，限制暴力猜密碼的速度
+    static LOGIN_GATE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+    let gate = LOGIN_GATE.lock().await;
     if auth::check_password(&state.base_dir, &form.password) {
-        Response::builder()
-            .status(StatusCode::FOUND)
-            .header(header::LOCATION, "/")
-            .header(header::SET_COOKIE, auth::admin_cookie())
-            .body(axum::body::Body::empty())
-            .unwrap()
+        drop(gate);
+        let cookie = match auth::create_session() {
+            Ok(c) => c,
+            Err(e) => {
+                tracing::error!("無法產生 session: {}", e);
+                return StatusCode::INTERNAL_SERVER_ERROR.into_response();
+            }
+        };
+        (
+            StatusCode::FOUND,
+            [
+                (header::LOCATION, "/".to_string()),
+                (header::SET_COOKIE, cookie),
+            ],
+        )
+            .into_response()
     } else {
+        tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+        drop(gate);
         let title = auth::load_sitetitle(&state.base_dir);
         let pages = load_pages(&state.content_path).unwrap_or_default();
         Html(render_public_page(
@@ -378,7 +394,8 @@ pub async fn check_login(State(state): State<AppState>, Form(form): Form<LoginFo
     }
 }
 
-pub async fn logout() -> Response {
+pub async fn logout(headers: HeaderMap) -> Response {
+    auth::destroy_session(&headers);
     Response::builder()
         .status(StatusCode::FOUND)
         .header(header::LOCATION, "/")

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="head" content="H1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>CMS</title>
+
+<link rel="stylesheet" href="./../static/chimper/fonts/icomoon/style.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/magnific-popup.css">
+<link rel="stylesheet" href="./../static/chimper/css/jquery-ui.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.carousel.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.theme.default.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap-datepicker.css">
+<link rel="stylesheet" href="./../static/chimper/fonts/flaticon/font/flaticon.css">
+<link rel="stylesheet" href="./../static/chimper/css/aos.css">
+<link rel="stylesheet" href="./../static/chimper/css/style.css">
+<link rel="shortcut icon" href="./../static/favicons.png">
+
+<style type="text/css">
+.site-section { background-color: #FFFF; padding: 40px 40px; }
+body > div > div.dropdown.open { display: block; }
+img.add_border { border: 3px solid blue; }
+
+.page-navigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 20px;
+    margin: 24px 0;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.page-navigation .previous {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-right: auto;
+    text-align: left;
+}
+
+.page-navigation .next {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-left: auto;
+    text-align: right;
+}
+
+.page-navigation a {
+    display: inline-block;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.page-navigation a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script src="./../static/chimper/js/jquery-3.3.1.min.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/normalize.min.css">
+<script src="./../static/tipuesearch/tipuesearch_set.js"></script>
+<script src="tipuesearch_content.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/tipuesearch.css">
+<script src="./../static/tipuesearch/tipuesearch.js"></script>
+
+<script>
+function doSearch() {
+    if (window.jQuery && jQuery.fn.tipuesearch) {
+        jQuery('#tipue_search_input').tipuesearch({
+            newWindow: true,
+            minimumLength: 2,
+            wholeWords: false
+        });
+    }
+}
+
+if (window.jQuery) {
+    jQuery(document).ready(doSearch);
+}
+</script>
+
+<script type="text/javascript" src="./../static/syntaxhighlighter/shCore.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushBash.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDiff.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJScript.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJava.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPython.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushSql.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushHaxe.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushXml.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPhp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPowerShell.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushLua.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushMojo.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushWbt.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCpp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCss.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCSharp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDart.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushRust.js"></script>
+<link type="text/css" rel="stylesheet" href="./../static/syntaxhighlighter/css/shCoreDefault.css">
+<style>
+pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line {
+  white-space: pre !important; word-wrap: normal !important; word-break: normal !important;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="site-wrap">
+
+<div class="site-mobile-menu">
+  <div class="site-mobile-menu-header">
+    <div class="site-mobile-menu-close mt-3">
+      <span class="icon-close2 js-menu-toggle"></span>
+    </div>
+  </div>
+  <div class="site-mobile-menu-body"></div>
+</div>
+
+<header class="site-navbar py-4 bg-white" role="banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <h1>Tech</h1>
+
+      <div class="pl-4">
+        <form action="#" onsubmit="return false;">
+          <input type="text"
+                 placeholder="Search"
+                 name="q"
+                 id="tipue_search_input"
+                 pattern=".{2,}"
+                 title="At least 2 characters">
+        </form>
+      </div>
+
+      <div class="col-12 col-md-10 d-none d-xl-block">
+        <nav class="site-navigation position-relative text-right" role="navigation">
+          <ul class="site-menu js-clone-nav mr-auto d-none d-lg-block">
+<li class="active has-children">
+<a href="index.html">Home</a>
+<ul class="dropdown">
+<li><a href="sitemap.html">SMap</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="About.html">About</a><ul class="dropdown">
+<li><a href="CMS.html">CMS</a></li>
+<li><a href="Git.html">Git</a></li>
+<li><a href="jgp2pdf.html">jgp2pdf</a></li>
+<li><a href="OCR.html">OCR</a></li>
+<li><a href="math_eq.html">math_eq</a></li>
+<li><a href="Podcast.html">Podcast</a></li>
+<li class="has-children"><a href="%E5%95%9F%E5%8B%95.html">啟動</a><ul class="dropdown">
+<li><a href="%E8%BD%89%E6%AA%94.html">轉檔</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="JEPA.html">JEPA</a></li>
+<li class="has-children"><a href="Tonies.html">Tonies</a><ul class="dropdown">
+<li><a href="NFC.html">NFC</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E4%BB%A3%E7%90%86.html">代理</a><ul class="dropdown">
+<li><a href="Openworker.html">Openworker</a></li>
+<li><a href="Kozuchi.html">Kozuchi</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E9%9F%B3%E8%A8%8A.html">音訊</a><ul class="dropdown">
+<li><a href="flac_mp3_player.html">flac_mp3_player</a></li>
+<li><a href="cd2flac.html">cd2flac</a></li>
+<li><a href="txt2mp3.html">txt2mp3</a></li>
+<li><a href="%E8%97%8D%E8%8A%BD%E5%96%87%E5%8F%AD.html">藍芽喇叭</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E5%AE%B6%E5%B1%85.html">家居</a><ul class="dropdown">
+<li><a href="%E4%BA%8C%E6%89%8B%E7%85%99%E5%AE%B3.html">二手煙害</a></li>
+<li><a href="%E5%AE%9A%E6%99%82%E6%BE%86%E6%B0%B4.html">定時澆水</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E7%A7%91%E5%AD%B8%E6%8A%80%E8%A1%93.html">科學技術</a><ul class="dropdown">
+<li><a href="%E7%84%A1%E9%89%9B%E6%B1%BD%E6%B2%B9.html">無鉛汽油</a></li>
+<li><a href="%E7%84%A1%E7%A8%80%E5%9C%9F%E9%A6%AC%E9%81%94.html">無稀土馬達</a></li>
+<li class="has-children"><a href="%E8%88%AA%E5%A4%AA.html">航太</a><ul class="dropdown">
+<li><a href="BlueOrigin.html">BlueOrigin</a></li>
+<li><a href="SpaceX.html">SpaceX</a></li>
+</ul>
+</li>
+<li><a href="%E5%B0%8F%E8%A1%8C%E6%98%9F.html">小行星</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+
+      <div class="d-inline-block d-xl-none ml-md-0 mr-auto py-3"
+           style="position: relative; top: 3px;">
+        <a href="#" class="site-menu-toggle js-menu-toggle text-black">
+          <span class="icon-menu h3"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="tipue_search_content">
+<h1 id="h000002">CMS <button type="button" class="copy-short-url" style="font-size:.55em;vertical-align:middle;margin-left:8px;padding:4px 8px;cursor:pointer" onclick="copyShortUrl('h000002', this)">複製短網址</button></h1>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="About.html">Previous: About</a></div>
+<div class="next"><a href="Git.html">Next: Git</a> &gt;&gt;</div>
+</nav>
+
+<p>.gitignore 內容:</p>
+<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">*.exe
+config/config
+target/</pre>
+<p>表示要將 Cargo.lock 推送到倉儲。</p>
+<p>編譯時若要更新: cargo update</p>
+<p>然後再進行編譯: cargo build --release</p>
+<hr>
+<p>cms-rust.exe 起動之後:</p>
+<p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_key.pem (必須妥善保存，與 ca_cert.pem 配對的私鑰)</p>
+<p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_cert.pem (可以送到 key server 的公鑰)</p>
+<p>透過環境變數 CMS_CERT_DIR，可以指定用來儲存公私鑰的資料夾</p>
+<p>cms-rust.exe 程式碼內容與職責:</p>
+<table border="1" style="border-collapse: collapse; text-align: left;">
+<thead>
+<tr>
+<th>類別</th>
+<th>檔案／目錄</th>
+<th>內容與職責</th>
+</tr>
+</thead>
+<tbody><!-- 程式檔案 -->
+<tr>
+<td rowspan="10">程式檔案</td>
+<td>main.rs</td>
+<td>啟動、設定、憑證、監聽</td>
+</tr>
+<tr>
+<td>routes/mod.rs</td>
+<td>路由表、Origin 防護、大小限制</td>
+</tr>
+<tr>
+<td>auth.rs</td>
+<td>網站標題、密碼、session</td>
+</tr>
+<tr>
+<td>content.rs</td>
+<td>解析、編號、導覽樹、搜尋、安全寫檔</td>
+</tr>
+<tr>
+<td>templates.rs</td>
+<td>動態站版型與前端 JavaScript</td>
+</tr>
+<tr>
+<td>routes/page.rs</td>
+<td>瀏覽、搜尋、登入登出</td>
+</tr>
+<tr>
+<td>routes/editor.rs</td>
+<td>單頁與全文編輯、檔案選擇器</td>
+</tr>
+<tr>
+<td>routes/admin.rs</td>
+<td>設定、Edit All 存檔、Git</td>
+</tr>
+<tr>
+<td>routes/files.rs</td>
+<td>上傳、列表、刪除</td>
+</tr>
+<tr>
+<td>routes/generate.rs</td>
+<td>產生靜態網站與永久短網址</td>
+</tr>
+<!-- 資料檔案 -->
+<tr>
+<td rowspan="7">資料檔案與目錄</td>
+<td>config/content.htm</td>
+<td>儲存網站的全部文章內容</td>
+</tr>
+<tr>
+<td>config/config</td>
+<td>儲存登入密碼的雜湊值</td>
+</tr>
+<tr>
+<td>config/sitetitle</td>
+<td>儲存網站標題</td>
+</tr>
+<tr>
+<td>config/setup.ini</td>
+<td>儲存伺服器設定：IP、Port、SAN</td>
+</tr>
+<tr>
+<td>config/heading_id_counter.txt</td>
+<td>記錄下一個標題 ID 的流水號</td>
+</tr>
+<tr>
+<td>config/heading_ids.json</td>
+<td>記錄所有曾經使用過的標題 ID，避免重複編號</td>
+</tr>
+<tr>
+<td>content/</td>
+<td>存放轉換產生的靜態網站 HTML 頁面</td>
+</tr>
+</tbody>
+</table>
+<p>main.rs 啟動流程:</p>
+<table border="1" style="border-collapse: collapse;">
+<thead>
+<tr>
+<th>順序</th>
+<th>啟動流程</th>
+<th>功能說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>初始化 tracing 日誌</strong></td>
+<td>建立系統日誌與錯誤追蹤機制</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>取得程式根目錄、建立憑證目錄</strong></td>
+<td>確認執行位置並建立憑證儲存位置</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>決定 base_dir，建立必要資料夾與預設檔</strong></td>
+<td>初始化 CMS 所需的資料目錄及設定檔</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>讀 setup.ini，再以環境變數覆寫</strong></td>
+<td>載入 IP、Port、SAN 等設定，並允許環境變數優先覆寫</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>建立 AppState 與 Router</strong></td>
+<td>建立應用程式共享狀態與 HTTP 路由系統</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>載入或建立 Root CA</strong></td>
+<td>取得既有根憑證，若不存在則建立新的 Root CA</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>簽發伺服器憑證 → 驗證 → 存檔</strong></td>
+<td>使用 Root CA 簽發伺服器憑證，驗證憑證內容後儲存</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>啟動 30 天換發工作</strong></td>
+<td>啟動背景憑證更新工作，維持伺服器憑證有效性</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>bind_rustls 開始監聽</strong></td>
+<td>使用 TLS 設定綁定指定 IP 與 Port，正式啟動 HTTPS 伺服器</td>
+</tr>
+</tbody>
+</table>
+<p>路由:</p>
+<table border="1" style="border-collapse: collapse; text-align: left; width: 468px;">
+<thead>
+<tr>
+<th style="width: 280.717px;">路由（Route）</th>
+<th style="width: 146.283px;">功能（Function）</th>
+<th style="width: 32px;">需登入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="width: 280.717px;">GET /</td>
+<td style="width: 146.283px;">瀏覽首頁</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /get_page/:heading</td>
+<td style="width: 146.283px;">瀏覽指定文章頁面</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /sitemap</td>
+<td style="width: 146.283px;">顯示網站地圖</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /search</td>
+<td style="width: 146.283px;">網站內容搜尋</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /login</td>
+<td style="width: 146.283px;">顯示登入頁面</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /check_login</td>
+<td style="width: 146.283px;">驗證登入帳號密碼</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /get_page/:heading/1</td>
+<td style="width: 146.283px;">開啟單頁編輯模式</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /save_single_page</td>
+<td style="width: 146.283px;">儲存單頁編輯內容</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /edit_all</td>
+<td style="width: 146.283px;">開啟全文編輯介面</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /save_page</td>
+<td style="width: 146.283px;">儲存全文編輯內容</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /edit_config</td>
+<td style="width: 146.283px;">開啟網站設定介面</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /save_config</td>
+<td style="width: 146.283px;">儲存網站設定</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /acpform</td>
+<td style="width: 146.283px;">開啟 Git 版本控制操作介面</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /do_acp</td>
+<td style="width: 146.283px;">執行 Git add / commit / push</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">/image_*、/file_*、/download_list、/delete_file </td>
+<td style="width: 146.283px;">檔案管理</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /generate_pages</td>
+<td style="width: 146.283px;">產生靜態網站</td>
+<td style="width: 32px;">是</td>
+</tr>
+</tbody>
+</table>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="About.html">Previous: About</a></div>
+<div class="next"><a href="Git.html">Next: Git</a> &gt;&gt;</div>
+</nav>
+<script>
+(function(){
+  function restorePreNewlines(){
+    var nodes=document.querySelectorAll('pre');
+    for(var i=0;i<nodes.length;i++){
+      var pre=nodes[i], html=pre.innerHTML;
+      if(!html) continue;
+      var fixed=html.replace(/<br\s*\/?\s*(?:\s[^>]*)?>/gi,'\n').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+      if(fixed!==html) pre.innerHTML=fixed;
+    }
+  }
+  function run(){
+    restorePreNewlines();
+    if(!window.SyntaxHighlighter) return;
+    try{
+      if(SyntaxHighlighter.config){ SyntaxHighlighter.config.bloggerMode=true; SyntaxHighlighter.config.stripBrs=false; }
+      if(typeof SyntaxHighlighter.all==='function') SyntaxHighlighter.all();
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  else run();
+})();
+</script>
+</div><!-- /tipue_search_content -->
+
+<div class="container">
+  <div class="row pt-3 mx-auto">
+    <p>
+      Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+      All rights reserved |
+      <i class="icon-heart" aria-hidden="true"></i>
+      by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+    </p>
+  </div>
+</div>
+
+</div><!-- /site-wrap -->
+
+<script src="./../static/chimper/js/jquery-migrate-3.0.1.min.js"></script>
+<script src="./../static/chimper/js/jquery-ui.js"></script>
+<script src="./../static/chimper/js/popper.min.js"></script>
+<script src="./../static/chimper/js/bootstrap.min.js"></script>
+<script src="./../static/chimper/js/owl.carousel.min.js"></script>
+<script src="./../static/chimper/js/jquery.stellar.min.js"></script>
+<script src="./../static/chimper/js/jquery.countdown.min.js"></script>
+<script src="./../static/chimper/js/jquery.magnific-popup.min.js"></script>
+<script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
+<script src="./../static/chimper/js/aos.js"></script>
+<script src="./../static/chimper/js/main.js"></script>
+<script>
+async function copyShortUrl(id, button) {
+  const url = new URL('s/' + encodeURIComponent(id) + '/', document.baseURI).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    const old = button.textContent;
+    button.textContent = '已複製';
+    setTimeout(() => button.textContent = old || '複製短網址', 1800);
+  } catch (e) {
+    window.prompt('請複製短網址：', url);
+  }
+}
+</script>
+</body>
+</html>

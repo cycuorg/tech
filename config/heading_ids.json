@@ -5,9 +5,9 @@
     "title": "About"
   },
   "h000002": {
-    "file": "Git.html",
+    "file": "CMS.html",
     "status": "active",
-    "title": "Git"
+    "title": "CMS"
   },
   "h000003": {
     "file": "jgp2pdf.html",
@@ -30,9 +30,9 @@
     "title": "Podcast"
   },
   "h000007": {
-    "file": "Tonies.html",
+    "file": "JEPA.html",
     "status": "active",
-    "title": "Tonies"
+    "title": "JEPA"
   },
   "h000008": {
     "file": "啟動.html",
@@ -138,5 +138,15 @@
     "file": "航太.html",
     "status": "active",
     "title": "航太"
+  },
+  "h000029": {
+    "file": "Git.html",
+    "status": "active",
+    "title": "Git"
+  },
+  "h000030": {
+    "file": "Tonies.html",
+    "status": "active",
+    "title": "Tonies"
   }
 }

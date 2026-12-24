@@ -11,7 +11,8 @@ use regex::Regex;
 
 use crate::auth::{self, is_admin};
 use crate::content::{
-    encode_url, escape_html, file_get_contents, list_files, load_pages, normalize_preformatted_html,
+    atomic_write, content_hash, encode_url, escape_html, file_get_contents, list_files,
+    load_pages, lock_content, normalize_preformatted_html, parse_pages,
 };
 use crate::templates::{render_edit_prev_next, render_editor_page, render_simple_message};
 use crate::AppState;
@@ -34,21 +35,13 @@ fn write_content_htm(path: &std::path::Path, data: &str) -> Result<(), String> {
         fs::create_dir_all(parent)
             .map_err(|e| format!("create_dir {}: {}", parent.display(), e))?;
     }
-    // Windows 上 rename 覆蓋可能失敗，改用直接 write
-    let abs = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
     // 備份
     if path.exists() {
         let bak = path.with_extension("htm.bak");
-        let _ = fs::copy(path, &bak);
+        fs::copy(path, &bak).map_err(|e| format!("backup failed: {}", e))?;
     }
-    fs::write(path, data.as_bytes()).map_err(|e| {
-        format!(
-            "write {} failed: {} (abs={})",
-            path.display(),
-            e,
-            abs.display()
-        )
-    })?;
+    atomic_write(path, data.as_bytes())
+        .map_err(|e| format!("write {} failed: {}", path.display(), e))?;
     // 驗證
     let written = fs::metadata(path).map(|m| m.len()).unwrap_or(0);
     eprintln!(
@@ -67,13 +60,13 @@ fn write_content_htm(path: &std::path::Path, data: &str) -> Result<(), String> {
 fn preserve_heading_id(html: &str, id: &str) -> String {
     if id.is_empty() { return html.to_string(); }
     let heading_re = Regex::new(r"(?is)<h([1-3])\b([^>]*)>").expect("heading regex");
-    let id_re = Regex::new(r#"(?i)\bid\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)"#).expect("id regex");
+    let id_re = Regex::new(r#"(?i)(^|\s)id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)"#).expect("id regex");
     if let Some(found) = heading_re.find(html) {
         let tag = found.as_str();
         if let Some(caps) = heading_re.captures(tag) {
             let attrs = caps.get(2).map(|m| m.as_str()).unwrap_or_default();
             let attrs = if id_re.is_match(attrs) {
-                id_re.replace(attrs, format!("id=\"{}\"", id).as_str()).into_owned()
+                id_re.replace(attrs, format!("${{1}}id=\"{}\"", id).as_str()).into_owned()
             } else {
                 format!("{} id=\"{}\"", attrs, id)
             };
@@ -93,10 +86,12 @@ pub async fn edit_all(
         return r.into_response();
     }
     let site_title = auth::load_sitetitle(&state.base_dir);
+    // 先 load_pages（可能會正規化並寫回），再讀取內容，雜湊值才會一致
+    let pages = load_pages(&state.content_path).unwrap_or_default();
     let content = file_get_contents(&state.content_path).unwrap_or_default();
+    let base_hash = content_hash(&content);
     // 進入 Edit All 前先修復 pre 內舊 <br>，避免再寫回一行
     let content = normalize_preformatted_html(&content);
-    let pages = load_pages(&state.content_path).unwrap_or_default();
     // Edit All 也提供前後頁導覽（以第 0 頁為基準，可進入各單頁 Edit）
     let edit_nav = if pages.is_empty() {
         String::new()
@@ -114,6 +109,7 @@ pub async fn edit_all(
 <p style="color:#666;font-size:0.9em">路徑：{path}</p>
 {edit_nav}
 <form id="cms-edit-form" action="/save_page" method="post" accept-charset="UTF-8">
+<input type="hidden" name="base_hash" value="{base_hash}">
 <textarea class="cms-editor" name="content">{content}</textarea>
 </form>
 <p style="margin-top:10px">
@@ -124,6 +120,7 @@ pub async fn edit_all(
         path = escape_html(&state.content_path.display().to_string()),
         edit_nav = edit_nav,
         content = escape_html(&content),
+        base_hash = base_hash,
     );
     let cur = pages.first().map(|p| p.title.as_str()).unwrap_or("");
     Html(render_editor_page(
@@ -142,6 +139,8 @@ pub struct SaveSingleForm {
     page_content: String,
     #[serde(default)]
     page_order: usize,
+    #[serde(default)]
+    page_hash: String,
     #[allow(dead_code)]
     action: Option<String>,
 }
@@ -163,7 +162,12 @@ pub async fn save_single_page(
         return Redirect::to("/login").into_response();
     }
 
-    let pages = match load_pages(&state.content_path) {
+    // 先讓 load_pages 完成必要的正規化，再上鎖做讀取→比對→寫入
+    let _ = load_pages(&state.content_path);
+    let _guard = lock_content();
+    let source = file_get_contents(&state.content_path);
+    let parsed = source.and_then(|s| parse_pages(&s).map(|p| (s, p)));
+    let (source, pages) = match parsed {
         Ok(p) => p,
         Err(e) => {
             return Html(render_simple_message(
@@ -197,42 +201,60 @@ pub async fn save_single_page(
         .into_response();
     }
 
-    let mut new_content = String::new();
-    for (i, page) in pages.iter().enumerate() {
-        if i == form.page_order {
-            // 與 Python ssavePage() action=="save" 一致：寫入 TinyMCE HTML。
-            // 額外：pre 內 <br>/CR → LF（SH 需要真正換行；\r 會被 SH 換成空白）。
-            let chunk = form
-                .page_content
-                .replace("// <![CDATA[", "")
-                .replace("// ]]>", "");
-            let chunk = normalize_preformatted_html(&chunk);
-            let chunk = preserve_heading_id(&chunk, &pages[form.page_order].id);
-            new_content.push_str(&chunk);
-            if !chunk.ends_with('\n') {
-                new_content.push('\n');
-            }
-        } else {
-            // 其他頁一併修復 pre，避免舊 <br> 殘留
-            let body = normalize_preformatted_html(&page.body);
-            new_content.push_str(&format!(
-                "<h{lvl} id=\"{id}\">{title}</h{lvl}>\n{body}",
-                lvl = page.level,
-                id = page.id,
-                title = page.title,
-                body = body
-            ));
-            if !body.ends_with('\n') {
-                new_content.push('\n');
-            }
-        }
+    let page = &pages[form.page_order];
+    let section_end = page.start + page.heading.len() + page.body.len();
+    if content_hash(&source[page.start..section_end]) != form.page_hash {
+        return Html(render_simple_message(
+            &auth::load_sitetitle(&state.base_dir),
+            "未存檔",
+            &format!(
+                "此頁在您編輯期間已被修改或移動。請複製下方內容，重新開啟該頁後再合併。\n\n{}",
+                form.page_content
+            ),
+        ))
+        .into_response();
+    }
+
+    // 與 Python ssavePage() action=="save" 一致：寫入 TinyMCE HTML。
+    // 額外：pre 內 <br>/CR → LF（SH 需要真正換行；\r 會被 SH 換成空白）。
+    let chunk = form
+        .page_content
+        .replace("// <![CDATA[", "")
+        .replace("// ]]>", "");
+    let chunk = normalize_preformatted_html(&chunk);
+    let mut chunk = preserve_heading_id(&chunk, &page.id);
+    if !chunk.ends_with('\n') {
+        chunk.push('\n');
+    }
+
+    // 只替換本頁區段；第一個標題之前的內容及其他頁面原封不動
+    let new_content = format!(
+        "{}{}{}",
+        &source[..page.start],
+        chunk,
+        &source[section_end..]
+    );
+
+    if parse_pages(&new_content).is_err() {
+        return Html(render_simple_message(
+            &auth::load_sitetitle(&state.base_dir),
+            "未存檔",
+            "整份內容至少需要一個非空白的 h1、h2 或 h3 標題。",
+        ))
+        .into_response();
     }
 
     match write_content_htm(&state.content_path, &new_content) {
         Ok(()) => {
-            // 存完導回該頁編輯模式，並帶 saved=1
-            let title = &pages[form.page_order].title;
-            let loc = format!("/get_page/{}/1?saved=1", encode_url(title));
+            drop(_guard);
+            // 標題可能已改名，需以存檔後的內容決定導向位置
+            let loc = load_pages(&state.content_path)
+                .ok()
+                .and_then(|p| {
+                    p.get(form.page_order)
+                        .map(|p| format!("/get_page/{}/1?saved=1", encode_url(&p.title)))
+                })
+                .unwrap_or_else(|| "/edit_all?saved=1".to_string());
             // Location 必須是合法 Header 值；encode_url 已將中文及控制字元
             // 百分比編碼。即使未來有其他異常，也不可讓 Tokio worker 因 unwrap panic。
             match Response::builder()
@@ -284,9 +306,9 @@ pub async fn file_selector(
     let mut list = String::new();
     for f in &files {
         list.push_str(&format!(
-            r#"<div style="margin:6px 0"><a href="javascript:void(0)" onclick="selectFile('{}/{}')">{}</a></div>"#,
+            r#"<div style="margin:6px 0"><a href="javascript:void(0)" data-url="{}/{}" onclick="selectFile(this.dataset.url)">{}</a></div>"#,
             prefix,
-            escape_html(f),
+            encode_url(f),
             escape_html(f)
         ));
     }

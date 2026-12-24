@@ -2,10 +2,39 @@
 
 use regex::Regex;
 use serde::Serialize;
-use std::collections::HashMap;
+use sha2::{Digest, Sha256};
+use std::collections::HashSet;
 use std::error::Error;
 use std::fs;
 use std::path::Path;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Mutex, MutexGuard};
+
+/// 保護 content.htm 的「讀取→修改→寫回」流程。持有時不可呼叫 load_pages()。
+static CONTENT_LOCK: Mutex<()> = Mutex::new(());
+
+pub fn lock_content() -> MutexGuard<'static, ()> {
+    CONTENT_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// 先寫暫存檔再 rename，避免讀者看到寫到一半的檔案。
+pub fn atomic_write(path: &Path, data: &[u8]) -> std::io::Result<()> {
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    let tmp = path.with_extension(format!("{}.tmp", SEQ.fetch_add(1, Ordering::Relaxed)));
+    fs::write(&tmp, data)?;
+    if fs::rename(&tmp, path).is_err() {
+        // 部分 Windows 情境下目標被占用時 rename 會失敗，退回直接寫入
+        let result = fs::write(path, data);
+        let _ = fs::remove_file(&tmp);
+        return result;
+    }
+    Ok(())
+}
+
+/// 用於偵測編輯期間內容是否已被別人（或另一分頁）修改。
+pub fn content_hash(text: &str) -> String {
+    hex::encode(Sha256::digest(text.as_bytes()))
+}
 
 #[derive(Debug, Clone, Serialize)]
 pub struct Page {
@@ -15,6 +44,10 @@ pub struct Page {
     pub level: usize,
     pub body: String,
     pub index: usize,
+    /// 本頁（標題起點）在原始內容中的位元組位置
+    pub start: usize,
+    /// 原始標題 HTML（保留屬性與行內格式）
+    pub heading: String,
 }
 
 #[derive(Debug, Clone)]
@@ -36,11 +69,12 @@ pub fn strip_tags(input: &str) -> Result<String, Box<dyn Error>> {
     let text = re.replace_all(input, "");
     Ok(text
         .replace("&nbsp;", " ")
-        .replace("&amp;", "&")
         .replace("&lt;", "<")
         .replace("&gt;", ">")
         .replace("&quot;", "\"")
-        .replace("&#39;", "'"))
+        .replace("&#39;", "'")
+        // &amp; 必須最後解碼，否則 &amp;lt; 會被解碼兩次
+        .replace("&amp;", "&"))
 }
 
 pub fn escape_html(input: &str) -> String {
@@ -65,9 +99,23 @@ pub fn slug_filename(title: &str) -> String {
             }
         })
         .collect();
-    let result = result.trim_end_matches([' ', '.']);
+    // 多數檔案系統單一檔名上限 255 bytes，預留副檔名與序號
+    let mut cut = result.len().min(200);
+    while !result.is_char_boundary(cut) {
+        cut -= 1;
+    }
+    let result = result[..cut].trim_end_matches([' ', '.']);
     if result.is_empty() {
-        "untitled".to_string()
+        return "untitled".to_string();
+    }
+    // Windows 保留裝置名稱
+    let stem = result.split('.').next().unwrap_or_default().to_ascii_uppercase();
+    let reserved = matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || (stem.len() == 4
+            && (stem.starts_with("COM") || stem.starts_with("LPT"))
+            && stem.ends_with(|c: char| c.is_ascii_digit()));
+    if reserved {
+        format!("_{}", result)
     } else {
         result.to_string()
     }
@@ -81,7 +129,7 @@ pub fn file_get_contents(path: &Path) -> Result<String, Box<dyn Error>> {
 /// next_id 存在 config/heading_id_counter.txt，刪除標題也不會回收編號。
 pub fn ensure_heading_ids(input: &str, counter_path: &Path) -> Result<String, Box<dyn Error>> {
     let open_re = Regex::new(r"(?is)<h([1-3])\b([^>]*)>")?;
-    let id_re = Regex::new(r#"(?i)\bid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))"#)?;
+    let id_re = Regex::new(r#"(?i)(^|\s)id\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))"#)?;
     let valid_re = Regex::new(r"^h[0-9]{6,}$")?;
 
     let mut next_id = fs::read_to_string(counter_path)
@@ -107,7 +155,7 @@ pub fn ensure_heading_ids(input: &str, counter_path: &Path) -> Result<String, Bo
     for caps in open_re.captures_iter(input) {
         let attrs = caps.get(2).map(|m| m.as_str()).unwrap_or_default();
         if let Some(id_caps) = id_re.captures(attrs) {
-            let value = id_caps.get(1).or_else(|| id_caps.get(2)).or_else(|| id_caps.get(3))
+            let value = id_caps.get(2).or_else(|| id_caps.get(3)).or_else(|| id_caps.get(4))
                 .map(|m| m.as_str()).unwrap_or_default();
             if let Some(n) = value.strip_prefix('h').and_then(|v| v.parse::<u64>().ok()) {
                 next_id = next_id.max(n.saturating_add(1));
@@ -125,7 +173,7 @@ pub fn ensure_heading_ids(input: &str, counter_path: &Path) -> Result<String, Bo
         let caps = open_re.captures(tag).ok_or("無法解析標題標籤")?;
         let attrs = caps.get(2).map(|m| m.as_str()).unwrap_or_default();
         let existing = id_re.captures(attrs).and_then(|c| {
-            c.get(1).or_else(|| c.get(2)).or_else(|| c.get(3)).map(|m| m.as_str().to_string())
+            c.get(2).or_else(|| c.get(3)).or_else(|| c.get(4)).map(|m| m.as_str().to_string())
         });
 
         let id = match existing.clone() {
@@ -147,7 +195,7 @@ pub fn ensure_heading_ids(input: &str, counter_path: &Path) -> Result<String, Bo
         used.insert(id.clone());
         // 保留原有標籤屬性，只在原有 id 不同時重寫 id。
         let rewritten_attrs = if id_re.is_match(attrs) {
-            id_re.replace(attrs, format!("id=\"{}\"", id).as_str()).into_owned()
+            id_re.replace(attrs, format!("${{1}}id=\"{}\"", id).as_str()).into_owned()
         } else {
             format!("{} id=\"{}\"", attrs, id)
         };
@@ -195,7 +243,8 @@ pub fn ensure_unique_heading_titles(input: &str) -> Result<String, Box<dyn Error
             };
             output.push_str(open);
             output.push_str(inner);
-            output.push_str(&escape_html(&format!("_{}", unique.strip_prefix(&title).unwrap_or(&unique))));
+            // unique = "標題_n"，只需附加 "_n"（原本會變成 "__n"）
+            output.push_str(&escape_html(&unique[title.len()..]));
             output.push_str(close);
         }
         last = whole.end();
@@ -208,7 +257,7 @@ pub fn ensure_unique_heading_titles(input: &str) -> Result<String, Box<dyn Error
 pub fn parse_pages(input: &str) -> Result<Vec<Page>, Box<dyn Error>> {
     let heading_re = Regex::new(r"(?is)<h([1-3])\b[^>]*>.*?</h[1-3]\s*>")?;
     let title_re = Regex::new(r"(?is)^<h([1-3])\b([^>]*)>(.*?)</h[1-3]\s*>$")?;
-    let id_re = Regex::new(r#"(?i)\bid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))"#)?;
+    let id_re = Regex::new(r#"(?i)(^|\s)id\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))"#)?;
 
     let mut headings: Vec<(usize, usize, usize, String, String)> = Vec::new();
     for found in heading_re.find_iter(input) {
@@ -217,7 +266,7 @@ pub fn parse_pages(input: &str) -> Result<Vec<Page>, Box<dyn Error>> {
         let level: usize = captures[1].parse()?;
         let attrs = captures.get(2).map(|m| m.as_str()).unwrap_or_default();
         let id = id_re.captures(attrs).and_then(|c| {
-            c.get(1).or_else(|| c.get(2)).or_else(|| c.get(3)).map(|m| m.as_str().to_string())
+            c.get(2).or_else(|| c.get(3)).or_else(|| c.get(4)).map(|m| m.as_str().to_string())
         }).unwrap_or_default();
         let title = strip_tags(&captures[3])?.trim().to_string();
         if title.is_empty() { continue; }
@@ -227,32 +276,52 @@ pub fn parse_pages(input: &str) -> Result<Vec<Page>, Box<dyn Error>> {
         return Err("content.htm 中找不到 h1、h2 或 h3 標題".into());
     }
 
-    let mut filename_counts: HashMap<String, usize> = HashMap::new();
+    // index.html 與 sitemap.html 由轉檔程式使用，不可被頁面標題覆蓋
+    let mut used_names: HashSet<String> =
+        ["index", "sitemap"].iter().map(|s| s.to_string()).collect();
     let mut pages = Vec::new();
 
     for i in 0..headings.len() {
-        let (_start, end, level, title, id) = &headings[i];
+        let (start, end, level, title, id) = &headings[i];
         let body_end = headings.get(i + 1).map(|n| n.0).unwrap_or(input.len());
         let body = input[*end..body_end].to_string();
         let unique_title = title.clone();
         let base_name = slug_filename(&unique_title);
-        let key = base_name.to_lowercase();
-        let fc = filename_counts.entry(key).or_insert(0);
-        *fc += 1;
-        let filename = if *fc == 1 { format!("{}.html", base_name) } else { format!("{}-{}.html", base_name, fc) };
-        pages.push(Page { title: unique_title, filename, id: id.clone(), level: *level, body, index: i });
+        let mut name = base_name.clone();
+        let mut n = 2usize;
+        while !used_names.insert(name.to_lowercase()) {
+            name = format!("{}-{}", base_name, n);
+            n += 1;
+        }
+        let filename = format!("{}.html", name);
+        pages.push(Page {
+            title: unique_title,
+            filename,
+            id: id.clone(),
+            level: *level,
+            body,
+            index: i,
+            start: *start,
+            heading: input[*start..*end].to_string(),
+        });
     }
     Ok(pages)
 }
 
 pub fn load_pages(content_path: &Path) -> Result<Vec<Page>, Box<dyn Error>> {
     let source = file_get_contents(content_path)?;
+    if ensure_unique_heading_titles(&source)? == source {
+        return parse_pages(&source);
+    }
+    // 需要寫回時才上鎖，並重新讀取最新內容
+    let _guard = lock_content();
+    let source = file_get_contents(content_path)?;
     let normalized = ensure_unique_heading_titles(&source)?;
     if normalized != source {
         // 備份原始內容後再寫回，讓 config/content.htm 與動態編輯標題一致。
         let backup = content_path.with_extension("htm.bak");
-        let _ = fs::copy(content_path, backup);
-        fs::write(content_path, normalized.as_bytes())?;
+        fs::copy(content_path, backup)?;
+        atomic_write(content_path, normalized.as_bytes())?;
     }
     parse_pages(&normalized)
 }
@@ -268,7 +337,7 @@ pub fn normalize_preformatted_html(input: &str) -> String {
     let pre_re = Regex::new(r"(?is)(<pre\b[^>]*>)(.*?)(</pre\s*>)")
         .expect("valid pre block regex");
     // <br>、<br/>、<br />、<BR class="...">，後面可接一組既有換行
-    let br_re = Regex::new(r"(?i)<br\s*/?\s*(?:\s[^>]*)?>\s*(?:\r\n|\n|\r)?")
+    let br_re = Regex::new(r"(?i)<br\s*/?\s*(?:\s[^>]*)?>(?:\r\n|\n|\r)?")
         .expect("valid br regex");
     // HTML 換行實體（TinyMCE entity_encoding 有時會產生）
     let entity_nl_re = Regex::new(r"(?i)(?:&#10;|&#x0a;|&#13;|&#x0d;|&NewLine;)")
@@ -496,6 +565,24 @@ mod preformatted_tests {
         let input = "<pre>one\r\ntwo\rthree &lt;br&gt;  </pre>";
         let output = normalize_preformatted_html(input);
         assert_eq!(output, "<pre>one\ntwo\nthree &lt;br&gt;  </pre>");
+    }
+
+    #[test]
+    fn duplicate_titles_get_single_underscore_suffix() {
+        let out = super::ensure_unique_heading_titles("<h1>A</h1><h1>A</h1>").unwrap();
+        assert_eq!(out, "<h1>A</h1><h1>A_1</h1>");
+    }
+
+    #[test]
+    fn data_id_is_not_treated_as_id_and_reserved_filenames_are_avoided() {
+        let pages = super::parse_pages("<h1 data-id=\"x\">index</h1>").unwrap();
+        assert_eq!(pages[0].id, "");
+        assert_eq!(pages[0].filename, "index-2.html");
+    }
+
+    #[test]
+    fn strip_tags_decodes_entities_only_once() {
+        assert_eq!(super::strip_tags("&amp;lt;").unwrap(), "&lt;");
     }
 
     #[test]

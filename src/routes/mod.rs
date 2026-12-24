@@ -7,11 +7,39 @@ pub mod page;
 use crate::AppState;
 
 use axum::{
+    extract::{DefaultBodyLimit, Request},
+    http::{header, Method, StatusCode},
+    middleware::{self, Next},
+    response::{IntoResponse, Response},
     routing::{get, post},
     Router,
 };
 
 use tower_http::services::ServeDir;
+
+const MAX_CONTENT_BODY: usize = 32 * 1024 * 1024;
+
+/// CSRF 防護：會改變狀態的請求，若帶有 Origin，必須與本站一致。
+async fn same_origin_guard(req: Request, next: Next) -> Response {
+    if req.method() == Method::POST {
+        if let Some(origin) = req.headers().get(header::ORIGIN) {
+            // HTTP/1.1 看 Host；HTTP/2 看 URI authority
+            let host = req
+                .headers()
+                .get(header::HOST)
+                .and_then(|h| h.to_str().ok())
+                .or_else(|| req.uri().authority().map(|a| a.as_str()));
+            let origin_host = origin
+                .to_str()
+                .ok()
+                .and_then(|o| o.strip_prefix("https://"));
+            if origin_host.is_none() || origin_host != host {
+                return (StatusCode::FORBIDDEN, "cross-origin request rejected").into_response();
+            }
+        }
+    }
+    next.run(req).await
+}
 
 /// 建立 RustCMS 主 Router。
 pub fn create_router(state: AppState) -> Router {
@@ -42,12 +70,18 @@ pub fn create_router(state: AppState) -> Router {
         // ----------------------------------------------
         .route("/edit_all", get(editor::edit_all))
         .route("/edit_page", get(editor::edit_all))
-        .route("/save_single_page", post(editor::save_single_page))
+        .route(
+            "/save_single_page",
+            post(editor::save_single_page).layer(DefaultBodyLimit::max(MAX_CONTENT_BODY)),
+        )
         .route("/file_selector", get(editor::file_selector))
         // ----------------------------------------------
         // CMS 管理功能
         // ----------------------------------------------
-        .route("/save_page", post(admin::save_page))
+        .route(
+            "/save_page",
+            post(admin::save_page).layer(DefaultBodyLimit::max(MAX_CONTENT_BODY)),
+        )
         .route("/edit_config", get(admin::edit_config))
         .route("/save_config", post(admin::save_config))
         .route("/acpform", get(admin::acpform))
@@ -79,5 +113,6 @@ pub fn create_router(state: AppState) -> Router {
         // ----------------------------------------------
         // 設定 AppState
         // ----------------------------------------------
+        .layer(middleware::from_fn(same_origin_guard))
         .with_state(state)
 }

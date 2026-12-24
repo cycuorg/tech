@@ -12,7 +12,7 @@ use std::io::Write;
 use std::path::PathBuf;
 
 use crate::auth::{self, is_admin};
-use crate::content::{escape_html, list_files, load_pages};
+use crate::content::{encode_url, escape_html, list_files, load_pages};
 use crate::templates::render_public_page;
 use crate::AppState;
 
@@ -41,15 +41,16 @@ fn multi_chunk_ui(url: &str, kind: &str) -> String {
             log.textContent += '上傳 ' + file.name + ' ...\n';
             const chunkSize = 64 * 1024;
             let offset = 0;
-            while (offset < file.size) {{
+            let failed = false;
+            do {{
               const chunk = file.slice(offset, offset + chunkSize);
               const startFlag = offset === 0 ? '0' : '1';
               const qs = '?ax-file-name=' + encodeURIComponent(file.name) + '&start=' + startFlag;
               const res = await fetch(url + qs, {{ method:'POST', body: chunk, headers:{{'Content-Type':'application/octet-stream'}}, credentials:'same-origin' }});
-              if (!res.ok) {{ log.textContent += '失敗 ' + file.name + '\n'; break; }}
+              if (!res.ok) {{ log.textContent += '失敗 ' + file.name + '\n'; failed = true; break; }}
               offset += chunkSize;
-            }}
-            if (offset >= file.size) log.textContent += '完成 ' + file.name + '\n';
+            }} while (offset < file.size);
+            if (!failed) log.textContent += '完成 ' + file.name + '\n';
           }}
           log.textContent += '全部結束\n';
         }}
@@ -98,11 +99,12 @@ pub async fn image_list(
     body.push_str("<h2>IList</h2><ul>");
     for f in &files {
         body.push_str(&format!(
-            r#"<li><a href="/images/{0}" target="_blank">{0}</a>
+            r#"<li><a href="/images/{1}" target="_blank">{0}</a>
             <form method="post" action="/delete_file" style="display:inline" onsubmit="return confirm('刪除？')">
             <input type="hidden" name="filename" value="{0}"><input type="hidden" name="dir" value="images">
             <button type="submit">刪</button></form></li>"#,
-            escape_html(f)
+            escape_html(f),
+            encode_url(f)
         ));
     }
     body.push_str("</ul>");
@@ -150,11 +152,12 @@ pub async fn download_list(
     body.push_str("<h2>FList</h2><ul>");
     for f in &files {
         body.push_str(&format!(
-            r#"<li><a href="/downloads/{0}" target="_blank">{0}</a>
+            r#"<li><a href="/downloads/{1}" target="_blank">{0}</a>
             <form method="post" action="/delete_file" style="display:inline" onsubmit="return confirm('刪除？')">
             <input type="hidden" name="filename" value="{0}"><input type="hidden" name="dir" value="downloads">
             <button type="submit">刪</button></form></li>"#,
-            escape_html(f)
+            escape_html(f),
+            encode_url(f)
         ));
     }
     body.push_str("</ul>");

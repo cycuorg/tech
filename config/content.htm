@@ -12,6 +12,9 @@
 
 
 
+
+
+
 <p>all: <a href="https://cycu.org/all">https://cycu.org/all</a> (包羅萬象)</p>
 <p>health: <a href="https://cycu.org/health">https://cycu.org/health</a> (健康)</p>
 <p>history: <a href="https://cycu.org/history">https://cycu.org/history</a> (歷史)</p>
@@ -23,20 +26,252 @@
 <p>tech: <a href="https://cycu.org/tech">https://cycu.org/tech</a> (科技)</p>
 <p>art: <a href="https://cycu.org/art">https://cycu.org/art</a> (藝術)</p>
 <p>易經: <a href="https://cycu.org/change">https://cycu.org/change</a> (易經)</p>
-<h2 id="h000002">Git</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
+<h2 id="h000002">CMS</h2>
+<p>.gitignore 內容:</p>
+<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">*.exe
+config/config
+target/</pre>
+<p>表示要將 Cargo.lock 推送到倉儲。</p>
+<p>編譯時若要更新: cargo update</p>
+<p>然後再進行編譯: cargo build --release</p>
+<hr>
+<p>cms-rust.exe 起動之後:</p>
+<p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_key.pem (必須妥善保存，與 ca_cert.pem 配對的私鑰)</p>
+<p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_cert.pem (可以送到 key server 的公鑰)</p>
+<p>透過環境變數 CMS_CERT_DIR，可以指定用來儲存公私鑰的資料夾</p>
+<p>cms-rust.exe 程式碼內容與職責:</p>
+<table border="1" style="border-collapse: collapse; text-align: left;">
+<thead>
+<tr>
+<th>類別</th>
+<th>檔案／目錄</th>
+<th>內容與職責</th>
+</tr>
+</thead>
+<tbody><!-- 程式檔案 -->
+<tr>
+<td rowspan="10">程式檔案</td>
+<td>main.rs</td>
+<td>啟動、設定、憑證、監聽</td>
+</tr>
+<tr>
+<td>routes/mod.rs</td>
+<td>路由表、Origin 防護、大小限制</td>
+</tr>
+<tr>
+<td>auth.rs</td>
+<td>網站標題、密碼、session</td>
+</tr>
+<tr>
+<td>content.rs</td>
+<td>解析、編號、導覽樹、搜尋、安全寫檔</td>
+</tr>
+<tr>
+<td>templates.rs</td>
+<td>動態站版型與前端 JavaScript</td>
+</tr>
+<tr>
+<td>routes/page.rs</td>
+<td>瀏覽、搜尋、登入登出</td>
+</tr>
+<tr>
+<td>routes/editor.rs</td>
+<td>單頁與全文編輯、檔案選擇器</td>
+</tr>
+<tr>
+<td>routes/admin.rs</td>
+<td>設定、Edit All 存檔、Git</td>
+</tr>
+<tr>
+<td>routes/files.rs</td>
+<td>上傳、列表、刪除</td>
+</tr>
+<tr>
+<td>routes/generate.rs</td>
+<td>產生靜態網站與永久短網址</td>
+</tr>
+<!-- 資料檔案 -->
+<tr>
+<td rowspan="7">資料檔案與目錄</td>
+<td>config/content.htm</td>
+<td>儲存網站的全部文章內容</td>
+</tr>
+<tr>
+<td>config/config</td>
+<td>儲存登入密碼的雜湊值</td>
+</tr>
+<tr>
+<td>config/sitetitle</td>
+<td>儲存網站標題</td>
+</tr>
+<tr>
+<td>config/setup.ini</td>
+<td>儲存伺服器設定：IP、Port、SAN</td>
+</tr>
+<tr>
+<td>config/heading_id_counter.txt</td>
+<td>記錄下一個標題 ID 的流水號</td>
+</tr>
+<tr>
+<td>config/heading_ids.json</td>
+<td>記錄所有曾經使用過的標題 ID，避免重複編號</td>
+</tr>
+<tr>
+<td>content/</td>
+<td>存放轉換產生的靜態網站 HTML 頁面</td>
+</tr>
+</tbody>
+</table>
+<p>main.rs 啟動流程:</p>
+<table border="1" style="border-collapse: collapse;">
+<thead>
+<tr>
+<th>順序</th>
+<th>啟動流程</th>
+<th>功能說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>初始化 tracing 日誌</strong></td>
+<td>建立系統日誌與錯誤追蹤機制</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>取得程式根目錄、建立憑證目錄</strong></td>
+<td>確認執行位置並建立憑證儲存位置</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>決定 base_dir，建立必要資料夾與預設檔</strong></td>
+<td>初始化 CMS 所需的資料目錄及設定檔</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>讀 setup.ini，再以環境變數覆寫</strong></td>
+<td>載入 IP、Port、SAN 等設定，並允許環境變數優先覆寫</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>建立 AppState 與 Router</strong></td>
+<td>建立應用程式共享狀態與 HTTP 路由系統</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>載入或建立 Root CA</strong></td>
+<td>取得既有根憑證，若不存在則建立新的 Root CA</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>簽發伺服器憑證 → 驗證 → 存檔</strong></td>
+<td>使用 Root CA 簽發伺服器憑證，驗證憑證內容後儲存</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>啟動 30 天換發工作</strong></td>
+<td>啟動背景憑證更新工作，維持伺服器憑證有效性</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>bind_rustls 開始監聽</strong></td>
+<td>使用 TLS 設定綁定指定 IP 與 Port，正式啟動 HTTPS 伺服器</td>
+</tr>
+</tbody>
+</table>
+<p>路由:</p>
+<table border="1" style="border-collapse: collapse; text-align: left; width: 468px;">
+<thead>
+<tr>
+<th style="width: 280.717px;">路由（Route）</th>
+<th style="width: 146.283px;">功能（Function）</th>
+<th style="width: 32px;">需登入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="width: 280.717px;">GET /</td>
+<td style="width: 146.283px;">瀏覽首頁</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /get_page/:heading</td>
+<td style="width: 146.283px;">瀏覽指定文章頁面</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /sitemap</td>
+<td style="width: 146.283px;">顯示網站地圖</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /search</td>
+<td style="width: 146.283px;">網站內容搜尋</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /login</td>
+<td style="width: 146.283px;">顯示登入頁面</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /check_login</td>
+<td style="width: 146.283px;">驗證登入帳號密碼</td>
+<td style="width: 32px;">否</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /get_page/:heading/1</td>
+<td style="width: 146.283px;">開啟單頁編輯模式</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /save_single_page</td>
+<td style="width: 146.283px;">儲存單頁編輯內容</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /edit_all</td>
+<td style="width: 146.283px;">開啟全文編輯介面</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /save_page</td>
+<td style="width: 146.283px;">儲存全文編輯內容</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /edit_config</td>
+<td style="width: 146.283px;">開啟網站設定介面</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /save_config</td>
+<td style="width: 146.283px;">儲存網站設定</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /acpform</td>
+<td style="width: 146.283px;">開啟 Git 版本控制操作介面</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">POST /do_acp</td>
+<td style="width: 146.283px;">執行 Git add / commit / push</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">/image_*、/file_*、/download_list、/delete_file </td>
+<td style="width: 146.283px;">檔案管理</td>
+<td style="width: 32px;">是</td>
+</tr>
+<tr>
+<td style="width: 280.717px;">GET /generate_pages</td>
+<td style="width: 146.283px;">產生靜態網站</td>
+<td style="width: 32px;">是</td>
+</tr>
+</tbody>
+</table>
+<h2 id="h000029">Git</h2>
 <p>議題:</p>
 <p>git 少量多次推送與集合大量資料後少批推送的差別何在? 比較推薦哪種方式進行資料維護？</p>
 <h2 id="h000003">jgp2pdf</h2>
@@ -53,8 +288,14 @@
 
 
 
+
+
+
 <p><a href="/downloads/get_url_jpg_to_pdf.7z">get_url_jpg_to_pdf.7z</a></p>
 <h2 id="h000004">OCR</h2>
+
+
+
 
 
 
@@ -105,6 +346,9 @@
 
 
 
+
+
+
 <pre class="brush:html;auto-links:false;toolbar:false" contenteditable="false">&lt;!-- MathJax Configuration --&gt;
 &lt;script&gt;
 window.MathJax = {
@@ -138,8 +382,14 @@ src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"&gt;
 
 
 
+
+
+
 <p><a href="https://open.spotify.com/episode/3AVbDpEiZqgYyqJSq9FXCY">Untold Story of SQLite</a></p>
 <h2 id="h000008">啟動</h2>
+
+
+
 
 
 
@@ -492,19 +742,1070 @@ EXIT
 
 
 
+
+
+
 <p><a href="/downloads/md2html.7z">md2html.7z</a> 配合 rustcms 使用，將 Markdown 轉為 Html，並將 H1、H2、H3 標註一律轉為 H4。</p>
-<h1 id="h000007">Tonies</h1>
+<h1 id="h000007">JEPA</h1>
+<!-- MathJax Configuration -->
+<p>
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+    },
+    startup: {
+        typeset: true
+    }
+};
+</script>
+</p>
+<!-- MathJax Loader -->
+<p>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
 
-
-
-
-
-
-
-
-
-
-
+</script>
+</p>
+<p>A <strong>Joint-Embedding Predictive Architecture (JEPA)</strong> is a self-supervised AI framework that learns by predicting the abstract representations of missing or future inputs rather than reconstructing raw pixels, audio waveforms, or tokens. Proposed by Yann LeCun in his 2022 world-model blueprint, it is designed to filter out unpredictable fine-grained noise and focus on meaning, dynamics, and planning.</p>
+<h4><strong>INTACT-Zero：以 JEPA 世界模型突破機器人 Sim-to-Real 瓶頸，並與 LLM 機器人控制技術進行比較</strong></h4>
+<p>研究日期：2026 年 12 月 24 日</p>
+<p>技術領域：JEPA、World Models、Robotics、Sim-to-Real、Vision-Language-Action Models</p>
+<h4><strong>一、INTACT-Zero 為什麼值得注意？</strong></h4>
+<p>2026 年 12 月 23 日，RoboParty Lab 公布了 <a href="https://roboparty.github.io/INTACT-Zero/?utm_source=chatgpt.com">INTACT-Zero 專案</a>，展示一套以小型神經網路控制實體機器人的技術。</p>
+<p>它最值得注意的地方，不只是機器人能夠完成排列積木、轉動魔術方塊或插入物品這些動作，而是所採用的訓練與部署方式：</p>
+<ol>
+<li><strong>不需要先在真實機器人上收集大量操作資料</strong>。</li>
+<li>每項任務只使用約 500～1,000 條模擬軌跡。</li>
+<li>在<strong>純仿真環境訓練後，直接部署到真實機器人</strong>。</li>
+<li>不需要再使用真實機器人資料進行微調。</li>
+<li>模型只有約 1,800 萬個參數。</li>
+<li>在 NVIDIA RTX 5060 上可達約 5 毫秒的推理延遲。</li>
+</ol>
+<p>這代表一個重要的技術方向：</p>
+<p><strong>機器人不一定需要透過大量真實世界的反覆試錯，才能學會如何操作物體；如果模型能夠學會物體、動作與環境變化之間的物理關係，就有機會先在模擬世界學習，再把所學直接轉移到真實世界。</strong></p>
+<p>這<strong>與目前大量使用大型語言模型（LLM）或視覺語言動作模型（VLA）的機器人技術，具有不同的設計哲學</strong>。</p>
+<p>傳統 LLM 路線著重於理解指令、語意推理、任務規劃及動作生成；<strong>JEPA 路線則著重於建立對物理世界的內部表示，預測環境如何變化，以及如何利用這些變化產生適當動作</strong>。</p>
+<p>這兩種技術並非簡單的競爭關係，而是<strong>分別處理機器人智慧的不同層面</strong>。</p>
+<p>不過，在分析之前，必須先區分兩項研究：</p>
+<ul>
+<li><strong>INTACT-Zero</strong>：本次所討論的純仿真訓練、真實機器人零樣本部署展示。</li>
+<li><strong>INTACT（Intent-to-Action）</strong>：RoboParty 與研究團隊公開的 JEPA 世界模型研究，提出將潛在空間中的目標意圖直接轉換成機器人動作的方法。</li>
+</ul>
+<p>兩者具有明顯的技術脈絡關聯，但目前不能僅憑展示網站，就認定 INTACT-Zero 的 18M 模型與公開 INTACT 論文中的模型具有完全相同的架構及訓練設定。</p>
+<p>這個區別對理解研究成果非常重要。</p>
+<h4><strong>二、INTACT-Zero 實際完成了哪些工作？</strong></h4>
+<h4><strong>2.1 核心技術規格</strong></h4>
+<p>根據專案公布的資料：</p>
+<p>模型參數量</p>
+<h4><strong>18M</strong></h4>
+<p>約 1,800 萬參數</p>
+<p>推理延遲</p>
+<h4><strong>~5 ms</strong></h4>
+<p>RTX 5060 宣稱數值</p>
+<p>每項任務訓練資料</p>
+<h4><strong>500–1,000</strong></h4>
+<p>純仿真軌跡</p>
+<p>真機微調資料</p>
+<h4><strong>0</strong></h4>
+<p>專案宣稱不使用</p>
+<p>資料來源：INTACT-Zero 官方專案頁。</p>
+<p><a href="https://roboparty.github.io/INTACT-Zero/?utm_source=chatgpt.com">查看官方技術展示與原速影片</a></p>
+<p>其中最有意義的是 500～1,000 條模擬軌跡。</p>
+<p>這個數字並不是說機器人只看了 500～1,000 張照片，而是指每項任務使用一定數量的完整模擬操作軌跡。每條軌跡通常包含多個時間點的視覺觀察與動作資料。</p>
+<p>因此，一條軌跡可以提供：</p>
+<ul>
+<li>機器人目前的位置。</li>
+<li>物體所在的位置。</li>
+<li>機械手臂採取的動作。</li>
+<li>物體在動作後產生的位移。</li>
+<li>物體是否成功接觸、抓取或插入。</li>
+<li>動作失敗時環境產生的變化。</li>
+</ul>
+<p>真正的技術價值，在於如何從這些資料中學習可重複使用的操作規律。</p>
+<h4><strong>2.2 四項實際操作展示</strong></h4>
+<p><strong>1. JEPA 字母積木排列</strong></p>
+<p>雙臂 Piper</p>
+<ul>
+<li>讓兩隻機械手臂協同抓取積木。</li>
+<li>調整積木的位置與方向。</li>
+<li>完成指定字母排列。</li>
+</ul>
+<p>這項工作<strong>涉及視覺定位、抓取、空間對位及雙臂協調</strong>。</p>
+<p><strong>2. 雙臂魔術方塊轉面</strong></p>
+<p>雙臂 Piper</p>
+<ul>
+<li>一隻手固定魔術方塊。</li>
+<li>另一隻手操作方塊側面。</li>
+<li>配合接觸力與相對位置完成旋轉。</li>
+</ul>
+<p>這比單純抓取更困難，因為<strong>機器人必須同時處理固定、施力、摩擦及旋轉</strong>。</p>
+<p><strong>3. 白板筆直立插入杯子</strong></p>
+<p>雙臂 Piper</p>
+<ul>
+<li>控制筆的方向。</li>
+<li>維持筆身接近垂直。</li>
+<li>對準杯口。</li>
+<li>完成細微插入動作。</li>
+</ul>
+<p>這是典型的精密接觸式操作，微小的位置或角度偏差都可能造成失敗。</p>
+<p><strong>4. AirPods 耳機入盒及合蓋</strong></p>
+<p>Luna V3</p>
+<ul>
+<li>精確辨識耳機與充電盒的位置。</li>
+<li>控制耳機的方向。</li>
+<li>將耳機放入充電盒。</li>
+<li>完成後續合蓋操作。</li>
+</ul>
+<p>這項任務特別考驗精細操作與狹小空間中的位置控制。</p>
+<p>以上四項展示的完整影片時間，分別為：</p>
+<table border="1">
+<thead>
+<tr>
+<th>任務</th>
+<th>原速影片長度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字母積木排列</td>
+<td>19 分 37 秒</td>
+</tr>
+<tr>
+<td>魔術方塊轉面</td>
+<td>20 分 11 秒</td>
+</tr>
+<tr>
+<td>白板筆插入杯子</td>
+<td>11 分 50 秒</td>
+</tr>
+<tr>
+<td>AirPods 入盒</td>
+<td>3 分 37 秒</td>
+</tr>
+</tbody>
+</table>
+<p>值得注意的是，官方還展示一段 6 分 42 秒的連續多任務測試，由同一套約 18M 策略模型，依序完成魔術方塊、白板筆插入及字母積木排列。</p>
+<p>這比單一任務成功更有研究價值，因為它顯示<strong>模型不是只能在每次重新開始時執行一套固定的動作流程，而是能夠在一段連續的操作過程中處理不同任務</strong>。</p>
+<p>資料來源：<a href="https://roboparty.github.io/INTACT-Zero/?utm_source=chatgpt.com">INTACT-Zero 官方原速影片與完整測試紀錄</a>。</p>
+<h4><strong>2.3 更重要的展示：自主重新抓取與錯誤修正</strong></h4>
+<p>專案還展示三項值得特別注意的能力：</p>
+<ol>
+<li>魔術方塊操作時，抓取位置不理想，可以重新抓取並繼續。</li>
+<li>字母積木遭受人為撥動後，機器人能夠重新追蹤物體。</li>
+<li>魔術方塊操作發生錯誤後，能夠自主進行後續旋轉修正。</li>
+</ol>
+<p>這些能力的重要性在於，它們開始超越單純的模仿學習。</p>
+<p>單純模仿學習通常是：</p>
+<p>觀察示範 → 學習動作 → 重複動作。</p>
+<p>但真正的自主操作應該是：</p>
+<p>觀察環境 → 執行動作 → 檢查結果 → 發現偏差 → 調整動作 → 繼續完成目標。</p>
+<p>這是機器人從「動作播放器」走向「閉環自主控制器」的重要一步。</p>
+<p>當然，影片證明的是特定測試條件下出現這些行為，尚不足以證明模型已經能在任意外力干擾、任意物體位置與未知環境中可靠復原。</p>
+<h4><strong>三、INTACT 背後的 JEPA 技術原理</strong></h4>
+<p>要真正了解 INTACT-Zero 的技術價值，必須先理解 JEPA 為什麼與一般深度學習及 LLM 不同。</p>
+<h4><strong>3.1 JEPA 是什麼？</strong></h4>
+<p>JEPA 的全名是：</p>
+<p><strong>Joint-Embedding Predictive Architecture（聯合嵌入預測架構）</strong>。</p>
+<p>這個研究方向與 Yann LeCun 所倡議的世界模型（World Model）理念密切相關。</p>
+<p>其核心思想是：</p>
+<p>傳統 AI 模型往往試圖預測下一張圖片、下一個文字 Token，或下一個數值。</p>
+<p>但對於理解物理世界而言，並不需要精確重建所有像素或細節。真正重要的是，掌握環境中與未來狀態及行動結果有關的資訊。</p>
+<p>例如：</p>
+<p>假設機器人面前有一個杯子、一支筆及一張桌子。</p>
+<p>機器人需要知道的並不是每個像素的顏色，而是：</p>
+<ul>
+<li>杯子在哪裡？</li>
+<li>杯口朝向哪裡？</li>
+<li>筆目前是水平還是垂直？</li>
+<li>筆與杯口之間的相對位置？</li>
+<li>如果將筆向下移動，是否可能進入杯子？</li>
+<li>如果筆碰到杯緣，下一步應該如何調整？</li>
+</ul>
+<p>JEPA 希望將這些與物理狀態、動作及未來變化有關的資訊，轉換成神經網路可以運算的潛在表示（Latent Representation）。</p>
+<h4><strong>3.2 JEPA 的 Encoder 與 Predictor</strong></h4>
+<p>一般化的 JEPA 架構可以簡化為：</p>
+<p><strong>輸入觀察資料</strong></p>
+<p>圖片、影片、機器人視覺影像</p>
+<p><strong>Encoder</strong></p>
+<p>目前狀態編碼</p>
+<p><strong>Target Encoder</strong></p>
+<p>目標狀態編碼</p>
+<p><strong>Predictor</strong></p>
+<p>根據目前表示及條件預測目標表示</p>
+<p><strong>潛在空間預測誤差</strong></p>
+<p>使預測表示與目標表示具有一致的相關資訊</p>
+<p>其數學概念可以表示為：</p>
+<p>\[ z_t=E_\theta(x_t) \]</p>
+<p>其中：</p>
+<ul>
+<li>\(x_t\)：目前觀察到的影像。</li>
+<li>\(E_\theta\)：Encoder。</li>
+<li>\(z_t\)：目前環境的潛在表示。</li>
+</ul>
+<p>Predictor 則負責預測：</p>
+<p>\[ \hat z_{t+1}=P_\phi(z_t,a_t) \]</p>
+<p>其中：</p>
+<ul>
+<li>\(a_t\)：機器人採取的動作。</li>
+<li>\(P_\phi\)：預測模型。</li>
+<li>\(\hat z_{t+1}\)：預測執行動作後的環境表示。</li>
+</ul>
+<p>模型的學習目標，是讓預測結果與實際目標狀態的表示具有良好的對應關係。</p>
+<p>\[ \mathcal{L}_{JEPA} = D(\hat z_{t+1},z_{t+1}) \]</p>
+<p>這裡的 \(D\) 是潛在表示之間的距離或相應的訓練損失。</p>
+<p>這種方式與直接重建每一個像素的影片預測模型不同。</p>
+<p>例如，假設杯子在畫面中的光線稍微改變，傳統像素重建可能必須處理大量外觀差異；但對機器人而言，杯子的位置、方向及筆與杯口的相對關係才是更重要的資訊。</p>
+<p>JEPA 的目標就是學習保留這些有用的狀態資訊。</p>
+<p>需要注意，JEPA 並不是天生就理解完整的物理定律。它仍然必須透過足夠的觀察資料、動作條件及適當的訓練目標，學習環境中的規律。</p>
+<h4><strong>3.3 為什麼 JEPA 比較適合建立機器人世界模型？</strong></h4>
+<p>機器人與一般文字 AI 有一個根本差異：</p>
+<p><strong>機器人每一個動作都會對真實物理世界造成影響。</strong></p>
+<p>假設機器人要把一個積木往右移動。</p>
+<p>它必須同時考慮：</p>
+<ol>
+<li>手臂目前的位置。</li>
+<li>積木目前的位置。</li>
+<li>手臂與積木之間的距離。</li>
+<li>接觸後可能產生的摩擦力。</li>
+<li>積木移動後的新位置。</li>
+<li>如果移動不如預期，如何修正。</li>
+</ol>
+<p>單純理解「往右移動積木」的語言意義，並不能保證機器人真的知道如何完成這項工作。</p>
+<p>JEPA 的世界模型路線，則是直接學習觀察狀態、動作與未來狀態之間的關係。</p>
+<p>因此，它比較接近機器人的物理操作需求。</p>
+<h4><strong>四、INTACT 的真正創新：從預測未來，進一步學會如何採取行動</strong></h4>
+<p>這部分是整項研究最值得深入討論的地方。</p>
+<p>一般世界模型雖然能預測執行動作之後的結果，但預測結果與直接產生動作，是兩件不同的事情。</p>
+<p>INTACT 的創新，就是試圖解決這個問題。</p>
+<h4><strong>4.1 傳統 World Model 的控制瓶頸</strong></h4>
+<p>假設機器人要把桌上的積木移動到指定位置。</p>
+<p>傳統 World Model 可以回答：</p>
+<ul>
+<li>如果手臂向左移動，積木會怎麼變？</li>
+<li>如果手臂向右移動，積木會怎麼變？</li>
+<li>如果手臂往前推，積木會怎麼變？</li>
+</ul>
+<p>但是，它不一定直接知道：</p>
+<p><strong>為了讓積木到達指定位置，應該採取什麼動作？</strong></p>
+<p>傳統方法可能需要採用 CEM（Cross-Entropy Method）或 MPPI 等搜尋策略。</p>
+<p>CEM 的基本概念是：</p>
+<ol>
+<li>產生大量候選動作序列。</li>
+<li>使用世界模型預測每組動作的結果。</li>
+<li>評估每組結果與目標的距離。</li>
+<li>保留表現較好的動作序列。</li>
+<li>重新產生候選動作。</li>
+<li>重複上述程序，直到找到適合的動作。</li>
+</ol>
+<p>這種方法的問題是計算成本可能很高。</p>
+<p>假設一次規劃需要評估：</p>
+<p>\[ 300\times30=9,000 \]</p>
+<p>也就是 300 組候選序列，每組包含 30 個時間步驟。</p>
+<p>每一組都需要進行世界模型預測。</p>
+<p>對需要快速反應的機器人而言，這可能造成延遲。</p>
+<h4><strong>4.2 INTACT 的突破：Intent-to-Action</strong></h4>
+<p>INTACT 的設計理念是：</p>
+<p>既然模型在訓練時已經看過許多「狀態變化與動作之間的關係」，為什麼還需要在部署時重新搜尋大量動作？</p>
+<p>能不能讓模型直接學會：</p>
+<p>「目前狀態與目標狀態之間的差異，應該由什麼動作來消除？」</p>
+<p>這就是 Intent-to-Action 的核心。</p>
+<h4><strong>INTACT 的控制架構</strong></h4>
+<p><strong>目前影像與目標影像</strong></p>
+<p><strong>Encoder</strong></p>
+<p>轉換成潛在狀態表示</p>
+<p><strong>目前狀態</strong></p>
+<p>\(z_t\)</p>
+<p><strong>目標狀態</strong></p>
+<p>\(z_g\)</p>
+<p><strong>Goal Intent</strong></p>
+<p>\(m_t=z_g-z_t\)</p>
+<p>目前與目標之間的潛在狀態差異</p>
+<p><strong>INTACT Actor</strong></p>
+<p>直接預測適合的動作分布</p>
+<p><strong>Forward Predictor</strong></p>
+<p>預測動作執行後的狀態，協助產生下一段動作</p>
+<p><strong>執行動作、取得新影像、重新規劃</strong></p>
+<p>這種方式不再依賴大量隨機候選動作來尋找方向，而是直接從學習到的意圖與動作關係產生控制策略。</p>
+<h4><strong>4.3 最重要的數學創新：Local Intent 與 Goal Intent</strong></h4>
+<p>INTACT 並不是單純將目標與目前狀態相減就結束。</p>
+<p>它特別設計了兩種意圖：</p>
+<p><strong>第一種：Local Intent（局部意圖）</strong></p>
+<p>\[ m_t^{local}=z_{t+1}-z_t \]</p>
+<p>代表實際執行某個動作後，環境產生的變化。</p>
+<p>例如：</p>
+<p>機械手臂將積木向右推動 2 公分，模型觀察到積木從原來的位置移動到新的位置。</p>
+<p>這個變化就是 Local Intent。</p>
+<p><strong>第二種：Goal Intent（目標意圖）</strong></p>
+<p>\[ m_t^{goal}=\operatorname{sg}(z_g)-z_t \]</p>
+<p>代表目前狀態距離最終目標還有多少差異。</p>
+<p>其中 \(\operatorname{sg}\) 是 Stop Gradient，表示目標端的梯度停止傳遞。</p>
+<p>例如：</p>
+<p>積木目前在桌面左側，最終目標在右側。</p>
+<p>模型需要學習如何根據目前狀態，選擇能逐步完成目標的動作。</p>
+<p>兩者的意義不同：</p>
+<table border="1">
+<thead>
+<tr>
+<th>比較</th>
+<th>Local Intent</th>
+<th>Goal Intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代表意義</td>
+<td>真正發生的變化</td>
+<td>想要達成的變化</td>
+</tr>
+<tr>
+<td>資料來源</td>
+<td>相鄰狀態</td>
+<td>目前與目標狀態</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>學習物理動作關係</td>
+<td>學習目標導向控制</td>
+</tr>
+<tr>
+<td>訓練作用</td>
+<td>提供實際變化的錨點</td>
+<td>提供目標導向的動作監督</td>
+</tr>
+</tbody>
+</table>
+<p>INTACT 將這兩種意圖放進同一個 Predictor/Actor 輸入架構，讓模型學習共同的意圖與動作關係。</p>
+<p>這裡還有一項細節值得注意：兩種意圖並不是被強制要求在潛在空間中完全相等，而是透過相同的動作預測架構及示範動作監督，建立它們與實際動作之間的關係。</p>
+<p>這是比單純做潛在向量差異更加精細的設計。</p>
+<p>相關架構及訓練方法可參考 <a href="https://roboparty.com/documents/party-os?doc=intact&amp;lang=en&amp;utm_source=chatgpt.com">RoboParty INTACT 技術文件</a>。</p>
+<h4><strong>4.4 INTACT 的實驗數據</strong></h4>
+<p>公開研究中的 INTACT 在四項模擬任務上進行測試：</p>
+<table border="1">
+<thead>
+<tr>
+<th>模擬任務</th>
+<th>Direct 成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PushT</td>
+<td>85.78%</td>
+</tr>
+<tr>
+<td>Cube</td>
+<td>100.00%</td>
+</tr>
+<tr>
+<td>Reacher</td>
+<td>97.67%</td>
+</tr>
+<tr>
+<td>TwoRoom</td>
+<td>97.89%</td>
+</tr>
+<tr>
+<td><strong>平均</strong></td>
+<td><strong>95.33%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>這些數據是 INTACT 研究中的模擬環境結果，不是 INTACT-Zero 實體機器人的成功率。</p>
+<p>其效能比較尤其值得注意：</p>
+<p>INTACT 的規劃延遲比較</p>
+<p>研究文件公布的規劃端延遲；不是整台機器人的端到端控制延遲。</p>
+<p>0 ms400 ms800 ms1.2K ms1.6K msCEM 300×30INTACT Direct</p>
+<p>INTACT Direct 的規劃時間約為 2.9～5.5 毫秒，傳統 CEM 300×30 約為 1.48 秒。</p>
+<p>這表示規劃端延遲可以降低約 270～510 倍，官方研究概括為約 300 倍。</p>
+<p>另外，研究還提出 Guarded A，將原本的大範圍搜尋改成圍繞 Direct 動作計畫的小範圍驗證，只需要 384 個候選序列，就能把平均成功率提高到 96.86%。</p>
+<p>這說明 INTACT 的重要突破不是完全排斥搜尋，而是讓搜尋從主要決策機制變成可選的局部驗證工具。</p>
+<p>資料來源：<a href="https://lab.roboparty.com/en/projects/intact?utm_source=chatgpt.com">RoboParty INTACT 技術說明與實驗結果</a>、<a href="https://arxiv.org/abs/2607.26056?utm_source=chatgpt.com">INTACT 原始研究論文</a>。</p>
+<h4><strong>五、INTACT-Zero 與 JEPA 研究的關係：哪些已經證明，哪些仍待驗證？</strong></h4>
+<p>這是評估這項成果時最重要的研究判斷。</p>
+<p>雖然 INTACT 與 INTACT-Zero 使用相近的研究名稱與技術方向，但目前應分成三個層次。</p>
+<table border="1">
+<thead>
+<tr>
+<th>層次</th>
+<th>已公開內容</th>
+<th>證據程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INTACT-Zero 實機展示</td>
+<td>純仿真訓練、18M 模型、零樣本真機部署、原速影片</td>
+<td>有公開影片可檢視</td>
+</tr>
+<tr>
+<td>INTACT 學術方法</td>
+<td>JEPA Encoder、Local/Goal Intent、Actor、Forward Predictor</td>
+<td>有技術文件與研究資料</td>
+</tr>
+<tr>
+<td>INTACT-Zero 完整內部實作</td>
+<td>精確網路架構、損失函數、訓練細節、權重、完整評測</td>
+<td>目前展示頁未完整公開</td>
+</tr>
+</tbody>
+</table>
+<p>這意味著，不能直接把 INTACT 學術研究中四個模擬任務的 95.33% 成功率，當成 INTACT-Zero 在真實機器人上的成功率。</p>
+<p>也不能把 INTACT 的 ViT-Tiny/14、192 維潛在表示及 Actor 架構，直接認定就是 INTACT-Zero 的全部實作規格。</p>
+<h4><strong>5.1 目前仍有五個值得追問的技術問題</strong></h4>
+<p><strong>第一，仿真與真實世界的差異如何處理？</strong></p>
+<p>真實物理環境與模擬環境之間有許多差異：</p>
+<ul>
+<li>摩擦係數。</li>
+<li>物體重量。</li>
+<li>機械手臂的機械間隙。</li>
+<li>馬達反應時間。</li>
+<li>相機曝光及光線。</li>
+<li>物體接觸時的彈性變形。</li>
+<li>抓取過程中的滑動與碰撞。</li>
+</ul>
+<p>如果模擬器與實際環境差距太大，模型可能在模擬中表現很好，到了真實世界卻完全失效。</p>
+<p>因此，INTACT-Zero 最重要的隱藏技術問題之一，就是如何讓模型在訓練時就涵蓋足夠多的物理變化。</p>
+<p><strong>第二，是否採用 Domain Randomization？</strong></p>
+<p>Domain Randomization 是目前 Sim-to-Real 技術常用的方法。</p>
+<p>例如，同一個任務在模擬環境中不只使用一種摩擦係數，而是隨機改變：</p>
+<p>\[ \mu\sim U(0.2,0.8) \]</p>
+<p>其中 \(\mu\) 是摩擦係數，\(U\) 代表均勻分布。</p>
+<p>同樣地，也可以隨機改變：</p>
+<ul>
+<li>物體重量。</li>
+<li>物體尺寸。</li>
+<li>物體初始位置。</li>
+<li>相機角度。</li>
+<li>照明條件。</li>
+<li>機械手臂關節參數。</li>
+</ul>
+<p>如此一來，模型就不容易只記住某一組特定模擬條件。</p>
+<p>但必須強調，目前 INTACT-Zero 展示頁並沒有完整揭露這些參數的隨機化範圍，因此不能直接斷言它採用了哪一種 Domain Randomization 設計。</p>
+<p><strong>第三，18M 模型如何處理精細接觸？</strong></p>
+<p>例如，白板筆插入杯子的過程。</p>
+<p>筆尖是否已經碰到杯緣，對畫面而言可能只是非常細微的差異，但對動作選擇而言卻十分重要。</p>
+<p>如果模型只學到物體的大致位置，卻沒有學到接觸狀態，便可能發生：</p>
+<ul>
+<li>筆尖撞到杯緣。</li>
+<li>筆身傾斜。</li>
+<li>插入角度錯誤。</li>
+<li>過度施力。</li>
+</ul>
+<p>這也是為什麼 JEPA 的潛在表示必須保留對控制真正有用的資訊，而不只是抽象的物體辨識結果。</p>
+<p><strong>第四，重新抓取是否真的具有普遍性？</strong></p>
+<p>影片展示了自主重新抓取，但還需要進一步測試：</p>
+<ul>
+<li>抓取位置偏差 1 毫米是否能修正？</li>
+<li>偏差 5 毫米是否能修正？</li>
+<li>物體被外力推動後是否能重新定位？</li>
+<li>物體旋轉角度改變後是否能繼續完成？</li>
+<li>如果物體完全離開原來位置，能否重新規劃？</li>
+</ul>
+<p>這些測試才能逐漸建立其抗干擾能力的量化證據。</p>
+<p><strong>第五，所謂零樣本是否代表完全沒有真機校準？</strong></p>
+<p>Zero-Shot Sim-to-Real 在這裡的主要意思是模型沒有使用真實操作軌跡進行任務微調。</p>
+<p>但機器人仍可能使用既有的：</p>
+<ul>
+<li>馬達控制器。</li>
+<li>機械手臂逆運動學。</li>
+<li>相機校準。</li>
+<li>座標系轉換。</li>
+<li>安全控制限制。</li>
+</ul>
+<p>這些基礎設定與使用真實資料訓練策略模型是兩件不同的事。</p>
+<p>因此，不能將 Zero-Shot 誤解為整套機器人系統完全不需要任何工程校準。</p>
+<h4><strong>5.2 一個特別值得注意的開源問題</strong></h4>
+<p>INTACT-Zero 的展示網站提供原速影片、完整錄影及部分仿真資料入口，但展示頁本身沒有提供足以獨立重建 18M 真機策略模型的完整訓練程式與權重。</p>
+<p>另一方面，學術研究中的 <a href="https://github.com/zju3dv/INTACT-JEPA?utm_source=chatgpt.com">INTACT-JEPA GitHub 專案</a>，則提供訓練、評估及相關模型資源。</p>
+<p>這兩個開源資源不能混為一談。</p>
+<p>如果未來能夠公開 INTACT-Zero 的：</p>
+<ol>
+<li>完整模型架構。</li>
+<li>訓練程式。</li>
+<li>模型權重。</li>
+<li>仿真環境設定。</li>
+<li>訓練資料產生方法。</li>
+<li>真機測試原始紀錄。</li>
+<li>多次獨立測試的成功率及失敗率。</li>
+</ol>
+<p>那麼這項研究的學術價值將會大幅提高。</p>
+<p>因為其他研究團隊才能在不同硬體、不同環境及不同物體上重現結果。</p>
+<h4><strong>六、JEPA 與 LLM 在 Robotics 上的根本差異</strong></h4>
+<p>現在進入第二個核心問題：</p>
+<p><strong>如果使用 JEPA 解決機器人操作問題，與使用 LLM 解決同樣問題，究竟有什麼差別？</strong></p>
+<p>首先必須澄清，LLM 並不等於機器人控制系統。</p>
+<p>真正用於機器人操作的 LLM 路線，通常是將大型語言模型與視覺模型、動作編碼器及控制器結合，形成 VLA（Vision-Language-Action）系統。</p>
+<p>例如：</p>
+<ul>
+<li>RT-2。</li>
+<li>OpenVLA。</li>
+<li>PaLM-E。</li>
+</ul>
+<p>這些模型並不是只靠文字預測來控制機械手臂，而是將視覺資訊及機器人動作資料納入模型訓練。</p>
+<h4><strong>6.1 兩種技術的學習方式不同</strong></h4>
+<p><strong>JEPA：學習世界如何變化</strong></p>
+<p>觀察物理世界</p>
+<p>學習潛在狀態表示</p>
+<p>預測動作造成的環境變化</p>
+<p>根據目標產生動作</p>
+<p><strong>LLM / VLA：理解指令並產生動作</strong></p>
+<p>語言指令與視覺影像</p>
+<p>語意理解與任務推理</p>
+<p>視覺語言動作對應</p>
+<p>輸出機器人動作指令</p>
+<p>JEPA 的重點是物理世界的狀態及變化。</p>
+<p>LLM/VLA 的重點是語意、知識、指令與動作之間的對應。</p>
+<p>兩者的差異可以用一個簡單例子說明。</p>
+<p>假設人類告訴機器人：</p>
+<p>「請把桌上的紅色積木拿起來，放到藍色盒子裡，然後把盒蓋關上。」</p>
+<p>LLM/VLA 比較擅長：</p>
+<ol>
+<li>理解紅色積木。</li>
+<li>理解藍色盒子。</li>
+<li>理解拿起來、放進去、關上等語意。</li>
+<li>將複合指令拆成多個步驟。</li>
+<li>根據過去學習的知識選擇合理的任務順序。</li>
+</ol>
+<p>JEPA 則比較適合處理：</p>
+<ol>
+<li>積木目前的位置。</li>
+<li>機械手臂如何接近積木。</li>
+<li>抓取後積木會如何移動。</li>
+<li>放入盒子時是否碰到盒緣。</li>
+<li>如何調整抓取角度。</li>
+<li>盒蓋在目前位置下應該如何移動。</li>
+</ol>
+<p>簡單來說：</p>
+<p><strong>LLM 比較擅長決定要做什麼，JEPA 比較適合建立如何在物理世界中做到的模型。</strong></p>
+<p>這並不是說 JEPA 完全不能處理任務語意，也不是說 LLM 不會進行空間推理，而是兩者的主要訓練目標不同。</p>
+<h4><strong>6.2 技術架構比較</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>技術項目</th>
+<th>JEPA / INTACT</th>
+<th>LLM / VLA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心學習目標</td>
+<td>潛在世界狀態預測</td>
+<td>語言、視覺與動作對應</td>
+</tr>
+<tr>
+<td>主要資料</td>
+<td>影像、影片、動作軌跡</td>
+<td>網路資料、圖文、機器人軌跡</td>
+</tr>
+<tr>
+<td>空間理解</td>
+<td>潛在狀態及變化</td>
+<td>視覺語意及空間特徵</td>
+</tr>
+<tr>
+<td>物理預測</td>
+<td>核心研究方向</td>
+<td>取決於模型訓練及外部世界模型</td>
+</tr>
+<tr>
+<td>自然語言指令</td>
+<td>通常需要額外語言模組</td>
+<td>原生優勢</td>
+</tr>
+<tr>
+<td>多步驟任務規劃</td>
+<td>透過目標狀態及動作模型</td>
+<td>透過語意推理及動作生成</td>
+</tr>
+<tr>
+<td>精細接觸控制</td>
+<td>適合結合動作監督學習</td>
+<td>需要足夠的操作資料與控制設計</td>
+</tr>
+<tr>
+<td>模型大小</td>
+<td>可設計成小型專用模型</td>
+<td>通常較大，但也有小型 VLA</td>
+</tr>
+<tr>
+<td>推理延遲</td>
+<td>可做到毫秒級專用控制</td>
+<td>取決於模型規模、量化及執行方式</td>
+</tr>
+<tr>
+<td>新任務語意泛化</td>
+<td>通常需要新的目標表示或訓練</td>
+<td>通常具有較強語意泛化能力</td>
+</tr>
+<tr>
+<td>計算資源</td>
+<td>可較低</td>
+<td>大型基礎模型通常需求較高</td>
+</tr>
+</tbody>
+</table>
+<p>必須注意，這裡的 JEPA 比較以 INTACT 這種具有直接動作輸出能力的架構為主，而不是所有 JEPA 模型都能直接控制機器人。</p>
+<p>同樣地，VLA 也可以透過動作分塊、低階控制器及閉環觀察，實現毫秒至數十毫秒等級的控制流程，不能單純以「LLM 一定很慢」來判斷。</p>
+<h4><strong>七、具體比較：LLM/VLA 已經完成了哪些機器人突破？</strong></h4>
+<p>為了避免只做理論比較，我們可以觀察兩個具有代表性的研究。</p>
+<h4><strong>7.1 Google RT-2：讓網路知識進入機器人控制</strong></h4>
+<p><a href="https://proceedings.mlr.press/v229/zitkovich23a?utm_source=chatgpt.com">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a> 是 Google DeepMind 發展的 VLA 技術。</p>
+<p>其核心想法，是將機器人的動作轉換成模型能夠預測的 Token，讓視覺語言模型不只回答問題，也能輸出機器人動作。</p>
+<p>例如，模型接收到：</p>
+<p>「把最小的物品拿起來。」</p>
+<p>它不只是理解「最小」這個字，而是必須：</p>
+<ol>
+<li>從影像中辨識不同物品。</li>
+<li>比較物品的大小。</li>
+<li>找出最小的物品。</li>
+<li>將語意判斷轉換成機器人動作。</li>
+<li>執行抓取。</li>
+</ol>
+<p>RT-2 的一個重大創新，就是把網路世界中學到的語意與知識，轉移到機器人操作。</p>
+<p>其研究報告使用約 6,000 次評估試驗，展示對陌生物品、未曾出現過的語言指令及簡單語意推理的泛化能力。</p>
+<p>這是 INTACT-Zero 目前展示中還沒有充分證明的能力。</p>
+<p>例如，INTACT-Zero 能完成指定的魔術方塊轉面，不代表它就能理解人類突然要求：</p>
+<p>「把魔術方塊上面黃色的那一面轉到右邊。」</p>
+<p>這種語意理解與任務規劃，仍然是 LLM/VLA 的優勢。</p>
+<h4><strong>7.2 OpenVLA：讓大型模型變得可開源及可微調</strong></h4>
+<p><a href="https://proceedings.mlr.press/v270/kim25c.html?utm_source=chatgpt.com">OpenVLA 論文</a> 是另一個值得比較的研究。</p>
+<p>它採用：</p>
+<ul>
+<li>Llama 2 7B 作為語言模型骨幹。</li>
+<li>SigLIP 與 DINOv2 視覺特徵。</li>
+<li>機器人動作 Token 化。</li>
+<li>約 970,000 條真實機器人操作軌跡進行訓練。</li>
+</ul>
+<p>其優勢是能夠利用大規模多任務資料，學習不同機器人、不同物品及不同操作指令之間的共通關係。</p>
+<p>研究者公布的結果指出，OpenVLA 在 29 項任務及多種機器人平台的比較中，成功率比 55B 的 RT-2-X 高出 16.5 個百分點。</p>
+<p>另外，OpenVLA 還提供模型權重、訓練程式及微調工具。</p>
+<p>這代表它具有較完整的研究與開發生態系統。</p>
+<p>但是，OpenVLA 的訓練資料量與 INTACT-Zero 完全不同：</p>
+<ul>
+<li>OpenVLA：大量真實世界機器人軌跡。</li>
+<li>INTACT-Zero：每項任務約 500～1,000 條仿真軌跡。</li>
+</ul>
+<p>兩者追求的是不同的技術目標。</p>
+<p>前者希望透過大量、多樣化的真實資料建立通用機器人操作能力；後者希望透過物理世界模型及仿真資料，降低真實資料的需求與部署成本。</p>
+<h4><strong>八、JEPA 與 LLM 的實際優劣：以五種機器人工作比較</strong></h4>
+<p>這裡不應該只比較模型大小，而應該比較實際工作需求。</p>
+<p><strong>情境一：拿起陌生物品</strong></p>
+<ul>
+<li>JEPA：如果沒有學過這類物體的外觀及物理特性，可能需要額外適應。</li>
+<li>LLM/VLA：可以利用大量視覺語意知識辨識新物體，較容易理解「拿起紅色的杯子」。</li>
+</ul>
+<p>LLM/VLA 較有優勢</p>
+<p><strong>情境二：將筆精確插入杯子</strong></p>
+<ul>
+<li>JEPA：可以利用狀態變化及動作關係學習接觸、位置與插入控制。</li>
+<li>LLM/VLA：也能完成，但需要足夠的精細操作資料及低階控制能力。</li>
+</ul>
+<p>JEPA / 專用控制策略較有優勢</p>
+<p><strong>情境三：遇到陌生環境中的複合任務</strong></p>
+<ul>
+<li>JEPA：需要取得適當的目標狀態及可執行的技能。</li>
+<li>LLM/VLA：較擅長理解複合指令、拆解步驟及選擇工具。</li>
+</ul>
+<p>LLM/VLA 較有優勢</p>
+<p><strong>情境四：受到外力干擾後繼續操作</strong></p>
+<ul>
+<li>JEPA：透過重新觀察及預測物理狀態變化，可以持續調整動作。</li>
+<li>LLM/VLA：也可以重新觀察及重新規劃，但低階接觸控制仍需依賴適當的策略模型。</li>
+</ul>
+<p>JEPA 有明顯研究潛力</p>
+<p><strong>情境五：操作新工具及完成從未見過的任務</strong></p>
+<ul>
+<li>JEPA：必須掌握新工具與環境的物理關係，通常需要額外學習或適應。</li>
+<li>LLM/VLA：可以利用既有語意知識推理工具用途，並規劃可能的操作步驟。</li>
+</ul>
+<p>LLM/VLA 較有優勢</p>
+<p>由這五種情境可以看出，兩者並沒有絕對的勝負。</p>
+<p>如果工作是：</p>
+<ul>
+<li>物體定位。</li>
+<li>精密抓取。</li>
+<li>接觸式操作。</li>
+<li>插入及對位。</li>
+<li>連續動作修正。</li>
+</ul>
+<p>JEPA 類型的專用世界模型可能更有效率。</p>
+<p>如果工作是：</p>
+<ul>
+<li>理解自然語言。</li>
+<li>辨識陌生物品。</li>
+<li>複合任務拆解。</li>
+<li>使用不同工具。</li>
+<li>在未知環境中規劃。</li>
+</ul>
+<p>LLM/VLA 通常具有較大的優勢。</p>
+<p>真正有價值的發展方向，是將兩者結合。</p>
+<h4><strong>九、真正值得期待的發展：JEPA + LLM 混合式機器人架構</strong></h4>
+<p>我認為，INTACT-Zero 最值得關注的意義，不是未來所有機器人都要放棄 LLM 改用 JEPA，而是它提供了一條可能大幅降低機器人操作成本的技術路線。</p>
+<p>未來的機器人系統，很可能會採用分層架構。</p>
+<h4><strong>9.1 三層式智慧機器人架構</strong></h4>
+<h4><strong>未來 JEPA + LLM Robotics 架構</strong></h4>
+<p><strong>第一層：LLM 語意與任務規劃</strong></p>
+<p>高階智慧</p>
+<p>理解人類指令、辨識任務、拆解步驟、選擇工具及規劃工作順序。</p>
+<p>例如：將紅色積木放入藍色盒子，再關上盒蓋。</p>
+<p><strong>第二層：JEPA 世界模型</strong></p>
+<p>物理智慧</p>
+<p>建立環境潛在表示、預測動作後果、估計目標狀態及產生適當的操作計畫。</p>
+<p>例如：預測積木移動後的位置，以及抓取和放置時可能遇到的接觸問題。</p>
+<p><strong>第三層：低階即時控制</strong></p>
+<p>執行控制</p>
+<p>控制機械手臂關節、馬達、夾爪、速度、位置、力量及安全限制。</p>
+<p>例如：控制機械手臂以適當速度抓起積木，避免碰撞及滑落。</p>
+<p><strong>真實世界感測 → 狀態更新 → 重新規劃</strong></p>
+<p>形成持續運作的閉環控制系統</p>
+<p>這種架構有幾個優點。</p>
+<p><strong>第一，LLM 不必負責每一個馬達動作。</strong></p>
+<p>LLM 只需要理解任務並提供目標，避免大型模型不斷處理低階控制資訊。</p>
+<p><strong>第二，JEPA 不必負責所有語言理解。</strong></p>
+<p>JEPA 可以專注在物理狀態、動作與環境變化，而不必承擔所有人類語言知識。</p>
+<p><strong>第三，低階控制器可以獨立確保安全。</strong></p>
+<p>即使上層 AI 產生不合理動作，低階控制系統仍可限制關節速度、操作範圍、力量及碰撞風險。</p>
+<p><strong>第四，系統可以因應不同任務更換模組。</strong></p>
+<p>例如：</p>
+<ul>
+<li>家庭整理：使用 LLM 理解物品與整理指令。</li>
+<li>精密插入：使用 JEPA 或專用操作策略。</li>
+<li>移動導航：使用視覺導航及空間世界模型。</li>
+<li>人形機器人行走：使用專用運動控制模型。</li>
+<li>工廠裝配：使用專用精密控制及安全系統。</li>
+</ul>
+<p>這樣才能讓機器人具備通用智慧，同時維持足夠高的執行效率。</p>
+<h4><strong>9.2 更進一步：讓 LLM 與 JEPA 共享世界模型</strong></h4>
+<p>未來還可能出現比三層架構更進一步的設計。</p>
+<p>例如，LLM 不再只是向 JEPA 發送一個文字目標，而是可以直接查詢世界模型中的狀態。</p>
+<p>假設人類說：</p>
+<p>「把桌上的玻璃杯移到架子上，但不要碰到旁邊的花瓶。」</p>
+<p>LLM 可以將指令轉換成：</p>
+<ul>
+<li>目標物體：玻璃杯。</li>
+<li>目標位置：架子。</li>
+<li>避障物體：花瓶。</li>
+<li>安全條件：不可碰撞。</li>
+</ul>
+<p>JEPA 接著建立目前環境及預期操作結果的潛在表示，預測不同動作可能造成的變化。</p>
+<p>當模型發現直接移動會碰到花瓶，就能產生另一條可行的操作路徑。</p>
+<p>這時候，兩種模型並不是各自獨立運作，而是共享一套關於物理世界的狀態資訊。</p>
+<p>這種架構才真正接近具備物理理解能力的通用機器人。</p>
+<h4><strong>十、未來 JEPA Robotics 的五個重大發展方向</strong></h4>
+<h4><strong>10.1 從單一任務模型進化到通用操作模型</strong></h4>
+<p>INTACT-Zero 目前每項任務仍需要準備專門的仿真軌跡。</p>
+<p>這代表它雖然能在少量仿真資料下學會操作，但距離真正的通用機器人仍有差距。</p>
+<p>未來應該讓同一個 JEPA 模型學習：</p>
+<ul>
+<li>抓取。</li>
+<li>推動。</li>
+<li>拉動。</li>
+<li>旋轉。</li>
+<li>插入。</li>
+<li>堆疊。</li>
+<li>開門。</li>
+<li>使用工具。</li>
+</ul>
+<p>如果能將這些技能轉換成共同的潛在動作表示，就有可能讓機器人將一項任務學到的物理知識，轉移到另一項任務。</p>
+<p>這也是 INTACT 的意圖表示及共享 Encoder 研究值得繼續發展的原因。</p>
+<h4><strong>10.2 從視覺世界模型進化到多感測器世界模型</strong></h4>
+<p>目前的視覺 JEPA 可以從影像及影片學習物體的空間與時間關係。</p>
+<p>但真正的機器人還需要：</p>
+<table>
+<thead>
+<tr>
+<th>感測器</th>
+<th>可以提供的資訊</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RGB Camera</td>
+<td>物體外觀及位置</td>
+</tr>
+<tr>
+<td>Depth Camera</td>
+<td>三維距離及形狀</td>
+</tr>
+<tr>
+<td>Force/Torque Sensor</td>
+<td>接觸力及扭矩</td>
+</tr>
+<tr>
+<td>Tactile Sensor</td>
+<td>觸覺及滑動狀態</td>
+</tr>
+<tr>
+<td>Joint Encoder</td>
+<td>關節位置與速度</td>
+</tr>
+<tr>
+<td>IMU</td>
+<td>加速度及姿態變化</td>
+</tr>
+</tbody>
+</table>
+<p>例如，機器人抓取一個玻璃杯。</p>
+<p>單靠攝影機，它可能無法精確判斷杯子是否已經滑動。</p>
+<p>但如果結合觸覺與力量感測器，就能更有效地判斷：</p>
+<ul>
+<li>是否真正抓住杯子。</li>
+<li>是否需要增加夾持力。</li>
+<li>是否已經發生滑動。</li>
+<li>是否可能壓壞物體。</li>
+</ul>
+<p>未來的 JEPA 不應只理解影像，而應該學習視覺、觸覺、力量與動作之間的共同關係。</p>
+<h4><strong>10.3 從短期預測進化到長期物理規劃</strong></h4>
+<p>機器人真正困難的工作通常不是一個簡單動作，而是多個動作連續組合。</p>
+<p>例如：</p>
+<ol>
+<li>打開抽屜。</li>
+<li>找到螺絲起子。</li>
+<li>拿起螺絲起子。</li>
+<li>移動到桌子旁。</li>
+<li>對準螺絲。</li>
+<li>旋轉螺絲起子。</li>
+<li>完成鎖固。</li>
+</ol>
+<p>每一個階段的結果，都會影響下一個階段。</p>
+<p>因此，未來 JEPA 需要具備：</p>
+<ul>
+<li>長時間狀態記憶。</li>
+<li>多階段目標規劃。</li>
+<li>中途錯誤修正。</li>
+<li>不同技能之間的銜接。</li>
+<li>預測較長時間後的環境變化。</li>
+</ul>
+<p>這也是為什麼單純將預測延伸到更長時間，並不一定能解決所有問題，還需要階層式規劃及可恢復的技能設計。</p>
+<h4><strong>10.4 從 Sim-to-Real 進化到 Real-to-Sim-to-Real</strong></h4>
+<p>未來可以將真實機器人取得的感測資料，用來自動建立模擬環境。</p>
+<p>其流程為：</p>
+<p><strong>Real World</strong></p>
+<p>真實機器人觀察物理環境</p>
+<p><strong>Real-to-Sim</strong></p>
+<p>利用真實資料建立或校正數位孿生模型</p>
+<p><strong>Simulation Training</strong></p>
+<p>大量產生操作軌跡、錯誤情境及物理變化</p>
+<p><strong>JEPA Policy Learning</strong></p>
+<p>學習物理狀態與動作關係</p>
+<p><strong>Sim-to-Real Deployment</strong></p>
+<p>將策略部署到實際機器人</p>
+<p><strong>持續收集新資料，改善下一輪模擬模型</strong></p>
+<p>這會使機器人的訓練從一次性工作，轉變為持續改善的循環。</p>
+<h4><strong>10.5 從單一機器人進化到多機器人共享知識</strong></h4>
+<p>如果不同機器人都能使用共同的世界模型，就有機會共享物理操作經驗。</p>
+<p>例如：</p>
+<ul>
+<li>Piper 雙臂機器人學會轉動魔術方塊。</li>
+<li>Luna 機器人學會精密插入。</li>
+<li>人形機器人學會拿取物品。</li>
+<li>工業機械手臂學會精密裝配。</li>
+</ul>
+<p>如果它們能把操作經驗轉換成相容的狀態與動作表示，就能逐步形成跨機器人技能轉移系統。</p>
+<p>不過，這需要處理不同機器人的自由度、機械結構、末端執行器及動作空間差異，不能只靠共享視覺 Encoder 就自然完成。</p>
+<h4><strong>十一、與 Meta V-JEPA 2 比較：INTACT-Zero 的研究定位</strong></h4>
+<p>還有一個重要的比較對象，就是 Meta 在 2025 年 6 月發表的 V-JEPA 2。</p>
+<p><a href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/?utm_source=chatgpt.com">Meta 官方 V-JEPA 2 技術介紹</a> 指出，這個模型具有約 12 億個參數，先利用超過 100 萬小時的網路影片進行自監督學習，再透過少量機器人資料進行動作條件化訓練。</p>
+<p>其機器人實驗使用 DROID 資料集中的約 62 小時機器人資料，展示在不同實驗室環境下執行抓取及放置任務。</p>
+<p>其研究結果包括在新環境及陌生物體上進行零樣本機器人規劃。</p>
+<p>這與 INTACT-Zero 有很有趣的差別。</p>
+<table>
+<thead>
+<tr>
+<th>比較</th>
+<th>Meta V-JEPA 2</th>
+<th>INTACT-Zero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要方向</td>
+<td>大規模通用世界模型</td>
+<td>小型實用機器人策略</td>
+</tr>
+<tr>
+<td>模型規模</td>
+<td>約 1.2B</td>
+<td>約 18M</td>
+</tr>
+<tr>
+<td>主要預訓練</td>
+<td>大規模網路影片</td>
+<td>專案宣稱以仿真軌跡訓練策略</td>
+</tr>
+<tr>
+<td>機器人資料</td>
+<td>約 62 小時</td>
+<td>宣稱每項任務 500～1,000 條仿真軌跡</td>
+</tr>
+<tr>
+<td>控制方式</td>
+<td>世界模型預測與規劃</td>
+<td>小型策略直接控制</td>
+</tr>
+<tr>
+<td>主要優勢</td>
+<td>通用視覺理解及物理預測</td>
+<td>模型精簡、低延遲及仿真轉移</td>
+</tr>
+<tr>
+<td>主要挑戰</td>
+<td>規劃成本及實際部署效率</td>
+<td>任務泛化與仿真落差</td>
+</tr>
+</tbody>
+</table>
+<p>這裡尤其值得注意：</p>
+<p>V-JEPA 2 的 62 小時是真實機器人資料，INTACT-Zero 宣稱不使用真實操作資料進行策略訓練。</p>
+<p>所以兩者不能單純用訓練資料數量比較。</p>
+<p>另外，Meta 的 V-JEPA 2 使用候選動作規劃與模型預測，並非 INTACT 那種直接由意圖產生動作的相同控制架構。</p>
+<p>兩者的研究方向其實可以互補：</p>
+<ul>
+<li>V-JEPA 2 著重建立大規模、通用的物理世界理解。</li>
+<li>INTACT 著重將世界模型中的狀態變化轉換為直接動作控制。</li>
+<li>INTACT-Zero 則展示小型策略在純仿真到實體機器人的應用可能性。</li>
+</ul>
+<p>如果未來能將大型 V-JEPA 2 的知識蒸餾到小型 INTACT 類型模型，再配合高效率的動作生成，就可能形成兼具通用性與即時性的機器人架構。</p>
+<h4><strong>十二、最終評論：INTACT-Zero 是否代表機器人 AI 的技術轉折？</strong></h4>
+<p>我認為，這項研究有相當重要的價值，但必須將它的創新與目前尚未證明的能力區分開來。</p>
+<h4><strong>12.1 已經展現的突破</strong></h4>
+<p>我認為有四項成果值得肯定。</p>
+<p><strong>第一，小模型也能完成複雜的接觸式操作。</strong></p>
+<p>18M 參數的策略模型，在特定實體機器人與受控任務環境中，已經展示出相當有意義的操作能力。</p>
+<p>這提醒我們，機器人不一定需要把所有智慧都放在數十億甚至數百億參數的大型模型中。</p>
+<p>大型模型負責通用知識，小型模型負責精密控制，可能是更有效率的系統設計。</p>
+<p><strong>第二，仿真訓練的實際價值正在提升。</strong></p>
+<p>機器人研究過去最大的成本之一，就是取得真實世界的操作資料。</p>
+<p>真實機器人每次失敗，都可能造成物品損壞、設備耗損或人力成本。</p>
+<p>如果能在模擬器中產生大量軌跡，再將模型直接轉移到實體機器人，就能大幅降低訓練成本。</p>
+<p><strong>第三，Intent-to-Action 是值得重視的控制研究方向。</strong></p>
+<p>傳統世界模型著重預測動作的後果，而 INTACT 試圖讓模型直接學習從目標意圖產生動作。</p>
+<p>這有機會降低傳統搜尋式規劃的運算負擔。</p>
+<p><strong>第四，重新抓取及錯誤修正比單純展示成功更有價值。</strong></p>
+<p>真正的機器人不可能永遠處在完美環境。</p>
+<p>能否察覺偏差並恢復操作，比能否在完全沒有干擾的情況下完成一個動作更重要。</p>
+<h4><strong>12.2 尚未證明的突破</strong></h4>
+<p>另一方面，目前不能據此認為：</p>
+<ul>
+<li>JEPA 已經解決所有機器人物理理解問題。</li>
+<li>18M 模型可以取代所有大型 VLA。</li>
+<li>每項任務 500～1,000 條軌跡就足以訓練通用機器人。</li>
+<li>所有不同品牌的機器人都能直接使用同一個模型。</li>
+<li>機器人已經能理解任何自然語言指令。</li>
+<li>目前展示的成功率已經能代表工業生產環境的可靠性。</li>
+</ul>
+<p>特別是陌生物體、複雜背景、動態環境、多種感測器及長時間任務，仍然需要更完整的驗證。</p>
+<h4><strong>12.3 我認為下一個真正的技術突破會是什麼？</strong></h4>
+<p>我認為，未來最值得觀察的，不是模型從 18M 擴大到 180M 或 1.8B，而是以下三個能力能否同時實現：</p>
+<ol>
+<li><strong>通用理解：</strong> 能夠理解人類交代的陌生任務。</li>
+<li><strong>物理預測：</strong> 能夠預測不同動作在真實世界可能造成的結果。</li>
+<li><strong>低成本學習：</strong> 能夠利用少量資料，在不同機器人及不同環境中快速適應。</li>
+</ol>
+<p>如果這三項能力能夠結合，機器人將不再需要針對每一項工作重新開發一套完整控制程式。</p>
+<p>它可能只需要理解新的任務目標，建立適當的物理操作策略，便能完成以前必須由工程師逐步編寫的工作。</p>
+<p>這才是真正具有產業影響力的通用機器人技術。</p>
+<h4><strong>十三、總結比較與我的技術判斷</strong></h4>
+<h4><strong>JEPA、LLM/VLA 與混合式架構</strong></h4>
+<table>
+<thead>
+<tr>
+<th>評估項目</th>
+<th>JEPA</th>
+<th>LLM/VLA</th>
+<th>混合式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>語言理解</td>
+<td>需整合</td>
+<td>強</td>
+<td>強</td>
+</tr>
+<tr>
+<td>物理狀態預測</td>
+<td>核心優勢</td>
+<td>視架構而定</td>
+<td>強</td>
+</tr>
+<tr>
+<td>精密操作</td>
+<td>有潛力</td>
+<td>需要專門訓練</td>
+<td>有潛力</td>
+</tr>
+<tr>
+<td>陌生任務理解</td>
+<td>較受限制</td>
+<td>較強</td>
+<td>強</td>
+</tr>
+<tr>
+<td>即時控制效率</td>
+<td>可很高</td>
+<td>視模型而定</td>
+<td>可分層最佳化</td>
+</tr>
+<tr>
+<td>小型化部署</td>
+<td>有優勢</td>
+<td>可透過蒸餾</td>
+<td>可透過分工</td>
+</tr>
+<tr>
+<td>長期發展方向</td>
+<td>物理世界模型</td>
+<td>通用任務智慧</td>
+<td>通用具身智慧</td>
+</tr>
+</tbody>
+</table>
+<p>我的判斷可以歸納為三點。</p>
+<p><strong>第一，LLM 不會因為 JEPA 的出現而失去機器人領域的重要性。</strong></p>
+<p>LLM 解決的是人類如何告訴機器人要做什麼，以及機器人如何理解複雜任務。</p>
+<p>這種能力很難單靠一個專用物理模型取代。</p>
+<p><strong>第二，JEPA 可能成為機器人低階操作智慧的重要技術基礎。</strong></p>
+<p>尤其在接觸式操作、動作後果預測、重新抓取及即時控制方面，JEPA 類型的世界模型具有值得深入發展的優勢。</p>
+<p>INTACT 的 Intent-to-Action 設計，則進一步處理了從世界理解到動作產生之間的落差。</p>
+<p><strong>第三，未來最有競爭力的機器人，不一定是使用最大模型的機器人，而是能夠有效整合不同智慧模組的機器人。</strong></p>
+<p>我認為：</p>
+<ul>
+<li>LLM 是機器人的語言與任務規劃中心。</li>
+<li>JEPA 是機器人的物理世界理解與預測中心。</li>
+<li>VLA 是視覺、語意與動作的整合介面。</li>
+<li>即時控制器是機器人的運動執行中心。</li>
+</ul>
+<p>這些技術未必需要由單一模型完成。</p>
+<p>從這個角度來看，INTACT-Zero 真正重要的意義，是它讓我們看到：<strong>通用人工智慧不一定必須依靠一個極其龐大的神經網路，才能在真實物理世界完成有意義的工作。</strong></p>
+<p>小型、專業化、能夠理解物理狀態並快速產生動作的模型，可能在未來機器人產業中扮演極為重要的角色。</p>
+<h4><strong>十四、延伸閱讀與原始研究資料</strong></h4>
+<p>以下是理解這項技術最值得閱讀的資料，依照重要性排列。</p>
+<p><a href="https://images.openai.com/static-rsc-4/-7x99e_9gua2GRHbsUioxTsvgefQzsxaczoJ0y3J-x-5b8pZYJHFlwZVu8ytytLZH--D0Htl1mMTb56Zj9TwZgWxRV5KiipaAbk9p5WHNOwv2Lgm7qxfP1Kwv-6qTNVzqvq5e_giVWiRitWX7_8GbwfXcW48c6b9cyyTIyGQ4yA?purpose=inline">RoboParty (@RoboParty_DEV) on X</a></p>
+<p><strong>1. <a href="https://roboparty.github.io/INTACT-Zero/?utm_source=chatgpt.com">INTACT-Zero 官方展示</a></strong></p>
+<p>直接檢視四項真機任務、連續多任務影片及錯誤修正展示。</p>
+<p><a href="https://images.openai.com/static-rsc-4/D-xxzmAqGupduDQ0tpHspBbU0Q153yI8fTN6YwaEm4S6SoQEt3c8HBW91QX8j0koeweUU8eNnMoU5Nz7o83eR1C74v4uD3fX-d5om8tjQBVwIFqpaGTw_x4KrBE0vbBAho2VhaPGNMuSIgCPpqfAwCBWbZlIq4vsnMQaOrFrLnc?purpose=inline">從ChatGPT到Optimus都中槍？楊立昆為什麼說現在的AI路線根本錯了？世界模型JEPA才是未來？</a></p>
+<p><strong>2. <a href="https://arxiv.org/abs/2607.26056?utm_source=chatgpt.com">INTACT：Isomorphic Intent-to-Action Learning for Search-Free World Models</a></strong></p>
+<p>了解 Local Intent、Goal Intent、Actor 與無搜尋控制方法。</p>
+<p><a href="https://images.openai.com/static-rsc-4/8ZdesfVCccMPAQfynrzCrIfT4ygVxZ2NvNcs85dtxpFfeBVSZw7y1OFiLEXQQLpoco0s1d-dQ5RYmXlQGWfxD6Y4U6-dlj6AgwtMl6J-AEoyfn5TRPZcBOxpuAWkCdN9SDIDjSqhuNUPB2X6O7R2KLwjPNBQCwJJWUo7suVqDhc?purpose=inline">The Sequence #668: Inside V-JEPA 2: Meta AI's Breakthrough in Self-Supervised Visual World Modeling</a></p>
+<p><strong>3. <a href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/?utm_source=chatgpt.com">Meta V-JEPA 2 官方研究</a></strong></p>
+<p>了解大型自監督世界模型如何學習物理世界及機器人規劃。</p>
+<p><a href="https://images.openai.com/static-rsc-4/NQa7JjPpa-dbfcvkdPXsJRDyJ3x4xJLlvP3iaw9qFG_GyBYDyskzICpRce_FfegvihHdga4op0ByW8-RTRXV2KTyVrhgkrmyD1fDdgn-o-oBCIdsnaENPQQ3o0Ewp2Q1PrNwj3rtgPgW5C3Cizyno-UGeBVmp1r4uPnFE7_HXz4?purpose=inline">Googleが学習していない環境でも「○○を動かして」などの複雑な指示を実行できるロボットAI「RT-2」を発表 - GIGAZINE</a></p>
+<p><strong>4. <a href="https://proceedings.mlr.press/v229/zitkovich23a?utm_source=chatgpt.com">Google RT-2 研究論文</a></strong></p>
+<p>了解 LLM/VLA 如何把網路語意知識轉換成機器人動作。</p>
+<p><a href="https://images.openai.com/static-rsc-4/D5q1faPAO5IiN2GYr2MGSO6wT1FRIn34NXC4bU64daHXx-DEVzcje2aa9ghYorrorJyhuPA2gx2eIHGqmRXlgz0oMUA6T6T25zA3ULvo6J2CKTbwSRde47f0dgwwOy_hrPGG8dCUsIbiFenRSpictqsR9SZUTUuTW1kSGVZNNfs?purpose=inline">Tanishq Mathew Abraham, Ph.D. (@iScienceLuvr) on X</a></p>
+<p><strong>5. <a href="https://proceedings.mlr.press/v270/kim25c.html?utm_source=chatgpt.com">OpenVLA 研究論文</a></strong></p>
+<p>了解大型開源 VLA 的訓練資料、模型結構及跨機器人操作能力。</p>
+<p><a href="https://images.openai.com/static-rsc-4/eJFkztfV12UaDhPvTHPGMqS_qNsx0vOb7bAs25-duBDzErsT6YcazBWUJgzf3TOGUQ-nXPqvgisSc-HQlzyEnA3RBnX8aX15kqJqW73FR6rlOkw5lJ4DMjx5syH52r7c9ZYmGBxhCk1-1dkGe4_vgQyJJ6zkfkO6y5-7eTdRJkk?purpose=inline">Enforcing Directional Reference Constraints in 7NF Type-First Modeling | Yuzo Ishida posted on the topic | LinkedIn</a></p>
+<p><strong>6. <a href="https://github.com/zju3dv/INTACT-JEPA?utm_source=chatgpt.com">INTACT-JEPA GitHub 原始碼</a></strong></p>
+<p>進一步研究訓練程式、模型設定及評估方式。</p>
+<p><strong>最後一個值得深入研究的問題：</strong></p>
+<p>如果將 INTACT-Zero 的約 18M 小型 JEPA 操作模型，與 OpenVLA 或其他大型 LLM/VLA 結合，再讓大型模型負責任務理解、小型 JEPA 負責物理世界預測及精密動作控制，是否有可能建立一套只需要少量仿真資料，就能適應不同機器人平台的通用機器人系統？</p>
+<p>我認為，這會是接下來幾年 Robotics AI 非常值得投入的研究方向。</p>
+<h1 id="h000030">Tonies</h1>
 
 
 <p>Tonies 玩具套件的的核心運作原理是「<strong>磁鐵負責物理固定，內建的 NFC 晶片負責無線辨識並觸發音訊播放</strong>」。</p>
@@ -1495,6 +2796,9 @@ void loop() {
 <p>3D 列印內部結構，外部再以木材裝飾</p>
 <p>建議採用第三種開發方式：先讓 RFID、音訊與磁性玩偶穩定運作，再將系統改寫成 Rust。如此可以避免一開始就同時面對 RFID 驅動、音訊驅動及硬體相容性三種問題。</p>
 <h2 id="h000010">NFC</h2>
+
+
+
 
 
 
@@ -2962,9 +4266,15 @@ WHERE uid = '04A39172BC5D80';
 
 
 
+
+
+
 <p>議題:</p>
 <p style="padding-left: 30px;">如何使用近端 AI 代理整理 CMS 資料? 給定特定類別與主題，由 AI 代理自行尋找資料，整理納入 CMS 系統且自動提交推送到 Github 後回報結果。</p>
 <h2 id="h000011">Openworker</h2>
+
+
+
 
 
 
@@ -3808,6 +5118,9 @@ Windows 電腦上的檔案。
 </ul>
 <p>實際能跑的模型大小及速度可能差很多。</p>
 <h2 id="h000012">Kozuchi</h2>
+
+
+
 
 
 
@@ -4666,6 +5979,9 @@ window.MathJax = {
 
 
 
+
+
+
 <p>利用電腦播放 mp3 音樂，可以透過 <a href="https://vb-audio.com/Voicemeeter/banana.htm">Voicemeeter Banana</a> 軟體，將音訊同時送到兩個藍芽喇叭。</p>
 <p><a href="https://vb-audio.com/Voicemeeter/banana.htm">Voicemeeter Banana</a> 安裝後，C:\Program Files (x86)\VB\Voicemeeter\voicemeeter_x64.exe 為 standard 版，而 C:\Program Files (x86)\VB\Voicemeeter\voicemeeterpro_x64.exe 則為 pro 版。</p>
 <p>以 voicemeeterpro_x64.exe 為例，最右上方的 Hardware Out 可透過 A1、A2 與 A3 選擇後，分別對應到電腦已經連線的實體 Speaker、藍芽喇叭、藍芽耳機或實體耳機，上方 Hardware Out 左邊的 Virtual Input 則可透過電腦的設定 - 音訊 - 輸出 選擇 Voicemeeter Input。之後所有電腦的音訊輸出都會經過 Voicemeeter Input 進行轉訊，然後再由 Voicemeeter 設定的 A1、A2 與 A3 同時播放。</p>
@@ -4678,6 +5994,9 @@ window.MathJax = {
 <p><img src="/images/cd_to_flac.png" alt="" width="300" height="376"><br></p>
 <p><br></p>
 <h2 id="h000014">flac_mp3_player</h2>
+
+
+
 
 
 
@@ -6254,8 +7573,14 @@ playback_started: Option&lt;Instant&gt;,
 
 
 
+
+
+
 <p><a href="https://github.com/cycuorg/cd2flac">https://github.com/cycuorg/cd2flac</a> </p>
 <h2 id="h000016">txt2mp3</h2>
+
+
+
 
 
 
@@ -6272,6 +7597,9 @@ playback_started: Option&lt;Instant&gt;,
 <p><a href="/downloads/rust_tts_studio.7z">rust_tts_studio.7z</a></p>
 <p>上傳帶有文字內容的 pdf、txt 檔案，透過網際 Google 語音轉換系統轉為 mp3。</p>
 <h2 id="h000017">藍芽喇叭</h2>
+
+
+
 
 
 
@@ -6694,7 +8022,13 @@ playback_started: Option&lt;Instant&gt;,
 
 
 
+
+
+
 <h2 id="h000025">二手煙害</h2>
+
+
+
 
 
 
@@ -7310,6 +8644,9 @@ window.MathJax = {
 
 
 
+
+
+
 <p><img src="/images/山綿羊自動澆水器.png" alt="" width="300" height="297"><br></p>
 <p>鍊式水栓用四分牙接頭 (適合無螺牙水龍頭)</p>
 <p><img src="/images/鍊式水栓用四分牙接頭.png" alt="" width="300" height="252"></p>
@@ -7331,7 +8668,13 @@ window.MathJax = {
 
 
 
+
+
+
 <h2 id="h000026">無鉛汽油</h2>
+
+
+
 
 
 
@@ -7817,6 +9160,9 @@ window.MathJax = {
 <p>帕特森以數十年的研究與抗爭，讓這個錯誤逐漸獲得修正。</p>
 <p>他的故事值得人類永遠記住。</p>
 <h2 id="h000021">無稀土馬達</h2>
+
+
+
 <h4><strong>無稀土馬達的研發與製造：從磁性材料革命、馬達結構創新，到全球專利競爭與產業發展</strong></h4>
 <h4><strong>一、為什麼全球開始積極研發無稀土馬達？</strong></h4>
 <p>在電動車、風力發電、工業機器人、無人機、空調壓縮機、智慧製造及各種自動化設備快速發展的今天，<strong>馬達已經成為現代工業最重要的核心元件之一</strong>。</p>
@@ -9314,11 +10660,17 @@ window.MathJax = {
 <li><a href="https://pss-system.cponline.cnipa.gov.cn/?utm_source=chatgpt.com">中國專利檢索及分析系統</a></li>
 </ul>
 <p>這些資料庫可以用來追蹤專利的申請人、發明人、優先權日、各國同族申請、審查及法律狀態，進一步判斷哪些技術是真正受到保護、哪些已經公開，以及哪些已經進入商品化階段。</p>
-<h2  id="h000028">航太</h2>
+<h2 id="h000028">航太</h2>
+
+
+
 
 
 
 <h3 id="h000022">BlueOrigin</h3>
+
+
+
 
 
 
@@ -10155,6 +11507,9 @@ window.MathJax = {
 <p><strong>未來太空產業最值得觀察的，不是 Bezos 能不能追上 Musk，而是兩家公司能不能共同把太空運輸從昂貴、稀少的特殊任務，轉變成可大量使用的基礎建設。</strong></p>
 <p>當這件事情真正實現時，人類的產業活動、能源供應、通訊、AI 運算，甚至月球及火星的經濟發展，都可能因此進入全新的階段。</p>
 <h3 id="h000023">SpaceX</h3>
+
+
+
 
 
 
@@ -11054,6 +12409,9 @@ window.MathJax = {
 <p>第三 軌道燃料補給的商業化</p>
 <p>這將決定 Starship 能不能從地球軌道運輸工具，真正變成月球與火星運輸工具。</p>
 <h2 id="h000027">小行星</h2>
+
+
+
 
 
 

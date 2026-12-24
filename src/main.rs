@@ -9,6 +9,10 @@ use std::net::{IpAddr, SocketAddr};
 use std::path::{Path, PathBuf};
 
 use axum_server::tls_rustls::RustlsConfig;
+use rustls::client::danger::ServerCertVerifier;
+use rustls::client::WebPkiServerVerifier;
+use rustls::pki_types::{pem::PemObject, CertificateDer, ServerName, UnixTime};
+use sha2::{Digest, Sha256};
 
 use rcgen::{
     BasicConstraints,
@@ -24,8 +28,6 @@ use rcgen::{
 };
 
 use time::{Duration, OffsetDateTime};
-
-use tower_http::cors::CorsLayer;
 
 use tracing_subscriber::{
     layer::SubscriberExt,
@@ -177,11 +179,25 @@ fn get_certificate_dir(
     app_root: &Path,
 ) -> Result<PathBuf, Box<dyn std::error::Error>> {
 
-    let cert_dir = app_root.join("certs");
+    // 憑證放在固定的使用者目錄：重新解壓縮、搬移專案或 cargo clean
+    // 都不會產生新的 Root CA，瀏覽器只需匯入一次。
+    let cert_dir = std::env::var_os("CMS_CERT_DIR")
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
+        .or_else(|| user_config_dir().map(|d| d.join("cms-rust").join("certs")))
+        .unwrap_or_else(|| app_root.join("certs"));
 
     std::fs::create_dir_all(&cert_dir)?;
 
     Ok(cert_dir)
+}
+
+/// Windows: %APPDATA%；Linux / macOS: $HOME/.config
+fn user_config_dir() -> Option<PathBuf> {
+    let name = if cfg!(windows) { "APPDATA" } else { "HOME" };
+    let base = PathBuf::from(std::env::var_os(name).filter(|v| !v.is_empty())?);
+
+    Some(if cfg!(windows) { base } else { base.join(".config") })
 }
 
 // =====================================================
@@ -208,6 +224,21 @@ fn restrict_private_key(
     Ok(())
 }
 
+/// 私鑰檔案從建立的瞬間就只允許擁有者讀寫。
+fn write_private_key(path: &Path, data: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    options.open(path)?.write_all(data)?;
+    restrict_private_key(path)
+}
+
 // =====================================================
 // 5. Create Root CA
 // =====================================================
@@ -219,9 +250,14 @@ fn create_root_ca()
 
     params.distinguished_name = DistinguishedName::new();
 
+    // 每個 CA 使用不同名稱。同名但金鑰不同的舊 CA 若留在瀏覽器中，
+    // 會造成「Peer's certificate has an invalid signature」。
+    let mut suffix = [0u8; 4];
+    getrandom::getrandom(&mut suffix)?;
+
     params.distinguished_name.push(
         DnType::CommonName,
-        "CMS-Rust Root CA",
+        format!("CMS-Rust Root CA {}", hex::encode(suffix)),
     );
 
     params.distinguished_name.push(
@@ -264,7 +300,7 @@ fn create_root_ca()
 
 fn load_or_create_root_ca(
     cert_dir: &Path,
-) -> Result<Issuer<'static, KeyPair>, Box<dyn std::error::Error>>
+) -> Result<(Issuer<'static, KeyPair>, String), Box<dyn std::error::Error>>
 {
     let ca_cert_path = cert_dir.join("ca_cert.pem");
     let ca_key_path = cert_dir.join("ca_key.pem");
@@ -289,9 +325,7 @@ fn load_or_create_root_ca(
             let (cert, key) = create_root_ca()?;
 
             std::fs::write(&ca_cert_path, &cert)?;
-            std::fs::write(&ca_key_path, &key)?;
-
-            restrict_private_key(&ca_key_path)?;
+            write_private_key(&ca_key_path, key.as_bytes())?;
 
             (cert, key)
         }
@@ -313,9 +347,9 @@ fn load_or_create_root_ca(
     let ca_key = KeyPair::from_pem(&key_pem)?;
     let issuer = Issuer::from_ca_cert_pem(&cert_pem, ca_key)?;
 
-    tracing::info!("Root CA loaded and signing verified");
+    tracing::info!("Root CA loaded");
 
-    Ok(issuer)
+    Ok((issuer, cert_pem))
 }
 
 // =====================================================
@@ -462,6 +496,47 @@ fn generate_server_certificate(
     ))
 }
 
+/// 用磁碟上的 CA 憑證實際驗證剛簽出的伺服器憑證（含簽章與效期）。
+/// ca_cert.pem 與 ca_key.pem 不成對時，在啟動階段就會發現。
+fn verify_server_certificate(
+    ca_pem: &str,
+    server_pem: &[u8],
+) -> Result<(), Box<dyn std::error::Error>> {
+    let ca = CertificateDer::from_pem_slice(ca_pem.as_bytes())
+        .map_err(|e| format!("無法解析 CA 憑證: {:?}", e))?;
+    let server = CertificateDer::from_pem_slice(server_pem)
+        .map_err(|e| format!("無法解析伺服器憑證: {:?}", e))?;
+
+    tracing::info!("Root CA SHA-256: {}", hex::encode(Sha256::digest(&ca)));
+
+    let mut roots = rustls::RootCertStore::empty();
+    roots.add(ca)?;
+
+    // 明確指定加密提供者（不帶 provider 的 builder() 已被棄用）
+    let provider = std::sync::Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+
+    let verifier =
+        WebPkiServerVerifier::builder_with_provider(std::sync::Arc::new(roots), provider)
+            .build()?;
+
+    verifier
+        .verify_server_cert(
+            &server,
+            &[],
+            &ServerName::try_from("localhost")?,
+            &[],
+            UnixTime::now(),
+        )
+        .map_err(|e| {
+            format!(
+                "伺服器憑證驗證失敗（ca_cert.pem 與 ca_key.pem 可能不成對）: {}",
+                e
+            )
+        })?;
+
+    Ok(())
+}
+
 // =====================================================
 // 9. Main
 // =====================================================
@@ -555,13 +630,14 @@ async fn main() {
     }
 
     if !config_dir.join("sitetitle").exists() {
-        auth::save_sitetitle(
-            &base_dir,
-            "Dialog",
-        );
+        if let Err(e) = auth::save_sitetitle(&base_dir, "Dialog") {
+            tracing::warn!("無法寫入 sitetitle: {}", e);
+        }
     }
 
-    let _ = auth::load_password_hash(&base_dir);
+    if auth::check_password(&base_dir, "admin") {
+        tracing::warn!("目前仍使用預設密碼 admin，請立即到 Config 變更");
+    }
 
     // Setup
 
@@ -577,14 +653,15 @@ async fn main() {
         port,
     };
 
-    let app = routes::create_router(state)
-        .layer(CorsLayer::permissive());
+    // 本站為同源應用，不需要 CORS
+    let app = routes::create_router(state);
 
     // Bind address
 
     let ip_addr: IpAddr = bind_ip
         .parse()
         .unwrap_or_else(|_| {
+            tracing::warn!("ip \"{}\" 不是有效的 IP 位址，改用 127.0.0.1", bind_ip);
             "127.0.0.1".parse().unwrap()
         });
 
@@ -595,7 +672,7 @@ async fn main() {
 
     // Root CA
 
-    let ca_issuer = load_or_create_root_ca(
+    let (ca_issuer, ca_pem) = load_or_create_root_ca(
         &cert_dir
     ).unwrap_or_else(|e| {
 
@@ -625,6 +702,12 @@ async fn main() {
             panic!("Cannot generate HTTPS certificate");
         });
 
+    verify_server_certificate(&ca_pem, &cert_pem)
+        .unwrap_or_else(|e| {
+            tracing::error!("{}", e);
+            panic!("Certificate verification failed");
+        });
+
     // Save server certificate
 
     let server_cert_path =
@@ -638,14 +721,8 @@ async fn main() {
         &cert_pem,
     ).expect("Cannot save server certificate");
 
-    std::fs::write(
-        &server_key_path,
-        &key_pem,
-    ).expect("Cannot save server private key");
-
-    restrict_private_key(
-        &server_key_path
-    ).expect("Cannot restrict private key permissions");
+    write_private_key(&server_key_path, &key_pem)
+        .expect("Cannot save server private key");
 
     // Rustls configuration
 
@@ -655,6 +732,44 @@ async fn main() {
     )
     .await
     .expect("Failed to create RustlsConfig");
+
+    // 伺服器憑證效期 90 天：長時間執行時每 30 天自動換發並熱載入
+    {
+        let config = config.clone();
+        let cert_dir = cert_dir.clone();
+        let server_cert_path = server_cert_path.clone();
+        let server_key_path = server_key_path.clone();
+        let bind_ip = bind_ip.clone();
+        let san_list = san_list.clone();
+
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(std::time::Duration::from_secs(30 * 24 * 60 * 60)).await;
+
+                let renewed = load_or_create_root_ca(&cert_dir)
+                    .and_then(|(ca, ca_pem)| {
+                        let pair = generate_server_certificate(&bind_ip, &san_list, &ca)?;
+                        verify_server_certificate(&ca_pem, &pair.0)?;
+                        Ok(pair)
+                    })
+                    .map_err(|e| e.to_string());
+
+                match renewed {
+                    Ok((cert, key)) => {
+                        if let Err(e) = std::fs::write(&server_cert_path, &cert)
+                            .and_then(|_| write_private_key(&server_key_path, &key))
+                        {
+                            tracing::warn!("無法儲存新憑證: {}", e);
+                        }
+                        if let Err(e) = config.reload_from_pem(cert, key).await {
+                            tracing::error!("憑證熱載入失敗: {}", e);
+                        }
+                    }
+                    Err(e) => tracing::error!("憑證換發失敗: {}", e),
+                }
+            }
+        });
+    }
 
     // Start server
 

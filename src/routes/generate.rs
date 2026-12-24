@@ -8,7 +8,8 @@ use std::fs;
 
 use crate::auth::{self, is_admin};
 use crate::content::{
-    escape_html, ensure_heading_ids, load_pages, normalize_preformatted_html, strip_tags, NavNode, Page, SearchPage,
+    atomic_write, encode_url, ensure_heading_ids, escape_html, load_pages, lock_content,
+    normalize_preformatted_html, strip_tags, NavNode, Page, SearchPage,
 };
 use crate::templates::render_public_page;
 use crate::AppState;
@@ -189,7 +190,8 @@ pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line 
 
 <div id="tipue_search_content">
 "##,
-        title = escape_html(title)
+        title = escape_html(title),
+        site_title = escape_html(site_title)
     )
 }
 fn html_footer() -> &'static str {
@@ -274,7 +276,7 @@ fn render_nav_nodes(nodes: &[NavNode], pages: &[Page], output: &mut String) {
 
         output.push_str(&format!(
             "<a href=\"{}\">{}</a>",
-            escape_html(&page.filename),
+            encode_url(&page.filename),
             escape_html(&page.title)
         ));
 
@@ -318,7 +320,7 @@ fn render_previous_next(index: usize, pages: &[Page]) -> String {
             "<div class=\"previous\">\
              &lt;&lt; <a href=\"{}\">Previous: {}</a>\
              </div>\n",
-            escape_html(&previous.filename),
+            encode_url(&previous.filename),
             escape_html(&previous.title)
         ));
     } else {
@@ -332,7 +334,7 @@ fn render_previous_next(index: usize, pages: &[Page]) -> String {
             "<div class=\"next\">\
              <a href=\"{}\">Next: {}</a> &gt;&gt;\
              </div>\n",
-            escape_html(&next.filename),
+            encode_url(&next.filename),
             escape_html(&next.title)
         ));
     } else {
@@ -407,7 +409,7 @@ fn render_sitemap_nodes(nodes: &[NavNode], pages: &[Page], output: &mut String) 
         output.push_str("<li>");
         output.push_str(&format!(
             "<a href=\"{}\">{}</a> <button type=\"button\" style=\"font-size:.8em;margin-left:6px\" onclick=\"copyShortUrl('{}', this)\">複製短網址</button>",
-            escape_html(&page.filename),
+            encode_url(&page.filename),
             escape_html(&page.title),
             escape_html(&page.id)
         ));
@@ -438,17 +440,25 @@ fn render_sitemap(pages: &[Page], site_title: &str) -> String {
 
     output
 }
+fn escape_text(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
 fn do_generate(state: &AppState, site_title: &str) -> Result<String, Box<dyn Error>> {
     println!("讀取：{}", state.content_path.display());
 
     // 首次轉換時為每個 H1/H2/H3 配發永久流水號 ID，並寫回原始 content.htm。
     // counter 檔案不隨文章刪除而重設，因此舊 ID 永不回收。
-    let source = fs::read_to_string(&state.content_path)?;
-    let counter_path = state.content_path.parent().unwrap_or(&state.base_dir)
-        .join("heading_id_counter.txt");
-    let identified = ensure_heading_ids(&source, &counter_path)?;
-    if identified != source {
-        fs::write(&state.content_path, identified.as_bytes())?;
+    {
+        let _guard = lock_content();
+        let source = fs::read_to_string(&state.content_path)?;
+        let counter_path = state.content_path.parent().unwrap_or(&state.base_dir)
+            .join("heading_id_counter.txt");
+        let identified = ensure_heading_ids(&source, &counter_path)?;
+        if identified != source {
+            fs::copy(&state.content_path, state.content_path.with_extension("htm.bak"))?;
+            atomic_write(&state.content_path, identified.as_bytes())?;
+        }
     }
     let pages = load_pages(&state.content_path)?;
 
@@ -468,10 +478,11 @@ fn do_generate(state: &AppState, site_title: &str) -> Result<String, Box<dyn Err
         fs::write(&output_path, render_page(index, &pages, site_title))?;
 
         search_pages.push(SearchPage {
-            title: page.title.clone(),
-            text: strip_tags(&page.body)?,
+            // tipuesearch 以 innerHTML 顯示結果，需先跳脫
+            title: escape_text(&page.title),
+            text: escape_text(&strip_tags(&page.body)?),
             tags: String::new(),
-            url: page.filename.clone(),
+            url: encode_url(&page.filename),
         });
 
         log.push_str(&format!("產生：{}\n", page.filename));
@@ -492,7 +503,7 @@ fn do_generate(state: &AppState, site_title: &str) -> Result<String, Box<dyn Err
     for page in &pages {
         let short_dir = short_root.join(&page.id);
         fs::create_dir_all(&short_dir)?;
-        let target = format!("../../{}#{}", page.filename, page.id);
+        let target = format!("../../{}#{}", encode_url(&page.filename), page.id);
         let target_attr = escape_html(&target);
         let redirect = format!(r#"<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
@@ -523,6 +534,18 @@ fn do_generate(state: &AppState, site_title: &str) -> Result<String, Box<dyn Err
         .and_then(|v| v.as_object().cloned())
         .unwrap_or_default();
     let active_ids: std::collections::HashSet<String> = pages.iter().map(|p| p.id.clone()).collect();
+    // 移除改名或刪除後殘留的舊靜態頁（僅限先前登記由本程式產生者）
+    let current_files: std::collections::HashSet<String> =
+        pages.iter().map(|p| p.filename.to_lowercase()).collect();
+    for record in registry.values() {
+        if let Some(file) = record.get("file").and_then(|v| v.as_str()) {
+            let plain = !file.contains('/') && !file.contains('\\') && file.ends_with(".html");
+            let reserved = file == "index.html" || file == "sitemap.html";
+            if plain && !reserved && !current_files.contains(&file.to_lowercase()) {
+                let _ = fs::remove_file(output_dir.join(file));
+            }
+        }
+    }
     for page in &pages {
         registry.insert(page.id.clone(), serde_json::json!({
             "title": page.title,
@@ -581,9 +604,20 @@ pub async fn generate_pages(
     }
 
     let site_title = auth::load_sitetitle(&state.base_dir);
+
+    // 轉檔是同步大量 I/O，移到 blocking thread；同時間只允許一個轉檔
+    static GENERATE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let task_state = state.clone();
+    let task_title = site_title.clone();
+    let result = tokio::task::spawn_blocking(move || {
+        let _guard = GENERATE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        do_generate(&task_state, &task_title).map_err(|e| e.to_string())
+    })
+    .await
+    .unwrap_or_else(|e| Err(e.to_string()));
     let pages = load_pages(&state.content_path).unwrap_or_default();
 
-    let body = match do_generate(&state, &site_title) {
+    let body = match result {
         Ok(msg) => format!(
             r#"<h2>Convert 完成</h2>
 <pre style="white-space:pre-wrap;background:#f5f5f5;padding:12px;border-radius:4px">{}</pre>"#,
@@ -592,7 +626,7 @@ pub async fn generate_pages(
         Err(e) => format!(
             r#"<h2>Convert 失敗</h2>
 <pre style="white-space:pre-wrap;background:#fdecea;padding:12px;border-radius:4px;color:#c00">{}</pre>"#,
-            escape_html(&e.to_string())
+            escape_html(&e)
         ),
     };
 
