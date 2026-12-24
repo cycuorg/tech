@@ -46,6 +46,7 @@ open_browser = false
 #firefox = "D:\portable\FirefoxPortable.exe"
 # 使用自訂 profile 時指定
 #firefox_profile = "D:\portable\Data\profile"</pre>
+<hr>
 <p>cms-rust.exe 起動之後:</p>
 <p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_key.pem (必須妥善保存，與 ca_cert.pem 配對的私鑰)</p>
 <p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_cert.pem (可以送到 key server 的公鑰)</p>
