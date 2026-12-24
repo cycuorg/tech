@@ -1,7 +1,8 @@
 [package]
 name = "cms-rust"
-version = "1.4.5"
+version = "1.4.6"
 edition = "2021"
+rust-version = "1.89"
 authors = ["Rust CMS Rewrite"]
 description = "Complete Rust rewrite of mdecycu/cms (Flask-based CMS from cmsimde)"
 license = "AGPL-3.0"

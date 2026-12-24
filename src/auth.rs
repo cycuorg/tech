@@ -4,12 +4,12 @@ use std::collections::HashMap;
 use std::fs;
 use std::io::ErrorKind;
 use std::path::Path;
-use std::sync::{LazyLock, Mutex, MutexGuard};
+use std::sync::{LazyLock, Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
 
 use crate::content::atomic_write;
 
-const COOKIE_NAME: &str = "cms_session";
+static COOKIE_NAME: OnceLock<String> = OnceLock::new();
 const SESSION_TTL: Duration = Duration::from_secs(8 * 60 * 60);
 
 /// 伺服器端 session：token -> 到期時間
@@ -18,6 +18,15 @@ static SESSIONS: LazyLock<Mutex<HashMap<String, Instant>>> =
 
 fn sessions() -> MutexGuard<'static, HashMap<String, Instant>> {
     SESSIONS.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// Cookie 依主機名稱區分、不依 port，因此名稱需包含 port。
+pub fn set_cookie_port(port: u16) {
+    let _ = COOKIE_NAME.set(format!("cms_session_{}", port));
+}
+
+fn cookie_name() -> &'static str {
+    COOKIE_NAME.get_or_init(|| "cms_session".to_string())
 }
 
 pub fn load_sitetitle(base: &Path) -> String {
@@ -85,7 +94,7 @@ fn session_tokens(headers: &HeaderMap) -> impl Iterator<Item = &str> {
         .filter_map(|v| v.to_str().ok())
         .flat_map(|v| v.split(';'))
         .filter_map(|pair| pair.trim().split_once('='))
-        .filter(|(name, _)| *name == COOKIE_NAME)
+        .filter(|(name, _)| *name == cookie_name())
         .map(|(_, value)| value)
 }
 
@@ -104,7 +113,7 @@ pub fn create_session() -> Result<String, getrandom::Error> {
     sessions().insert(token.clone(), Instant::now() + SESSION_TTL);
     Ok(format!(
         "{}={}; Path=/; Max-Age={}; HttpOnly; Secure; SameSite=Lax",
-        COOKIE_NAME,
+        cookie_name(),
         token,
         SESSION_TTL.as_secs()
     ))
@@ -124,5 +133,5 @@ pub fn destroy_other_sessions(headers: &HeaderMap) {
 }
 
 pub fn clear_admin_cookie() -> String {
-    format!("{}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax", COOKIE_NAME)
+    format!("{}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax", cookie_name())
 }

@@ -3,6 +3,7 @@ mod auth;
 mod content;
 mod routes;
 mod templates;
+mod trust;
 
 use std::collections::BTreeSet;
 use std::net::{IpAddr, SocketAddr};
@@ -112,6 +113,12 @@ fn load_setup(
         let default = r#"ip = "127.0.0.1"
 port = 5000
 san = "localhost,127.0.0.1"
+# 自動將 Root CA 匯入 Firefox 信任庫
+install_ca = true
+# 啟動後自動以 Firefox 開啟本站
+open_browser = true
+# firefox = "C:\Program Files\Mozilla Firefox\firefox.exe"
+# firefox_profile = ""
 "#;
 
         std::fs::write(&path, default).ok();
@@ -302,6 +309,9 @@ fn load_or_create_root_ca(
     cert_dir: &Path,
 ) -> Result<(Issuer<'static, KeyPair>, String), Box<dyn std::error::Error>>
 {
+    // 多個網站同時首次啟動時，避免各自產生 CA 並互相覆蓋
+    let _lock = trust::lock(cert_dir, "ca.lock")?;
+
     let ca_cert_path = cert_dir.join("ca_cert.pem");
     let ca_key_path = cert_dir.join("ca_key.pem");
 
@@ -644,6 +654,9 @@ async fn main() {
     let (bind_ip, port, san_list) =
         load_setup(&base_dir);
 
+    // Cookie 不區分 port，同在 localhost 的網站需使用不同名稱
+    auth::set_cookie_port(port);
+
     // AppState
 
     let state = AppState {
@@ -711,10 +724,10 @@ async fn main() {
     // Save server certificate
 
     let server_cert_path =
-        cert_dir.join("server_cert.pem");
+        cert_dir.join(format!("server_cert_{}.pem", port));
 
     let server_key_path =
-        cert_dir.join("server_key.pem");
+        cert_dir.join(format!("server_key_{}.pem", port));
 
     std::fs::write(
         &server_cert_path,
@@ -772,6 +785,21 @@ async fn main() {
     }
 
     // Start server
+    // 先佔用 port：成功之後才開啟瀏覽器，避免開到另一個網站
+
+    let listener = std::net::TcpListener::bind(addr)
+        .and_then(|l| {
+            l.set_nonblocking(true)?;
+            Ok(l)
+        })
+        .unwrap_or_else(|e| {
+            tracing::error!(
+                "無法使用 {}（{}）。請在此網站的 config/setup.ini 改用其他 port",
+                addr,
+                e
+            );
+            std::process::exit(1);
+        });
 
     tracing::info!(
         "CMS-Rust HTTPS listening on: {}",
@@ -798,8 +826,20 @@ async fn main() {
         config_dir.display()
     );
 
-    axum_server::bind_rustls(
-        addr,
+    let url = trust::site_url(ip_addr, port);
+    tracing::info!("網站網址: {}", url);
+
+    if trust::is_restricted_port(port) {
+        tracing::warn!("Firefox 禁止連線 port {}，請改用其他 port（例如 5000-5009）", port);
+    }
+
+    let options = trust::load_options(&base_dir);
+    trust::install_root_ca(&cert_dir, &ca_pem, &options);
+    // listener 已就緒，瀏覽器的連線會排隊等候伺服器接收
+    trust::open_firefox(cert_dir.clone(), url, options);
+
+    axum_server::from_tcp_rustls(
+        listener,
         config,
     )
     .serve(app.into_make_service())

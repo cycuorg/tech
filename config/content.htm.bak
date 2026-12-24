@@ -31,6 +31,21 @@
 <pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">*.exe
 config/config
 target/</pre>
+<p>表示要將 Cargo.lock 推送到倉儲。</p>
+<p>編譯時若要更新: cargo update</p>
+<p>然後再進行編譯: cargo build --release</p>
+<hr>
+<p>config/setup.ini 內容:</p>
+<p>各近端編輯伺服器統一由 tech 網站設定 install_ca 其餘各站則將 install_ca 設為 false。</p>
+<pre class="brush:js;auto-links:false;toolbar:false" contenteditable="false">ip = "127.0.0.1"
+port = 5009
+san = "localhost,127.0.0.1,192.168.1.100,cms.example.com"
+install_ca = true
+open_browser = false
+# 使用可攜版 Firefox 時指定實際路徑）
+#firefox = "D:\portable\FirefoxPortable.exe"
+# 使用自訂 profile 時指定
+#firefox_profile = "D:\portable\Data\profile"</pre>
 <p>cms-rust.exe 起動之後:</p>
 <p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_key.pem (必須妥善保存，與 ca_cert.pem 配對的私鑰)</p>
 <p>C:\Users\user_name\AppData\Roaming\cms-rust\certs\ca_cert.pem (可以送到 key server 的公鑰)</p>
@@ -267,7 +282,6 @@ target/</pre>
 </tr>
 </tbody>
 </table>
-<p></p>
 <h2 id="h000029">Git</h2>
 <p>議題:</p>
 <p>git 少量多次推送與集合大量資料後少批推送的差別何在? 比較推薦哪種方式進行資料維護？</p>
