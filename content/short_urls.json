@@ -156,10 +156,10 @@
     "title": "無鉛汽油"
   },
   "h000027": {
-    "file": "小行星.html",
+    "file": "半導體製程.html",
     "status": "active",
-    "target": "小行星.html#h000027",
-    "title": "小行星"
+    "target": "半導體製程.html#h000027",
+    "title": "半導體製程"
   },
   "h000028": {
     "file": "航太.html",
@@ -178,5 +178,17 @@
     "status": "active",
     "target": "Tonies.html#h000030",
     "title": "Tonies"
+  },
+  "h000031": {
+    "file": "半導體教材.html",
+    "status": "active",
+    "target": "半導體教材.html#h000031",
+    "title": "半導體教材"
+  },
+  "h000032": {
+    "file": "小行星.html",
+    "status": "active",
+    "target": "小行星.html#h000032",
+    "title": "小行星"
   }
 }

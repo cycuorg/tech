@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta property="head" content="H1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>半導體教材</title>
+
+<link rel="stylesheet" href="./../static/chimper/fonts/icomoon/style.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/magnific-popup.css">
+<link rel="stylesheet" href="./../static/chimper/css/jquery-ui.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.carousel.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/owl.theme.default.min.css">
+<link rel="stylesheet" href="./../static/chimper/css/bootstrap-datepicker.css">
+<link rel="stylesheet" href="./../static/chimper/fonts/flaticon/font/flaticon.css">
+<link rel="stylesheet" href="./../static/chimper/css/aos.css">
+<link rel="stylesheet" href="./../static/chimper/css/style.css">
+<link rel="shortcut icon" href="./../static/favicons.png">
+
+<style type="text/css">
+.site-section { background-color: #FFFF; padding: 40px 40px; }
+body > div > div.dropdown.open { display: block; }
+img.add_border { border: 3px solid blue; }
+
+.page-navigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 20px;
+    margin: 24px 0;
+    padding: 12px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.page-navigation .previous {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-right: auto;
+    text-align: left;
+}
+
+.page-navigation .next {
+    flex: 1 1 50%;
+    min-width: 0;
+    margin-left: auto;
+    text-align: right;
+}
+
+.page-navigation a {
+    display: inline-block;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.page-navigation a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script src="./../static/chimper/js/jquery-3.3.1.min.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/normalize.min.css">
+<script src="./../static/tipuesearch/tipuesearch_set.js"></script>
+<script src="tipuesearch_content.js"></script>
+<link rel="stylesheet" href="./../static/tipuesearch/css/tipuesearch.css">
+<script src="./../static/tipuesearch/tipuesearch.js"></script>
+
+<script>
+function doSearch() {
+    if (window.jQuery && jQuery.fn.tipuesearch) {
+        jQuery('#tipue_search_input').tipuesearch({
+            newWindow: true,
+            minimumLength: 2,
+            wholeWords: false
+        });
+    }
+}
+
+if (window.jQuery) {
+    jQuery(document).ready(doSearch);
+}
+</script>
+
+<script type="text/javascript" src="./../static/syntaxhighlighter/shCore.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushBash.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDiff.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJScript.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushJava.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPython.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushSql.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushHaxe.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushXml.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPhp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushPowerShell.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushLua.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushMojo.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushWbt.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCpp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCss.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushCSharp.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushDart.js"></script>
+<script type="text/javascript" src="./../static/syntaxhighlighter/shBrushRust.js"></script>
+<link type="text/css" rel="stylesheet" href="./../static/syntaxhighlighter/css/shCoreDefault.css">
+<style>
+pre, pre code, .syntaxhighlighter .line, .syntaxhighlighter table td.code .line {
+  white-space: pre !important; word-wrap: normal !important; word-break: normal !important;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="site-wrap">
+
+<div class="site-mobile-menu">
+  <div class="site-mobile-menu-header">
+    <div class="site-mobile-menu-close mt-3">
+      <span class="icon-close2 js-menu-toggle"></span>
+    </div>
+  </div>
+  <div class="site-mobile-menu-body"></div>
+</div>
+
+<header class="site-navbar py-4 bg-white" role="banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <h1>Tech</h1>
+
+      <div class="pl-4">
+        <form action="#" onsubmit="return false;">
+          <input type="text"
+                 placeholder="Search"
+                 name="q"
+                 id="tipue_search_input"
+                 pattern=".{2,}"
+                 title="At least 2 characters">
+        </form>
+      </div>
+
+      <div class="col-12 col-md-10 d-none d-xl-block">
+        <nav class="site-navigation position-relative text-right" role="navigation">
+          <ul class="site-menu js-clone-nav mr-auto d-none d-lg-block">
+<li class="active has-children">
+<a href="index.html">Home</a>
+<ul class="dropdown">
+<li><a href="sitemap.html">SMap</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="About.html">About</a><ul class="dropdown">
+<li><a href="CMS.html">CMS</a></li>
+<li><a href="Git.html">Git</a></li>
+<li><a href="jgp2pdf.html">jgp2pdf</a></li>
+<li><a href="OCR.html">OCR</a></li>
+<li><a href="math_eq.html">math_eq</a></li>
+<li><a href="Podcast.html">Podcast</a></li>
+<li class="has-children"><a href="%E5%95%9F%E5%8B%95.html">啟動</a><ul class="dropdown">
+<li><a href="%E8%BD%89%E6%AA%94.html">轉檔</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="JEPA.html">JEPA</a></li>
+<li class="has-children"><a href="Tonies.html">Tonies</a><ul class="dropdown">
+<li><a href="NFC.html">NFC</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E4%BB%A3%E7%90%86.html">代理</a><ul class="dropdown">
+<li><a href="Openworker.html">Openworker</a></li>
+<li><a href="Kozuchi.html">Kozuchi</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E9%9F%B3%E8%A8%8A.html">音訊</a><ul class="dropdown">
+<li><a href="flac_mp3_player.html">flac_mp3_player</a></li>
+<li><a href="cd2flac.html">cd2flac</a></li>
+<li><a href="txt2mp3.html">txt2mp3</a></li>
+<li><a href="%E8%97%8D%E8%8A%BD%E5%96%87%E5%8F%AD.html">藍芽喇叭</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E5%AE%B6%E5%B1%85.html">家居</a><ul class="dropdown">
+<li><a href="%E4%BA%8C%E6%89%8B%E7%85%99%E5%AE%B3.html">二手煙害</a></li>
+<li><a href="%E5%AE%9A%E6%99%82%E6%BE%86%E6%B0%B4.html">定時澆水</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E7%A7%91%E5%AD%B8%E6%8A%80%E8%A1%93.html">科學技術</a><ul class="dropdown">
+<li><a href="%E7%84%A1%E9%89%9B%E6%B1%BD%E6%B2%B9.html">無鉛汽油</a></li>
+<li><a href="%E7%84%A1%E7%A8%80%E5%9C%9F%E9%A6%AC%E9%81%94.html">無稀土馬達</a></li>
+<li class="has-children"><a href="%E8%88%AA%E5%A4%AA.html">航太</a><ul class="dropdown">
+<li><a href="BlueOrigin.html">BlueOrigin</a></li>
+<li><a href="SpaceX.html">SpaceX</a></li>
+</ul>
+</li>
+<li class="has-children"><a href="%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%A3%BD%E7%A8%8B.html">半導體製程</a><ul class="dropdown">
+<li><a href="%E5%8D%8A%E5%B0%8E%E9%AB%94%E6%95%99%E6%9D%90.html">半導體教材</a></li>
+</ul>
+</li>
+<li><a href="%E5%B0%8F%E8%A1%8C%E6%98%9F.html">小行星</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+
+      <div class="d-inline-block d-xl-none ml-md-0 mr-auto py-3"
+           style="position: relative; top: 3px;">
+        <a href="#" class="site-menu-toggle js-menu-toggle text-black">
+          <span class="icon-menu h3"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="tipue_search_content">
+<h1 id="h000031">半導體教材 <button type="button" class="copy-short-url" style="font-size:.55em;vertical-align:middle;margin-left:8px;padding:4px 8px;cursor:pointer" onclick="copyShortUrl('h000031', this)">複製短網址</button></h1>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%A3%BD%E7%A8%8B.html">Previous: 半導體製程</a></div>
+<div class="next"><a href="%E5%B0%8F%E8%A1%8C%E6%98%9F.html">Next: 小行星</a> &gt;&gt;</div>
+</nav>
+
+<!-- MathJax Configuration -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+    },
+    startup: {
+        typeset: true
+    }
+};
+</script>
+<!-- MathJax Loader -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js">
+
+</script>
+<h4><strong>從一粒沙子到人工智慧：半導體、晶片與電子科技的完整科學探索教材</strong></h4>
+<p>適讀對象：國小高年級、國中、高中學生，以及希望從基礎重新認識半導體科技的一般讀者</p>
+<h4><strong>前言：為什麼我們應該認識半導體？</strong></h4>
+<p>每天早上起床，我們可能會使用手機看時間、打開電腦查資料、使用電鍋煮飯、搭乘捷運或開車上學與上班。到了晚上，可能又會使用電視看影片、透過網路與朋友聊天，甚至使用人工智慧回答問題。</p>
+<p>這些看似完全不同的設備，其實有一個共同的核心：<strong>它們大多需要電子電路，而電子電路的心臟，就是半導體晶片。</strong></p>
+<p>一個小小的晶片，可能只有指甲大小，裡面卻有數十億甚至數百億個微小的電子開關。這些開關彼此合作，可以記住數字、處理影像、播放音樂、控制機器人，甚至讓人工智慧辨識人臉、理解語言及生成文章。</p>
+<p>但是，晶片究竟是什麼？</p>
+<p>為什麼一粒普通的沙子，經過一連串複雜的加工，竟然可以變成控制超級電腦的核心？</p>
+<p>為什麼矽可以導電，有時又能阻止電流通過？</p>
+<p>為什麼晶片需要光學、化學、物理、數學、機械工程與材料科學共同合作？</p>
+<p>為什麼一台半導體製造機器，可能比一架飛機還要複雜？</p>
+<p>這些問題其實可以從國小自然課學過的知識開始理解。</p>
+<p>本教材將以「從生活現象認識科學，再從科學理解晶片」的方式，逐步介紹半導體所牽涉的各種知識。</p>
+<p>我們不需要一開始就學習艱深的量子力學或電子工程公式，而是先了解生活中的電、光、熱、材料與機械運動，再逐步進入晶片的世界。</p>
+<h4><strong>第一篇：認識物質世界——晶片是由什麼製造的？</strong></h4>
+<h4><strong>第一章：世界上的東西都是由原子組成的</strong></h4>
+<p>我們可以先問一個非常簡單的問題：</p>
+<p>一顆石頭、一杯水、一塊鐵、一片玻璃、一張紙，以及一顆電腦晶片，看起來完全不同，它們有沒有共同點？</p>
+<p>答案是：它們都是由物質組成，而物質是由原子與分子構成的。</p>
+<h4><strong>1.1 什麼是原子？</strong></h4>
+<p>假設我們拿一塊糖，不斷把它分成兩半，再把其中一半繼續分下去。</p>
+<p>我們可以想像，最後會得到非常非常小的物質單位。</p>
+<p>這種構成元素的基本單位，就是原子（Atom）。</p>
+<p>原子主要由三種粒子構成：</p>
+<table border="1">
+<thead>
+<tr>
+<th>粒子</th>
+<th>電荷</th>
+<th>主要位置</th>
+<th>簡單說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>質子（Proton）</td>
+<td>正電</td>
+<td>原子核</td>
+<td>決定元素種類</td>
+</tr>
+<tr>
+<td>中子（Neutron）</td>
+<td>不帶電</td>
+<td>原子核</td>
+<td>幫助維持原子核穩定</td>
+</tr>
+<tr>
+<td>電子（Electron）</td>
+<td>負電</td>
+<td>原子核周圍的量子狀態</td>
+<td>與電、化學反應密切相關</td>
+</tr>
+</tbody>
+</table>
+<p>可以把原子想像成一個非常微小的系統：</p>
+<ul>
+<li>中間有原子核。</li>
+<li>原子核裡有質子與中子。</li>
+<li>電子分布在原子核周圍的不同能量狀態。</li>
+</ul>
+<p>這裡要特別注意：電子並不是像行星一樣，沿著固定圓形軌道繞著原子核轉動。真正的電子行為需要量子力學描述，國小階段先用簡化模型理解即可。</p>
+<h4><strong>1.2 為什麼不同物質會有不同性質？</strong></h4>
+<p>因為不同元素的原子結構不同。</p>
+<p>例如：</p>
+<table border="1">
+<thead>
+<tr>
+<th>元素</th>
+<th>化學符號</th>
+<th>常見用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>氫</td>
+<td>H</td>
+<td>水、燃料</td>
+</tr>
+<tr>
+<td>氧</td>
+<td>O</td>
+<td>呼吸、氧化反應</td>
+</tr>
+<tr>
+<td>碳</td>
+<td>C</td>
+<td>石墨、鑽石、有機材料</td>
+</tr>
+<tr>
+<td>鐵</td>
+<td>Fe</td>
+<td>鋼鐵、機械設備</td>
+</tr>
+<tr>
+<td>銅</td>
+<td>Cu</td>
+<td>電線、電子電路</td>
+</tr>
+<tr>
+<td>鋁</td>
+<td>Al</td>
+<td>飛機、散熱器</td>
+</tr>
+<tr>
+<td>矽</td>
+<td>Si</td>
+<td>半導體晶片</td>
+</tr>
+<tr>
+<td>金</td>
+<td>Au</td>
+<td>電子接點、精密元件</td>
+</tr>
+</tbody>
+</table>
+<p>這裡出現了一個非常重要的元素：<strong>矽（Silicon，Si）。</strong></p>
+<p>它是現代半導體產業最重要的基礎材料之一。</p>
+<h4><strong>1.3 為什麼沙子可以變成晶片？</strong></h4>
+<p>一般沙子中常含有二氧化矽（SiO₂），也就是矽與氧結合形成的化合物。</p>
+<p>但沙子不能直接拿來製造晶片。</p>
+<p>必須先經過化學還原、精煉及純化等步驟，將矽從含氧化合物中分離，再將純度提高到半導體製造所需的極高程度。</p>
+<p>接著將高純度矽製成單晶矽，再切割成薄片，成為晶圓（Wafer）。</p>
+<p>整個過程可以簡化為：</p>
+<p><strong>天然含矽礦物</strong></p>
+<p>例如石英、含二氧化矽的原料</p>
+<p><strong>化學還原與純化</strong></p>
+<p>去除氧及其他雜質</p>
+<p><strong>高純度多晶矽</strong></p>
+<p><strong>單晶矽棒</strong></p>
+<p>讓矽原子排列成規則的晶體</p>
+<p><strong>矽晶圓</strong></p>
+<p>製造晶片的基礎材料</p>
+<p>這是一個非常有趣的科技現象：</p>
+<p>我們日常生活中隨處可見的含矽礦物，經過化學與機械工程的加工，最後可以成為具有數十億個電子開關的電腦晶片。</p>
+<p>但是，為什麼特別選擇矽，而不是鐵、銅或金？</p>
+<p>這就要進入下一個重要的科學概念。</p>
+<h4><strong>第二章：材料為什麼會導電？認識導體、絕緣體與半導體</strong></h4>
+<p>我們在生活中經常接觸到電線。</p>
+<p>電線裡面通常有銅，外面則包覆塑膠或橡膠。</p>
+<p>為什麼要這樣設計？</p>
+<p>因為銅很容易讓電流通過，而塑膠與橡膠通常不容易讓電流通過。</p>
+<p>依照材料傳導電流的能力，可以將它們分成三大類。</p>
+<h4><strong>2.1 導體（Conductor）</strong></h4>
+<p>導體是容易讓電流通過的材料。</p>
+<p>例如：</p>
+<ul>
+<li>銅。</li>
+<li>鋁。</li>
+<li>銀。</li>
+<li>金。</li>
+<li>某些金屬合金。</li>
+</ul>
+<p>在這些材料中，有些電子可以比較自由地移動，因此能夠形成電流。</p>
+<p>例如，我們把電池、銅線與小燈泡連接起來，就可以讓燈泡發亮。</p>
+<h4><strong>2.2 絕緣體（Insulator）</strong></h4>
+<p>絕緣體是不容易讓電流通過的材料。</p>
+<p>例如：</p>
+<ul>
+<li>橡膠。</li>
+<li>塑膠。</li>
+<li>玻璃。</li>
+<li>陶瓷。</li>
+<li>乾燥木材。</li>
+</ul>
+<p>絕緣體的重要功能是避免電流流到不應該通電的地方。</p>
+<p>如果沒有電線外面的絕緣材料，我們就很容易因為碰到裸露電線而發生觸電事故。</p>
+<h4><strong>2.3 半導體（Semiconductor）</strong></h4>
+<p>半導體是一種非常特殊的材料。</p>
+<p>它的導電能力介於導體與絕緣體之間，而且最重要的是：</p>
+<p><strong>我們可以透過不同方法控制它的導電能力。</strong></p>
+<p>例如：</p>
+<ul>
+<li>加入少量特定元素。</li>
+<li>改變電壓。</li>
+<li>改變溫度。</li>
+<li>利用光照射。</li>
+<li>利用電場控制電子。</li>
+</ul>
+<p>這就像一條可以控制交通流量的道路。</p>
+<p>導體像一條車輛可以自由通行的道路。</p>
+<p>絕緣體像一條完全封閉的道路。</p>
+<p>半導體則像一條可以透過交通號誌，決定車輛能不能通行的道路。</p>
+<p>而這種「可以控制電流」的能力，就是晶片最重要的基礎。</p>
+<h4><strong>2.4 為什麼矽適合做半導體？</strong></h4>
+<p>矽有四個價電子。</p>
+<p>這表示每個矽原子可以與周圍四個矽原子形成共價鍵，建立穩定的晶體結構。</p>
+<p>在非常低的溫度下，純矽的自由載子很少，導電能力有限。</p>
+<p>當溫度增加或受到光照射時，部分電子可以獲得足夠能量，進入能夠導電的狀態，同時留下稱為電洞的空位。</p>
+<p>這些電子與電洞都能參與電流傳導。</p>
+<p>這就讓矽成為非常適合控制電流的材料。</p>
+<h4><strong>第三章：矽晶體中的秘密——電子、電洞與能帶</strong></h4>
+<p>這一章開始進入半導體真正重要的物理知識。</p>
+<h4><strong>3.1 什麼是共價鍵？</strong></h4>
+<p>兩個矽原子靠近時，可以共享電子，形成共價鍵（Covalent Bond）。</p>
+<p>一個矽原子通常與周圍四個矽原子形成共價鍵。</p>
+<p>可以想像成：</p>
+<p>每個原子都有四隻手，分別與附近四個原子牽手，於是形成一個規則排列的結構。</p>
+<p>這種結構讓矽晶體具有相對穩定的特性。</p>
+<h4><strong>3.2 電子與電洞是什麼？</strong></h4>
+<p>當矽原子中的電子獲得足夠能量，就可能離開原本的共價鍵。</p>
+<p>這時候會產生兩種東西：</p>
+<ol>
+<li>可以移動的自由電子。</li>
+<li>原本電子留下的空位，稱為電洞（Hole）。</li>
+</ol>
+<p>電洞不是一顆真正帶正電的粒子，而是一種方便描述電子移動現象的有效載子。</p>
+<p>例如：</p>
+<p>想像一排座位，每個座位原本都有一個人。</p>
+<p>如果有一個人離開，就會留下空位。</p>
+<p>旁邊的人移動去填補空位，又會在原來的位置留下新的空位。</p>
+<p>從整體來看，空位似乎也在移動。</p>
+<p>電洞就是類似這樣的概念。</p>
+<h4><strong>3.3 什麼是能帶？</strong></h4>
+<p>在原子中，電子只能處於特定的能量狀態。</p>
+<p>當大量原子形成固體時，這些能量狀態會形成能帶。</p>
+<p>對半導體而言，最重要的是：</p>
+<ul>
+<li>價帶（Valence Band）。</li>
+<li>導帶（Conduction Band）。</li>
+<li>能隙（Band Gap）。</li>
+</ul>
+<p>可以把價帶想像成電子原本居住的房間。</p>
+<p>導帶則是電子能夠比較自由移動的區域。</p>
+<p>兩者之間的能量差，就是能隙。</p>
+<p>矽在室溫下的能隙約為 1.12 eV。</p>
+<p>這個數值不需要國小學生背誦，但高中學生可以逐步理解它的意義。</p>
+<h4><strong>3.4 不同材料的能隙有什麼不同？</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>材料</th>
+<th>性質</th>
+<th>能隙概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>銅</td>
+<td>導體</td>
+<td>沒有一般半導體那種明顯的價帶與導帶能隙</td>
+</tr>
+<tr>
+<td>矽</td>
+<td>半導體</td>
+<td>約 1.12 eV</td>
+</tr>
+<tr>
+<td>鍺</td>
+<td>半導體</td>
+<td>約 0.66 eV</td>
+</tr>
+<tr>
+<td>二氧化矽</td>
+<td>絕緣體</td>
+<td>約 9 eV</td>
+</tr>
+</tbody>
+</table>
+<p>這個表格告訴我們：</p>
+<p>材料能否導電，與電子能不能取得適當能量、進入可傳導的狀態有很大關係。</p>
+<p>這也是半導體能夠被精確控制的物理原因之一。</p>
+<h4><strong>第四章：半導體的魔法——摻雜技術</strong></h4>
+<p>純矽雖然可以導電，但我們希望能更精確地控制電子與電洞的數量。</p>
+<p>因此，科學家發展出摻雜（Doping）技術。</p>
+<p>摻雜就是在純矽晶體中，加入極少量的其他元素。</p>
+<p>這個過程有點像在一大桶水裡，加入非常少量的調味料，就能改變整桶水的特性。</p>
+<h4><strong>4.1 N 型半導體</strong></h4>
+<p>如果在矽中加入磷（P）或砷（As）等具有五個價電子的元素。</p>
+<p>因為矽需要四個價電子形成共價鍵，所以多出來的電子比較容易成為自由電子。</p>
+<p>這種半導體稱為 N 型半導體。</p>
+<p>N 代表 Negative，表示主要導電載子是帶負電的電子。</p>
+<h4><strong>4.2 P 型半導體</strong></h4>
+<p>如果在矽中加入硼（B）等具有三個價電子的元素。</p>
+<p>因為它比矽少一個價電子，因此容易形成電子空位，也就是電洞。</p>
+<p>這種半導體稱為 P 型半導體。</p>
+<p>P 代表 Positive，表示主要導電載子是帶正電的電洞。</p>
+<h4><strong>4.3 PN 接面：電子電路的重要基礎</strong></h4>
+<p>當 P 型與 N 型半導體接合，就會形成 PN 接面。</p>
+<p>這個接面具有一個非常重要的特性：</p>
+<p>它可以讓電流在某個方向比較容易通過，而在相反方向受到阻擋。</p>
+<p>這就是二極體（Diode）的基本原理。</p>
+<p>例如：</p>
+<ul>
+<li>LED 發光二極體。</li>
+<li>電源整流器。</li>
+<li>太陽能電池。</li>
+<li>電子電路中的保護元件。</li>
+</ul>
+<p>因此，從一點點摻雜元素開始，科學家就可以設計出控制電流方向的電子元件。</p>
+<p>這也是半導體技術能夠發展成現代電子產業的重要原因。</p>
+<h4><strong>第二篇：認識電與電子——晶片如何讓電流聽話？</strong></h4>
+<h4><strong>第五章：什麼是電？電壓、電流與電阻</strong></h4>
+<p>如果要了解晶片，就必須先認識電學。</p>
+<p>我們可以從一顆電池與一個燈泡開始。</p>
+<p>當電池正負極透過電線與燈泡連接，形成完整的電路，燈泡就會亮起來。</p>
+<p>這個現象涉及三個基本概念：</p>
+<ul>
+<li>電壓（Voltage）。</li>
+<li>電流（Current）。</li>
+<li>電阻（Resistance）。</li>
+</ul>
+<h4><strong>5.1 電壓：推動電荷移動的原因</strong></h4>
+<p>電壓的單位是伏特（V）。</p>
+<p>可以把電壓想像成水管兩端的壓力差。</p>
+<p>水管兩端有壓力差，水就有流動的可能。</p>
+<p>同樣地，電路兩端有電位差，就能驅動電荷移動。</p>
+<p>例如：</p>
+<table border="1">
+<thead>
+<tr>
+<th>電池</th>
+<th>常見電壓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般乾電池</td>
+<td>1.5 V</td>
+</tr>
+<tr>
+<td>鈕扣電池</td>
+<td>3 V 左右</td>
+</tr>
+<tr>
+<td>USB 傳統供電</td>
+<td>5 V</td>
+</tr>
+<tr>
+<td>汽車傳統低壓電系</td>
+<td>12 V</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>5.2 電流：有多少電荷正在流動</strong></h4>
+<p>電流的單位是安培（A）。</p>
+<p>電流可以理解為每秒通過某個位置的電荷量。</p>
+<p>水管裡每秒流過多少水，可以類比成電線中每秒流過多少電荷。</p>
+<h4><strong>5.3 電阻：阻礙電流的程度</strong></h4>
+<p>電阻的單位是歐姆（Ω）。</p>
+<p>電阻越大，在相同電壓下，電流通常越小。</p>
+<p>例如：</p>
+<p>一條細細的水管比較不容易讓大量水通過。</p>
+<p>電路中的電阻就有類似的作用。</p>
+<h4><strong>5.4 歐姆定律</strong></h4>
+<p>這三個基本概念可以用歐姆定律連結：</p>
+<p>\[ V=IR \]</p>
+<p>其中：</p>
+<ul>
+<li>\(V\)：電壓。</li>
+<li>\(I\)：電流。</li>
+<li>\(R\)：電阻。</li>
+</ul>
+<p>假設有一個 10 Ω 的電阻，兩端施加 5 V 電壓。</p>
+<p>那麼：</p>
+<p>\[ I=\frac{V}{R}=\frac{5}{10}=0.5A \]</p>
+<p>表示電流為 0.5 安培。</p>
+<p>這是國中與高中電學非常重要的基礎。</p>
+<h4><strong>5.5 電路中的電力與熱</strong></h4>
+<p>電力的計算公式是：</p>
+<p>\[ P=VI \]</p>
+<p>假設一個電路使用 5 V 電壓，流過 0.5 A 電流：</p>
+<p>\[ P=5\times0.5=2.5W \]</p>
+<p>代表它每秒消耗 2.5 焦耳的能量。</p>
+<p>這些能量可能轉變成光、熱、聲音或機械運動。</p>
+<p>因此，電子設備運作時常常會發熱。</p>
+<p>這也是為什麼高效能電腦需要散熱器與風扇。</p>
+<h4><strong>第六章：電流如何變成訊息？認識 0 與 1</strong></h4>
+<p>電腦有一個非常有趣的地方：</p>
+<p>它主要使用 0 和 1 來表示資訊。</p>
+<p>這就是二進位（Binary）。</p>
+<p>為什麼只使用兩個數字，就可以表示所有文字、圖片、聲音與影片？</p>
+<p>因為電子電路可以很容易地設計成兩種主要狀態：</p>
+<ul>
+<li>0：低電位，代表關閉或邏輯假。</li>
+<li>1：高電位，代表開啟或邏輯真。</li>
+</ul>
+<p>實際電路的電壓範圍與判斷門檻會依晶片設計而不同，並不是所有 0 都必須是絕對零伏特，也不是所有 1 都是固定電壓。</p>
+<h4><strong>6.1 二進位如何表示數字？</strong></h4>
+<p>我們熟悉十進位：</p>
+<p>0、1、2、3、4、5、6、7、8、9。</p>
+<p>二進位則只有：</p>
+<p>0、1。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>十進位</th>
+<th>二進位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0001</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0010</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0011</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0100</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0101</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0110</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0111</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1001</td>
+</tr>
+</tbody>
+</table>
+<p>二進位的每一個位置代表不同的數值：</p>
+<p>\[ 1011_2=8+0+2+1=11_{10} \]</p>
+<p>所以二進位的 1011 就是十進位的 11。</p>
+<h4><strong>6.2 電子開關如何記住 0 和 1？</strong></h4>
+<p>這就要介紹電晶體。</p>
+<p>一顆電晶體可以被設計成電子開關。</p>
+<p>當控制訊號達到適當條件時，電流可以通過。</p>
+<p>當控制訊號改變時，電流則受到阻止。</p>
+<p>利用大量電晶體組合，就能完成：</p>
+<ul>
+<li>數字加減。</li>
+<li>比較大小。</li>
+<li>儲存資料。</li>
+<li>判斷條件。</li>
+<li>影像運算。</li>
+<li>人工智慧計算。</li>
+</ul>
+<p>這是電腦的基本工作方式。</p>
+<h4><strong>第七章：電晶體——現代文明最重要的小開關</strong></h4>
+<p>電晶體（Transistor）是現代晶片的基本組成元件。</p>
+<p>可以將它想像成一個由電控制的微型水龍頭。</p>
+<p>傳統水龍頭用手轉動來控制水流。</p>
+<p>電晶體則使用電壓控制電流。</p>
+<h4><strong>7.1 MOSFET 的三個主要端點</strong></h4>
+<p>以常見 MOSFET 為例：</p>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>英文</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>閘極</td>
+<td>Gate</td>
+<td>控制電晶體開關</td>
+</tr>
+<tr>
+<td>源極</td>
+<td>Source</td>
+<td>載子進入通道的一端</td>
+</tr>
+<tr>
+<td>汲極</td>
+<td>Drain</td>
+<td>載子離開通道的一端</td>
+</tr>
+</tbody>
+</table>
+<p>當閘極施加適當電壓，就能控制源極與汲極之間的導電通道。</p>
+<h4><strong>7.2 為什麼電晶體可以製造電腦？</strong></h4>
+<p>因為我們可以將電晶體組合成邏輯閘（Logic Gate）。</p>
+<p>例如：</p>
+<p><strong>AND 閘</strong></p>
+<p>兩個輸入都為 1，輸出才是 1。</p>
+<p><strong>OR 閘</strong></p>
+<p>任一輸入為 1，輸出就是 1。</p>
+<p><strong>NOT 閘</strong></p>
+<p>將 1 變成 0，將 0 變成 1。</p>
+<p><strong>XOR 閘</strong></p>
+<p>兩個輸入不同時，輸出為 1。</p>
+<p>例如 AND 閘：</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>輸出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>這些邏輯閘組合起來，可以製造加法器、比較器、記憶體及中央處理器。</p>
+<p>因此，電腦的數學運算，本質上就是大量電子開關依照設計好的規則進行切換。</p>
+<h4><strong>第八章：從一顆電晶體到 CPU、GPU 與 AI 晶片</strong></h4>
+<p>如果一顆電晶體只能當作一個開關，那麼數十億個開關組合起來，能做什麼？</p>
+<p>答案是：它們可以組成一台電腦的運算核心。</p>
+<h4><strong>8.1 CPU：電腦的中央處理器</strong></h4>
+<p>CPU（Central Processing Unit）負責執行程式指令。</p>
+<p>例如：</p>
+<ul>
+<li>計算數學。</li>
+<li>判斷條件。</li>
+<li>執行作業系統。</li>
+<li>控制其他硬體。</li>
+<li>管理資料。</li>
+</ul>
+<p>可以把 CPU 想像成一位能夠執行各種工作、負責安排整個團隊的管理者。</p>
+<h4><strong>8.2 GPU：圖形處理器</strong></h4>
+<p>GPU（Graphics Processing Unit）最初主要負責圖形與影像處理。</p>
+<p>例如：</p>
+<ul>
+<li>遊戲畫面。</li>
+<li>3D 模型。</li>
+<li>動畫。</li>
+<li>影像處理。</li>
+</ul>
+<p>GPU 的重要優勢是能夠同時執行大量相似的運算。</p>
+<p>這種平行運算能力，也讓 GPU 成為人工智慧的重要運算設備。</p>
+<h4><strong>8.3 NPU：神經網路處理器</strong></h4>
+<p>NPU（Neural Processing Unit）主要針對人工智慧運算設計。</p>
+<p>例如：</p>
+<ul>
+<li>語音辨識。</li>
+<li>人臉辨識。</li>
+<li>影像分類。</li>
+<li>神經網路推論。</li>
+</ul>
+<p>不同處理器各有專長，並不是單純誰一定比誰快。</p>
+<h4><strong>8.4 記憶體：電腦如何保存資料？</strong></h4>
+<p>電腦不只需要運算，也需要儲存資料。</p>
+<p>常見記憶體包括：</p>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>功能</th>
+<th>特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRAM</td>
+<td>CPU 快取</td>
+<td>速度快，成本及面積較高</td>
+</tr>
+<tr>
+<td>DRAM</td>
+<td>電腦主記憶體</td>
+<td>需要定期更新資料</td>
+</tr>
+<tr>
+<td>NAND Flash</td>
+<td>SSD、隨身碟</td>
+<td>斷電後仍可保存資料</td>
+</tr>
+<tr>
+<td>ROM</td>
+<td>儲存固定或啟動程式</td>
+<td>依種類有不同寫入特性</td>
+</tr>
+</tbody>
+</table>
+<p>這些記憶體也都是半導體技術的成果。</p>
+<h4><strong>第三篇：物理與化學——晶片製造為什麼需要這麼多科學？</strong></h4>
+<h4><strong>第九章：光的科學——為什麼晶片需要光學技術？</strong></h4>
+<p>我們平常看到的光，來自太陽、燈泡、螢幕或其他發光物體。</p>
+<p>但是，光除了讓我們看見東西，還可以用來製造晶片。</p>
+<p>這聽起來可能很奇怪。</p>
+<p>為什麼製造電腦晶片，需要使用光？</p>
+<p>答案是：因為晶片上面的電路非常微小，我們需要一種非常精密的方法，把電路圖案轉移到矽晶圓上。</p>
+<p>這就是光微影技術。</p>
+<h4><strong>9.1 光是一種電磁波</strong></h4>
+<p>光屬於電磁波。</p>
+<p>電磁波除了可見光，還包括：</p>
+<ul>
+<li>無線電波。</li>
+<li>微波。</li>
+<li>紅外線。</li>
+<li>紫外線。</li>
+<li>X 光。</li>
+<li>Gamma 射線。</li>
+</ul>
+<p>這些電磁波主要差別在於波長與頻率。</p>
+<table>
+<thead>
+<tr>
+<th>電磁波</th>
+<th>常見用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無線電波</td>
+<td>廣播、通訊</td>
+</tr>
+<tr>
+<td>微波</td>
+<td>微波爐、雷達、無線通訊</td>
+</tr>
+<tr>
+<td>紅外線</td>
+<td>遙控器、熱影像</td>
+</tr>
+<tr>
+<td>可見光</td>
+<td>人類視覺、照明</td>
+</tr>
+<tr>
+<td>紫外線</td>
+<td>消毒、光化學反應</td>
+</tr>
+<tr>
+<td>X 光</td>
+<td>醫療影像、材料檢測</td>
+</tr>
+</tbody>
+</table>
+<p>不同波長的光，可以執行不同工作。</p>
+<h4><strong>9.2 為什麼光的波長會影響晶片大小？</strong></h4>
+<p>我們可以用兩個例子理解。</p>
+<p>第一個例子是照相。</p>
+<p>如果一台相機的光學系統解析能力不足，就無法清楚拍攝非常細小的物體。</p>
+<p>第二個例子是投影機。</p>
+<p>投影機將影像投射到牆壁上，但如果光學系統的解析能力有限，就無法清楚呈現非常細小的圖案。</p>
+<p>半導體微影也是類似的原理。</p>
+<p>曝光光源波長越短，在適當的光學系統及製程條件下，就越有利於製作細小圖案。</p>
+<p>因此，半導體產業從較長波長的紫外光，逐步發展到 193 nm 深紫外光，再進入 13.5 nm 的極紫外光。</p>
+<h4><strong>9.3 光阻：一種會受到光影響的特殊化學材料</strong></h4>
+<p>光阻（Photoresist）是一種對光敏感的化學材料。</p>
+<p>它可以在受到特定光照射後，改變溶解特性。</p>
+<p>可以將它想像成一種特殊的感光顏料。</p>
+<p>當光照射到特定位置後，這些區域就會發生化學變化。</p>
+<p>接著利用顯影液，就能選擇性地去除部分光阻，留下想要的圖案。</p>
+<p>光阻主要有兩類：</p>
+<ul>
+<li>正光阻：曝光區域通常比較容易被顯影液溶解。</li>
+<li>負光阻：曝光區域通常會變得不容易溶解。</li>
+</ul>
+<p>這個過程結合了光學、化學與精密機械，是現代晶片製造最重要的基礎技術之一。</p>
+<h4><strong>9.4 光的干涉與繞射</strong></h4>
+<p>高中學生還可以進一步學習兩個概念：</p>
+<p><strong>干涉（Interference）</strong></p>
+<p>兩道光波相遇時，可能互相加強，也可能互相抵銷。</p>
+<p><strong>繞射（Diffraction）</strong></p>
+<p>光通過非常狹窄的開口或遇到障礙物時，會產生偏離原本直線傳播方向的現象。</p>
+<p>當電路圖案越來越細微，光的波動特性就會成為微影技術必須面對的重要限制。</p>
+<p>因此，半導體微影不是單純使用一盞很亮的燈，而是需要非常複雜的光學設計與數學計算。</p>
+<h4><strong>第十章：化學的力量——晶片為什麼需要大量化學反應？</strong></h4>
+<p>如果只有矽晶圓，還不能製造晶片。</p>
+<p>我們必須將不同材料放到正確位置，移除不需要的材料，並且改變某些區域的化學組成。</p>
+<p>這些工作都需要化學。</p>
+<h4><strong>10.1 化學反應是什麼？</strong></h4>
+<p>化學反應就是物質透過原子重新排列，形成不同物質的過程。</p>
+<p>例如：</p>
+<p>鐵與氧氣和水分接觸，可能產生鐵鏽。</p>
+<p>木材燃燒，會產生二氧化碳、水蒸氣及其他物質。</p>
+<p>矽與氧氣反應，可以形成二氧化矽。</p>
+<p>這些都是化學反應。</p>
+<h4><strong>10.2 晶片製造為什麼需要清洗？</strong></h4>
+<p>想像一下：</p>
+<p>如果我們要在一張非常精密的玻璃上畫出細小的線條，但玻璃上有灰塵、油污或其他雜質，會發生什麼事？</p>
+<p>圖案可能就會出錯。</p>
+<p>晶片製造更是如此。</p>
+<p>即使非常微小的顆粒，也可能造成電路缺陷。</p>
+<p>因此，晶圓必須經過多次清洗。</p>
+<p>常見清洗方法包括：</p>
+<ul>
+<li>超純水清洗。</li>
+<li>化學溶液清洗。</li>
+<li>表面氧化物去除。</li>
+<li>特殊氣體處理。</li>
+<li>超音波或兆音波輔助清洗。</li>
+</ul>
+<p>這裡涉及化學、流體力學、表面科學與材料科學。</p>
+<h4><strong>10.3 為什麼半導體需要超純水？</strong></h4>
+<p>普通自來水含有各種礦物質、離子、有機物及微粒。</p>
+<p>這些物質可能污染晶圓。</p>
+<p>因此，晶圓廠必須將水處理到極高純度。</p>
+<p>超純水（UPW, Ultrapure Water）會經過多重處理：</p>
+<ol>
+<li>過濾。</li>
+<li>離子交換。</li>
+<li>反滲透。</li>
+<li>紫外線處理。</li>
+<li>脫氣及精密過濾。</li>
+</ol>
+<p>其目標是盡可能去除會影響製程的污染物。</p>
+<p>這也說明了半導體製造與環境工程、水處理工程有密切關係。</p>
+<h4><strong>10.4 酸、鹼與溶劑的應用</strong></h4>
+<p>半導體製造會使用多種化學物質。</p>
+<p>例如：</p>
+<table border="1">
+<thead>
+<tr>
+<th>化學物質類型</th>
+<th>可能用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>酸性溶液</td>
+<td>清洗及移除特定氧化物</td>
+</tr>
+<tr>
+<td>鹼性溶液</td>
+<td>清洗及處理特定污染物</td>
+</tr>
+<tr>
+<td>有機溶劑</td>
+<td>去除光阻與有機殘留物</td>
+</tr>
+<tr>
+<td>特殊氣體</td>
+<td>蝕刻、沉積、摻雜</td>
+</tr>
+<tr>
+<td>前驅物</td>
+<td>化學氣相或原子層沉積</td>
+</tr>
+</tbody>
+</table>
+<p>這些化學品必須依照製程需求選擇。</p>
+<p>不是所有酸都可以用來清洗矽晶圓，也不是所有化學反應都適合半導體製造。</p>
+<p>關鍵在於選擇性（Selectivity）。</p>
+<p>也就是：我們希望某一種材料被移除，其他材料卻盡可能保持完整。</p>
+<h4><strong>10.5 氧化還原反應與材料純化</strong></h4>
+<p>化學中的氧化還原反應（Redox Reaction）也非常重要。</p>
+<p>例如，從二氧化矽取得元素矽，需要透過還原反應移除氧。</p>
+<p>簡化的反應表示如下：</p>
+<p>\[ SiO_2+2C\rightarrow Si+2CO \]</p>
+<p>這是高溫工業製矽過程的簡化表示，實際冶煉反應較複雜。</p>
+<p>這個例子告訴我們：</p>
+<p>半導體製造的起點，其實是一個大型化學工業過程。</p>
+<p>而高純度矽的製造，也必須依靠化學工程技術持續提純。</p>
+<h4><strong>第十一章：晶體與材料科學——為什麼原子排列很重要？</strong></h4>
+<p>我們常常認為，材料只要化學成分相同，性質就應該相同。</p>
+<p>但事實並不是這樣。</p>
+<p>即使使用完全相同的原子，如果排列方式不同，也可能產生不同的材料性質。</p>
+<h4><strong>11.1 單晶、多晶與非晶</strong></h4>
+<p>材料可以依照原子排列方式分成幾種：</p>
+<table border="1">
+<thead>
+<tr>
+<th>類型</th>
+<th>原子排列</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>單晶</td>
+<td>長距離規則排列</td>
+<td>半導體單晶矽</td>
+</tr>
+<tr>
+<td>多晶</td>
+<td>由許多不同方向的小晶粒組成</td>
+<td>多晶矽</td>
+</tr>
+<tr>
+<td>非晶</td>
+<td>缺乏長距離規則排列</td>
+<td>玻璃、非晶矽</td>
+</tr>
+</tbody>
+</table>
+<p>為什麼晶片喜歡使用單晶矽？</p>
+<p>因為規則的晶體結構，有利於控制電子的傳輸特性及製造品質。</p>
+<h4><strong>11.2 晶體缺陷是什麼？</strong></h4>
+<p>想像一個排列整齊的座位表。</p>
+<p>如果有一個座位空著，或者有人坐錯位置，整個排列就會受到影響。</p>
+<p>晶體也會有類似問題。</p>
+<p>例如：</p>
+<ul>
+<li>空缺（Vacancy）：某個原子位置沒有原子。</li>
+<li>間隙原子（Interstitial）：原子出現在正常位置以外。</li>
+<li>位錯（Dislocation）：晶體排列出現線狀錯位。</li>
+<li>雜質（Impurity）：混入不希望存在的元素。</li>
+</ul>
+<p>這些缺陷可能改變材料的電性、機械強度與可靠度。</p>
+<p>在半導體製造中，控制晶體缺陷非常重要。</p>
+<h4><strong>11.3 材料工程不只是選擇矽</strong></h4>
+<p>現代晶片裡面包含很多材料。</p>
+<table border="1">
+<thead>
+<tr>
+<th>材料</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>矽（Si）</td>
+<td>主要半導體通道</td>
+</tr>
+<tr>
+<td>矽鍺（SiGe）</td>
+<td>電晶體結構及應變工程</td>
+</tr>
+<tr>
+<td>二氧化矽（SiO₂）</td>
+<td>絕緣與介電層</td>
+</tr>
+<tr>
+<td>氧化鉿（HfO₂）</td>
+<td>高介電常數閘極材料</td>
+</tr>
+<tr>
+<td>銅（Cu）</td>
+<td>金屬互連</td>
+</tr>
+<tr>
+<td>鈷（Co）</td>
+<td>部分接觸與互連應用</td>
+</tr>
+<tr>
+<td>鎢（W）</td>
+<td>接觸孔及導電填充</td>
+</tr>
+<tr>
+<td>氮化矽（Si₃N₄）</td>
+<td>絕緣、保護與蝕刻停止層</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>11.4 為什麼要使用特殊材料？</strong></h4>
+<p>因為不同材料有不同的特性。</p>
+<p>例如：</p>
+<ul>
+<li>銅導電能力好，適合傳輸電流。</li>
+<li>二氧化矽具有良好的絕緣特性。</li>
+<li>氧化鉿可以提供較高的介電常數。</li>
+<li>鎢具有適合某些高深寬比結構填充的特性。</li>
+<li>矽鍺可以用來調整晶體應變與電晶體特性。</li>
+</ul>
+<p>這就是材料科學在晶片製造中的重要性。</p>
+<h4><strong>第十二章：熱力學與熱傳導——晶片為什麼會發熱？</strong></h4>
+<p>我們使用電腦時，常常會聽到風扇開始轉動。</p>
+<p>如果打開電腦的散熱器，就會發現 CPU 上面通常有金屬散熱片，有些高效能電腦甚至使用液體冷卻系統。</p>
+<p>為什麼？</p>
+<p>因為電子電路運作時，會消耗電能，而其中一部分會轉換成熱。</p>
+<h4><strong>12.1 什麼是熱？</strong></h4>
+<p>熱是由溫度差所驅動的能量傳遞。</p>
+<p>例如：</p>
+<ul>
+<li>熱水放在桌上，會逐漸冷卻。</li>
+<li>冰塊放在室溫環境，會逐漸融化。</li>
+<li>金屬湯匙放進熱湯，會逐漸變熱。</li>
+</ul>
+<p>這些現象都涉及熱傳導與熱平衡。</p>
+<h4><strong>12.2 三種熱傳方式</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>熱傳方式</th>
+<th>原理</th>
+<th>生活例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>傳導</td>
+<td>能量透過物質內部傳遞</td>
+<td>金屬湯匙變熱</td>
+</tr>
+<tr>
+<td>對流</td>
+<td>流體移動帶走熱量</td>
+<td>電腦風扇吹走熱空氣</td>
+</tr>
+<tr>
+<td>輻射</td>
+<td>透過電磁波傳遞能量</td>
+<td>太陽照射地球</td>
+</tr>
+</tbody>
+</table>
+<p>電腦散熱通常會同時利用這三種方式。</p>
+<h4><strong>12.3 為什麼晶片不能一直升溫？</strong></h4>
+<p>因為溫度過高可能造成：</p>
+<ul>
+<li>電晶體漏電增加。</li>
+<li>電路可靠度下降。</li>
+<li>金屬互連老化。</li>
+<li>材料受到熱應力。</li>
+<li>電子元件壽命縮短。</li>
+</ul>
+<p>因此，晶片必須控制工作溫度。</p>
+<h4><strong>12.4 散熱器為什麼通常使用鋁或銅？</strong></h4>
+<p>因為銅與鋁具有良好的熱傳導能力。</p>
+<p>銅的導熱能力通常比鋁好，但重量與成本也較高。</p>
+<p>鋁比較輕，容易加工，因此常被用來製造散熱鰭片。</p>
+<table border="1">
+<thead>
+<tr>
+<th>材料</th>
+<th>導熱特性</th>
+<th>常見用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>銅</td>
+<td>導熱能力高</td>
+<td>CPU 底座、熱管</td>
+</tr>
+<tr>
+<td>鋁</td>
+<td>輕、導熱良好</td>
+<td>散熱鰭片</td>
+</tr>
+<tr>
+<td>石墨</td>
+<td>具有方向性的高導熱能力</td>
+<td>電子產品散熱片</td>
+</tr>
+<tr>
+<td>陶瓷材料</td>
+<td>依材料而異</td>
+<td>電子封裝與絕緣散熱基板</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>12.5 為什麼 AI 晶片特別需要散熱？</strong></h4>
+<p>因為 AI 晶片需要大量電晶體同時進行運算。</p>
+<p>當晶片消耗大量電力時，就會產生大量熱。</p>
+<p>因此，未來高效能 AI 系統可能需要：</p>
+<ul>
+<li>大型散熱器。</li>
+<li>高效能風扇。</li>
+<li>液冷系統。</li>
+<li>冷板（Cold Plate）。</li>
+<li>浸沒式冷卻。</li>
+<li>更高效能的晶片封裝材料。</li>
+</ul>
+<p>這表示半導體科技也與熱力學、流體力學及機械工程密不可分。</p>
+<h4><strong>第十三章：電磁學與磁學——晶片之外還有馬達、喇叭與無線通訊</strong></h4>
+<p>半導體晶片負責運算與控制，但很多電子設備還需要將電能轉換成機械能，或透過電磁波傳送資訊。</p>
+<p>這就涉及電磁學。</p>
+<h4><strong>13.1 電流與磁場</strong></h4>
+<p>當電流通過導線時，周圍會產生磁場。</p>
+<p>這是電磁學的重要基本現象。</p>
+<p>例如：</p>
+<p>將一條導線繞成線圈，再讓電流通過，就可以形成電磁鐵。</p>
+<p>電流越大、線圈圈數越多，在其他條件相同時，通常可以形成更強的磁場。</p>
+<h4><strong>13.2 電動機如何轉動？</strong></h4>
+<p>電動機的基本原理，是利用磁場之間的作用力產生轉動。</p>
+<p>它通常包含：</p>
+<ul>
+<li>定子（Stator）。</li>
+<li>轉子（Rotor）。</li>
+<li>線圈。</li>
+<li>磁鐵或電磁鐵。</li>
+<li>軸承。</li>
+</ul>
+<p>當電流依照適當順序通過線圈，就可以產生旋轉磁場，使轉子轉動。</p>
+<p>這就是電風扇、洗衣機、電動車與工業機器的基礎原理。</p>
+<h4><strong>13.3 晶片如何控制馬達？</strong></h4>
+<p>現代電動車或機器人通常不只是使用一個簡單開關控制馬達。</p>
+<p>它們會利用半導體功率元件，例如：</p>
+<ul>
+<li>MOSFET。</li>
+<li>IGBT。</li>
+<li>SiC MOSFET。</li>
+<li>GaN HEMT。</li>
+</ul>
+<p>這些元件可以高速切換電流，控制馬達的電壓、電流與轉速。</p>
+<p>例如電動車的控制系統，可以根據駕駛踩下加速踏板的程度，調整馬達輸出扭力。</p>
+<p>所以晶片並不是只負責顯示畫面或計算數字，也可以直接控制大型機械設備。</p>
+<h4><strong>13.4 無線通訊與電磁波</strong></h4>
+<p>手機為什麼不需要插上電線，就可以打電話？</p>
+<p>因為手機可以使用天線發送與接收電磁波。</p>
+<p>例如：</p>
+<ul>
+<li>Wi-Fi。</li>
+<li>Bluetooth。</li>
+<li>4G。</li>
+<li>5G。</li>
+<li>GPS。</li>
+</ul>
+<p>晶片負責處理通訊訊號，而天線則負責將電訊號與電磁波互相轉換。</p>
+<p>這裡又結合了半導體、電磁學、訊號處理與天線工程。</p>
+<h4><strong>第四篇：機械工程與精密製造——晶片是如何被製造出來的？</strong></h4>
+<h4><strong>第十四章：半導體工廠為什麼像一座精密實驗室？</strong></h4>
+<p>半導體工廠通常稱為晶圓廠（Fab）。</p>
+<p>走進晶圓廠，會發現工作人員穿著特殊無塵衣，機器手臂搬運晶圓，設備內部則有大量精密機械。</p>
+<p>這是因為半導體製造對環境要求極高。</p>
+<h4><strong>14.1 為什麼需要無塵室？</strong></h4>
+<p>想像一粒灰塵掉在一張白紙上。</p>
+<p>我們很容易看見它。</p>
+<p>但是，如果這粒灰塵掉在只有幾十奈米寬的電路結構上，可能會造成嚴重問題。</p>
+<p>因此，晶圓廠需要無塵室（Cleanroom）。</p>
+<p>無塵室需要控制：</p>
+<ul>
+<li>空氣中的微粒。</li>
+<li>溫度。</li>
+<li>濕度。</li>
+<li>空氣流動。</li>
+<li>化學污染。</li>
+<li>靜電。</li>
+</ul>
+<h4><strong>14.2 空氣過濾技術</strong></h4>
+<p>無塵室會使用高效能空氣過濾系統。</p>
+<p>例如：</p>
+<ul>
+<li>HEPA。</li>
+<li>ULPA。</li>
+</ul>
+<p>這些過濾設備可以去除空氣中的大量微粒。</p>
+<p>同時，無塵室也會設計適當的空氣流動方式，讓污染物不容易停留在晶圓附近。</p>
+<h4><strong>14.3 為什麼晶圓必須精確定位？</strong></h4>
+<p>微影設備必須把不同層的圖案準確對齊。</p>
+<p>如果第一層圖案在某個位置，第二層圖案卻偏移了一點點，就可能造成電路連接錯誤。</p>
+<p>因此，設備必須使用：</p>
+<ul>
+<li>精密平台。</li>
+<li>雷射干涉儀。</li>
+<li>光學量測系統。</li>
+<li>高精度伺服馬達。</li>
+<li>即時位置控制。</li>
+<li>振動抑制系統。</li>
+</ul>
+<p>這些技術和高精度 CNC 工具機、航空航太設備及精密機械非常相似。</p>
+<h4><strong>第十五章：機械手臂、伺服馬達與自動控制</strong></h4>
+<p>半導體工廠有大量自動化設備。</p>
+<p>為什麼需要機器手臂？</p>
+<p>因為晶圓必須在不同製程設備之間移動，而且不能受到污染或碰撞。</p>
+<h4><strong>15.1 什麼是機器手臂？</strong></h4>
+<p>機器手臂由多個機械關節組成。</p>
+<p>它可以：</p>
+<ul>
+<li>旋轉。</li>
+<li>伸縮。</li>
+<li>升降。</li>
+<li>搬運。</li>
+<li>定位。</li>
+</ul>
+<p>這些動作需要馬達與控制器共同完成。</p>
+<h4><strong>15.2 伺服馬達</strong></h4>
+<p>伺服馬達（Servo Motor）可以依照控制訊號，精確控制位置、速度或扭力。</p>
+<p>它通常配合編碼器（Encoder）使用。</p>
+<p>編碼器可以回報馬達目前的位置或旋轉角度。</p>
+<p>例如：</p>
+<p>我們要求機器手臂移動到某個位置。</p>
+<p>控制器會：</p>
+<ol>
+<li>設定目標位置。</li>
+<li>讀取目前位置。</li>
+<li>計算位置誤差。</li>
+<li>調整馬達輸出。</li>
+<li>持續修正直到接近目標位置。</li>
+</ol>
+<p>這就是閉迴路控制（Closed-loop Control）。</p>
+<h4><strong>15.3 PID 控制</strong></h4>
+<p>高中學生可以進一步認識 PID 控制器。</p>
+<p>PID 包含：</p>
+<ul>
+<li>P：比例控制。</li>
+<li>I：積分控制。</li>
+<li>D：微分控制。</li>
+</ul>
+<p>它會根據目前誤差、累積誤差及誤差變化速度，調整控制輸出。</p>
+<p>例如：</p>
+<p>一台設備要將晶圓平台移動到指定位置，但不能超過目標位置太多。</p>
+<p>PID 控制可以協助設備快速、平穩且準確地到達目標。</p>
+<p>這項技術也廣泛應用於：</p>
+<ul>
+<li>無人機。</li>
+<li>自動駕駛。</li>
+<li>機器人。</li>
+<li>工業自動化。</li>
+<li>CNC 工具機。</li>
+<li>溫度控制。</li>
+</ul>
+<h4><strong>15.4 為什麼半導體設備怕震動？</strong></h4>
+<p>想像我們正在用非常細的筆，在一張紙上畫極小的線條。</p>
+<p>如果桌子一直震動，畫出的線條就會歪掉。</p>
+<p>半導體微影設備也是如此。</p>
+<p>晶圓平台即使只有非常微小的位移，也可能影響曝光位置。</p>
+<p>因此，設備需要：</p>
+<ul>
+<li>空氣彈簧。</li>
+<li>主動隔振系統。</li>
+<li>高精度平台。</li>
+<li>低振動馬達。</li>
+<li>精密機械結構。</li>
+</ul>
+<p>這些技術都是機械工程的重要領域。</p>
+<h4><strong>第十六章：流體力學與氣體工程——為什麼晶片需要真空？</strong></h4>
+<p>很多人可能會問：</p>
+<p>半導體工廠為什麼有這麼多密閉的機器？</p>
+<p>因為某些製程必須在特定氣體環境或真空條件下進行。</p>
+<h4><strong>16.1 什麼是真空？</strong></h4>
+<p>真空就是某個空間內的氣體壓力低於一般大氣壓。</p>
+<p>真空不一定代表完全沒有任何原子或分子，而是氣體密度比正常大氣環境低很多。</p>
+<h4><strong>16.2 為什麼需要真空？</strong></h4>
+<p>例如 EUV 光刻機必須在真空環境中傳遞光線，因為空氣會吸收 EUV 光。</p>
+<p>電漿蝕刻設備也需要精確控制氣體壓力與反應條件。</p>
+<p>因此，真空技術在半導體製造中非常重要。</p>
+<h4><strong>16.3 真空設備的核心元件</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>元件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真空幫浦</td>
+<td>移除氣體</td>
+</tr>
+<tr>
+<td>真空閥</td>
+<td>控制氣體流動</td>
+</tr>
+<tr>
+<td>壓力計</td>
+<td>量測壓力</td>
+</tr>
+<tr>
+<td>密封件</td>
+<td>防止外部氣體進入</td>
+</tr>
+<tr>
+<td>氣體流量控制器</td>
+<td>控制特殊氣體流量</td>
+</tr>
+<tr>
+<td>真空腔體</td>
+<td>提供製程空間</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>16.4 電漿是什麼？</strong></h4>
+<p>電漿（Plasma）是物質的一種狀態。</p>
+<p>我們平常熟悉三種狀態：</p>
+<ul>
+<li>固體。</li>
+<li>液體。</li>
+<li>氣體。</li>
+</ul>
+<p>電漿則是氣體中的一部分原子或分子被電離，形成含有電子與離子的帶電粒子集合。</p>
+<p>例如：</p>
+<ul>
+<li>閃電。</li>
+<li>太陽。</li>
+<li>極光。</li>
+<li>霓虹燈。</li>
+<li>電漿蝕刻設備。</li>
+</ul>
+<p>在半導體製造中，可以利用電場使氣體形成電漿，再讓其中的活性粒子與晶圓表面材料反應，完成精密蝕刻。</p>
+<p>這就是電漿物理與化學工程的結合。</p>
+<h4><strong>第十七章：機械加工與奈米級精密度</strong></h4>
+<p>半導體晶圓上的電路非常小。</p>
+<p>我們的眼睛無法直接看清楚這些結構，因此需要使用特殊儀器。</p>
+<h4><strong>17.1 光學顯微鏡</strong></h4>
+<p>利用可見光與透鏡放大物體。</p>
+<p>適合觀察較大的結構與表面缺陷。</p>
+<h4><strong>17.2 電子顯微鏡（SEM）</strong></h4>
+<p>SEM（Scanning Electron Microscope）使用電子束掃描樣品表面，再分析產生的訊號，形成高解析度影像。</p>
+<p>它可以觀察非常細小的電路結構。</p>
+<h4><strong>17.3 原子力顯微鏡（AFM）</strong></h4>
+<p>AFM（Atomic Force Microscope）使用非常細小的探針掃描材料表面。</p>
+<p>透過探針與表面之間的作用力變化，測量表面的高度與形貌。</p>
+<p>這可以幫助研究人員了解材料表面是否平整。</p>
+<h4><strong>17.4 CMP：化學與機械共同完成平坦化</strong></h4>
+<p>CMP 的全名是 Chemical Mechanical Planarization。</p>
+<p>它結合兩種力量：</p>
+<ol>
+<li>化學反應：使表面材料變得容易移除。</li>
+<li>機械研磨：利用研磨墊與微小研磨粒子去除材料。</li>
+</ol>
+<p>這和我們使用砂紙打磨木頭有一點相似。</p>
+<p>但 CMP 的精度遠遠超過一般機械研磨，而且必須控制表面損傷、均勻性及材料選擇性。</p>
+<h4><strong>第五篇：晶片的完整製造旅程</strong></h4>
+<h4><strong>第十八章：從一片矽晶圓到一顆 CPU，究竟經歷哪些步驟？</strong></h4>
+<p>現在我們已經認識原子、電子、光學、化學、材料與機械工程。</p>
+<p>接下來把所有知識連接起來，看看晶片到底是如何製造出來的。</p>
+<h4><strong>18.1 第一步：製造高純度矽晶圓</strong></h4>
+<p>首先從含矽原料中取得矽，再經過精煉與純化，製造單晶矽棒。</p>
+<p>接著將矽棒切割成薄片，經過研磨與拋光，製成晶圓。</p>
+<p>涉及科學：</p>
+<ul>
+<li>化學工程。</li>
+<li>晶體生長。</li>
+<li>熱力學。</li>
+<li>材料科學。</li>
+<li>精密機械加工。</li>
+</ul>
+<h4><strong>18.2 第二步：形成氧化層</strong></h4>
+<p>利用高溫氧化或其他沉積技術，在晶圓表面形成氧化物。</p>
+<p>涉及科學：</p>
+<ul>
+<li>化學反應。</li>
+<li>熱傳導。</li>
+<li>材料科學。</li>
+</ul>
+<h4><strong>18.3 第三步：塗佈光阻</strong></h4>
+<p>將感光材料均勻塗佈在晶圓表面。</p>
+<p>涉及科學：</p>
+<ul>
+<li>化學。</li>
+<li>流體力學。</li>
+<li>表面張力。</li>
+<li>精密旋轉機械。</li>
+</ul>
+<h4><strong>18.4 第四步：曝光與顯影</strong></h4>
+<p>使用光刻機將電路圖案轉移到光阻上。</p>
+<p>涉及科學：</p>
+<ul>
+<li>光學。</li>
+<li>電磁波。</li>
+<li>化學。</li>
+<li>精密定位。</li>
+<li>自動控制。</li>
+</ul>
+<h4><strong>18.5 第五步：蝕刻</strong></h4>
+<p>移除不需要的材料。</p>
+<p>涉及科學：</p>
+<ul>
+<li>化學反應。</li>
+<li>電漿物理。</li>
+<li>流體力學。</li>
+<li>真空技術。</li>
+</ul>
+<h4><strong>18.6 第六步：摻雜</strong></h4>
+<p>利用離子佈植或其他方法，改變矽晶體特定區域的電性。</p>
+<p>涉及科學：</p>
+<ul>
+<li>原子物理。</li>
+<li>電磁學。</li>
+<li>離子加速。</li>
+<li>晶體材料科學。</li>
+</ul>
+<h4><strong>18.7 第七步：沉積薄膜</strong></h4>
+<p>將不同材料沉積在晶圓上，建立電晶體與絕緣結構。</p>
+<p>涉及科學：</p>
+<ul>
+<li>化學氣相沉積。</li>
+<li>物理氣相沉積。</li>
+<li>原子層沉積。</li>
+<li>表面化學。</li>
+</ul>
+<h4><strong>18.8 第八步：研磨與平坦化</strong></h4>
+<p>利用 CMP 讓晶圓表面重新平整。</p>
+<p>涉及科學：</p>
+<ul>
+<li>摩擦學。</li>
+<li>化學。</li>
+<li>機械工程。</li>
+<li>材料科學。</li>
+</ul>
+<h4><strong>18.9 第九步：建立金屬互連</strong></h4>
+<p>將不同電晶體連接起來，形成完整電路。</p>
+<p>涉及科學：</p>
+<ul>
+<li>電子工程。</li>
+<li>電阻與電容。</li>
+<li>電磁學。</li>
+<li>金屬材料。</li>
+<li>電路設計。</li>
+</ul>
+<h4><strong>18.10 第十步：測試與封裝</strong></h4>
+<p>完成晶圓測試後，切割晶片並進行封裝。</p>
+<p>涉及科學：</p>
+<ul>
+<li>電子測試。</li>
+<li>精密切割。</li>
+<li>熱力學。</li>
+<li>機械工程。</li>
+<li>材料可靠度。</li>
+</ul>
+<p><strong>晶片製造所涉及的科學總整理</strong></p>
+<p><strong>物理學</strong></p>
+<p>電子、光、電磁、量子、熱</p>
+<p><strong>化學</strong></p>
+<p>純化、氧化、蝕刻、沉積</p>
+<p><strong>材料科學</strong></p>
+<p>矽、金屬、陶瓷、薄膜</p>
+<p><strong>機械工程</strong></p>
+<p>定位、研磨、搬運、振動</p>
+<p><strong>電機工程</strong></p>
+<p>電路、電晶體、控制、訊號</p>
+<p><strong>光學工程</strong></p>
+<p>微影、曝光、反射、量測</p>
+<p><strong>數學與資訊</strong></p>
+<p>二進位、演算法、模擬、AI</p>
+<p><strong>環境工程</strong></p>
+<p>超純水、空氣過濾、廢氣處理</p>
+<h4><strong>第六篇：未來科技——半導體還能發展到什麼程度？</strong></h4>
+<h4><strong>第十九章：電晶體還能縮小嗎？</strong></h4>
+<p>過去半導體產業主要依靠縮小電晶體，讓同樣大小的晶片可以放進更多電路。</p>
+<p>但當尺寸越來越小，電子的量子特性、漏電、散熱及製造成本，都開始成為重要限制。</p>
+<p>因此，未來的半導體不只是繼續縮小，而是會改變電晶體的形狀。</p>
+<h4><strong>19.1 FinFET：三面控制</strong></h4>
+<p>將原本平面通道改成像魚鰭一樣的突出結構。</p>
+<p>閘極從三個方向控制電流。</p>
+<h4><strong>19.2 GAA：四面環繞</strong></h4>
+<p>將通道做成奈米片或奈米線，讓閘極包圍整個通道。</p>
+<p>這可以進一步改善控制能力。</p>
+<h4><strong>19.3 CFET：上下堆疊</strong></h4>
+<p>將 NMOS 與 PMOS 垂直排列。</p>
+<p>這樣可以減少平面面積，提高邏輯密度。</p>
+<h4><strong>19.4 二維半導體</strong></h4>
+<p>未來可能使用 MoS₂ 等極薄材料，製造更小的電晶體。</p>
+<p>但仍須克服大面積生產、材料缺陷與電極接觸等問題。</p>
+<h4><strong>第二十章：EUV 與 High-NA——未來晶片的微影技術</strong></h4>
+<p>現代晶片的電路越來越細，傳統光學微影逐漸遇到限制。</p>
+<p>EUV 使用 13.5 nm 波長的光。</p>
+<p>High-NA EUV 則透過更高數值孔徑，改善圖案解析能力。</p>
+<p>這些技術需要：</p>
+<ul>
+<li>高精度反射鏡。</li>
+<li>超高真空系統。</li>
+<li>精密光學平台。</li>
+<li>高性能光阻。</li>
+<li>電子束光罩檢測。</li>
+<li>高精度位置控制。</li>
+</ul>
+<p>這裡值得注意的是，未來晶片製造不只是電子工程師的工作。</p>
+<p>還需要物理學家、化學家、材料科學家、光學工程師、機械工程師與軟體工程師共同合作。</p>
+<h4><strong>第二十一章：三維晶片——將晶片像積木一樣堆疊</strong></h4>
+<p>傳統晶片大多是在一片矽晶圓上製造平面的電路結構。</p>
+<p>但是，未來可以將不同功能的晶片堆疊起來。</p>
+<p>例如：</p>
+<ul>
+<li>第一層負責運算。</li>
+<li>第二層負責記憶體。</li>
+<li>第三層負責訊號傳輸。</li>
+<li>其他層負責供電或控制。</li>
+</ul>
+<p>這就像一棟大樓。</p>
+<p>過去我們只能不斷擴大建築物的地面面積。</p>
+<p>未來則可以增加樓層，充分利用垂直空間。</p>
+<p>這種技術稱為 3D IC。</p>
+<p>它的優點是可以縮短部分資料傳輸距離，提高互連密度。</p>
+<p>但缺點是散熱、製程整合與測試會更加困難。</p>
+<h4><strong>第二十二章：人工智慧晶片與新型運算</strong></h4>
+<p>人工智慧需要大量數學運算。</p>
+<p>例如，AI 模型必須進行大量矩陣乘法、資料儲存及資訊傳輸。</p>
+<p>傳統電腦將運算與記憶體分開，資料必須在兩者之間不斷移動。</p>
+<p>這會消耗時間與電力。</p>
+<p>因此，未來研究方向包括：</p>
+<p><strong>1. 記憶體內運算（Compute-in-Memory）</strong></p>
+<p>讓部分運算直接在記憶體中進行，減少資料移動。</p>
+<p><strong>2. 神經形態運算（Neuromorphic Computing）</strong></p>
+<p>模仿生物神經網路的部分運作方式，發展新型低功耗運算架構。</p>
+<p><strong>3. 光子運算（Photonic Computing）</strong></p>
+<p>利用光進行特定訊號處理或運算，探索更高頻寬及降低部分傳輸能耗的可能性。</p>
+<p><strong>4. 量子運算（Quantum Computing）</strong></p>
+<p>利用量子位元進行特定類型的計算。</p>
+<p>但量子電腦並不是普通電腦的全面替代品，而是針對特定問題探索新的計算方式。</p>
+<h4><strong>第七篇：半導體科技如何改變我們的生活？</strong></h4>
+<h4><strong>第二十三章：從晶片到日常生活</strong></h4>
+<p>我們已經認識晶片的製造原理，接下來要了解它如何進入生活。</p>
+<h4><strong>23.1 智慧型手機</strong></h4>
+<p>手機裡面有：</p>
+<ul>
+<li>CPU。</li>
+<li>GPU。</li>
+<li>記憶體。</li>
+<li>無線通訊晶片。</li>
+<li>電源管理晶片。</li>
+<li>影像感測器。</li>
+<li>音訊處理晶片。</li>
+</ul>
+<p>它們共同合作，才能讓手機執行各種功能。</p>
+<h4><strong>23.2 電動車</strong></h4>
+<p>電動車不只是電池與馬達。</p>
+<p>它還需要大量半導體：</p>
+<ul>
+<li>電池管理系統。</li>
+<li>馬達控制器。</li>
+<li>車載電腦。</li>
+<li>感測器。</li>
+<li>通訊系統。</li>
+<li>充電控制器。</li>
+</ul>
+<p>尤其是 SiC（碳化矽）功率半導體，可以在高電壓、高溫及高效率電力轉換方面發揮重要作用。</p>
+<h4><strong>23.3 醫療設備</strong></h4>
+<p>醫療設備使用半導體處理感測訊號及影像。</p>
+<p>例如：</p>
+<ul>
+<li>超音波。</li>
+<li>電腦斷層掃描。</li>
+<li>MRI。</li>
+<li>心電圖。</li>
+<li>血糖感測器。</li>
+</ul>
+<p>這些設備可以協助醫師了解人體內部狀況。</p>
+<h4><strong>23.4 機器人</strong></h4>
+<p>機器人需要晶片進行：</p>
+<ul>
+<li>影像辨識。</li>
+<li>距離測量。</li>
+<li>馬達控制。</li>
+<li>路徑規劃。</li>
+<li>平衡控制。</li>
+<li>人機互動。</li>
+</ul>
+<p>所以機器人其實是電子工程、機械工程、資訊工程及人工智慧共同合作的產物。</p>
+<h4><strong>23.5 太空科技</strong></h4>
+<p>人造衛星、太空探測器與火箭，也需要半導體。</p>
+<p>但是太空環境具有特殊挑戰：</p>
+<ul>
+<li>高低溫變化。</li>
+<li>輻射。</li>
+<li>真空。</li>
+<li>振動。</li>
+<li>長時間無法維修。</li>
+</ul>
+<p>因此，太空電子設備必須經過特殊設計與可靠度測試。</p>
+<p>這也是材料科學、電子工程與機械工程的重要應用。</p>
+<h4><strong>第八篇：動手做科學——從簡單實驗理解晶片原理</strong></h4>
+<p>科學不應該只是閱讀文字。</p>
+<p>最好的學習方式，是自己動手觀察現象，再思考背後的原理。</p>
+<p>以下安排由簡單到進階的實驗，讓不同年齡的學生都能參與。</p>
+<h4><strong>第二十四章：國小程度——認識電、光與材料</strong></h4>
+<p><strong>實驗一：電池與 LED 小燈</strong></p>
+<p>國小高年級</p>
+<ul>
+<li>材料：低電壓電池、LED、適當限流電阻、電線。</li>
+<li>觀察：LED 接對方向會亮，反過來通常不亮。</li>
+<li>學習：電路、電流、電阻、二極體。</li>
+</ul>
+<p><strong>實驗二：磁鐵與磁力線</strong></p>
+<p>國小</p>
+<ul>
+<li>材料：磁鐵、紙張、鐵粉或安全的磁力線觀察器。</li>
+<li>觀察：磁鐵周圍有看不見的磁場。</li>
+<li>學習：磁學與電動機的基礎。</li>
+</ul>
+<p><strong>實驗三：簡易水過濾</strong></p>
+<p>國小</p>
+<ul>
+<li>材料：透明容器、砂石、濾紙、水。</li>
+<li>觀察：不同大小的顆粒可以被不同方式過濾。</li>
+<li>學習：材料、過濾與半導體超純水概念。</li>
+<li>注意：過濾後的水不可飲用。</li>
+</ul>
+<p><strong>實驗四：光的分解</strong></p>
+<p>國小、國中</p>
+<ul>
+<li>材料：三稜鏡或光譜觀察器。</li>
+<li>觀察：白光可以分解成不同顏色。</li>
+<li>學習：光學、波長與電磁波。</li>
+<li>注意：不可直視太陽。</li>
+</ul>
+<h4><strong>第二十五章：國中程度——了解電子元件</strong></h4>
+<p><strong>實驗五：利用按鈕控制 LED</strong></p>
+<ul>
+<li>材料：Arduino、LED、電阻、按鈕、麵包板。</li>
+<li>觀察：按下按鈕，LED 亮起。</li>
+<li>學習：數位輸入、輸出、邏輯控制。</li>
+</ul>
+<p><strong>實驗六：用電晶體控制燈泡</strong></p>
+<ul>
+<li>材料：NPN 電晶體、LED、電阻、低電壓電源。</li>
+<li>觀察：小電流控制較大的負載電流。</li>
+<li>學習：電晶體放大與開關原理。</li>
+</ul>
+<p><strong>實驗七：溫度如何改變電阻？</strong></p>
+<ul>
+<li>材料：NTC 熱敏電阻、電阻、萬用電表。</li>
+<li>觀察：溫度改變時，電阻值也改變。</li>
+<li>學習：材料特性與感測器。</li>
+</ul>
+<h4><strong>第二十六章：高中程度——理解半導體的物理原理</strong></h4>
+<p><strong>實驗八：測量二極體的電流與電壓</strong></p>
+<ul>
+<li>材料：二極體、限流電阻、可調低電壓電源、萬用電表。</li>
+<li>觀察：正向與反向偏壓下的電流差異。</li>
+<li>學習：PN 接面與電流電壓特性。</li>
+</ul>
+<p><strong>實驗九：光線如何影響電子元件？</strong></p>
+<ul>
+<li>材料：光電二極體、光源、電表。</li>
+<li>觀察：光照強度改變時，光電流也會改變。</li>
+<li>學習：光電效應、半導體感光。</li>
+</ul>
+<p><strong>實驗十：MOSFET 電壓控制實驗</strong></p>
+<ul>
+<li>材料：低電壓 MOSFET、電阻、LED、電源。</li>
+<li>觀察：改變閘極電壓，負載電流隨之改變。</li>
+<li>學習：電場控制、電晶體開關。</li>
+</ul>
+<p><strong>實驗十一：比較不同材料的散熱能力</strong></p>
+<ul>
+<li>材料：鋁片、銅片、溫度感測器、低功率熱源。</li>
+<li>觀察：不同材料的溫度變化。</li>
+<li>學習：熱傳導、比熱、熱阻。</li>
+</ul>
+<p><strong>實驗安全提醒：</strong> 所有電子實驗都使用電池或安全的低電壓電源，不要直接接觸市電。不要自行操作半導體工廠使用的強酸、強鹼、特殊氣體、真空設備或高溫設備。這些工作必須由受過專業訓練的人員在合格設施內進行。</p>
+<h4><strong>第九篇：跨領域科學知識地圖</strong></h4>
+<h4><strong>第二十七章：學習半導體，需要學會哪些學校課程？</strong></h4>
+<p>這是整份教材非常重要的一章。</p>
+<p>很多學生會覺得物理、化學、數學、生物與資訊是彼此獨立的學科。</p>
+<p>但半導體恰好是一個很好的例子，讓我們看見這些學科如何組合起來解決真實世界的問題。</p>
+<h4><strong>27.1 半導體與國小自然科學的關係</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>國小學習內容</th>
+<th>可以連結的半導體知識</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物質與材料</td>
+<td>矽、銅、塑膠、玻璃</td>
+</tr>
+<tr>
+<td>電與磁</td>
+<td>電流、電路、馬達</td>
+</tr>
+<tr>
+<td>光與影</td>
+<td>光微影、光學</td>
+</tr>
+<tr>
+<td>溫度與熱</td>
+<td>晶片散熱</td>
+</tr>
+<tr>
+<td>水與空氣</td>
+<td>超純水、無塵室</td>
+</tr>
+<tr>
+<td>力與運動</td>
+<td>機械手臂、晶圓搬運</td>
+</tr>
+</tbody>
+</table>
+<p>國小階段最重要的不是背誦專業名詞，而是建立一個觀念：</p>
+<p><strong>我們生活中的科技產品，都有其背後的自然科學原理。</strong></p>
+<h4><strong>27.2 半導體與國中課程的關係</strong></h4>
+<table border="1">
+<thead>
+<tr>
+<th>學科</th>
+<th>重要概念</th>
+<th>半導體應用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理</td>
+<td>電壓、電流、電阻</td>
+<td>電晶體與電路</td>
+</tr>
+<tr>
+<td>物理</td>
+<td>光的傳播</td>
+<td>光微影</td>
+</tr>
+<tr>
+<td>物理</td>
+<td>熱傳導</td>
+<td>晶片散熱</td>
+</tr>
+<tr>
+<td>化學</td>
+<td>原子、元素</td>
+<td>矽材料</td>
+</tr>
+<tr>
+<td>化學</td>
+<td>化學反應</td>
+<td>氧化與蝕刻</td>
+</tr>
+<tr>
+<td>數學</td>
+<td>比例與函數</td>
+<td>電路計算</td>
+</tr>
+<tr>
+<td>數學</td>
+<td>二進位</td>
+<td>數位電路</td>
+</tr>
+<tr>
+<td>資訊</td>
+<td>程式設計</td>
+<td>晶片控制</td>
+</tr>
+<tr>
+<td>生物</td>
+<td>感官與神經</td>
+<td>感測器與神經網路</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>27.3 半導體與高中課程的關係</strong></h4>
+<p>高中階段可以開始接觸更深入的知識。</p>
+<table border="1">
+<thead>
+<tr>
+<th>學科</th>
+<th>進階知識</th>
+<th>半導體應用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理</td>
+<td>電磁學</td>
+<td>電晶體、訊號</td>
+</tr>
+<tr>
+<td>物理</td>
+<td>量子力學</td>
+<td>能帶、穿隧效應</td>
+</tr>
+<tr>
+<td>物理</td>
+<td>波動與光學</td>
+<td>EUV 微影</td>
+</tr>
+<tr>
+<td>物理</td>
+<td>熱力學</td>
+<td>晶圓製程與散熱</td>
+</tr>
+<tr>
+<td>化學</td>
+<td>化學平衡</td>
+<td>材料純化</td>
+</tr>
+<tr>
+<td>化學</td>
+<td>氧化還原</td>
+<td>矽製造</td>
+</tr>
+<tr>
+<td>化學</td>
+<td>反應速率</td>
+<td>蝕刻與沉積</td>
+</tr>
+<tr>
+<td>化學</td>
+<td>電化學</td>
+<td>電鍍、材料加工</td>
+</tr>
+<tr>
+<td>數學</td>
+<td>微積分</td>
+<td>電路與製程模擬</td>
+</tr>
+<tr>
+<td>數學</td>
+<td>統計</td>
+<td>晶圓良率與缺陷分析</td>
+</tr>
+<tr>
+<td>資訊</td>
+<td>演算法</td>
+<td>CPU、GPU、AI</td>
+</tr>
+<tr>
+<td>工程</td>
+<td>自動控制</td>
+<td>精密機械與機器手臂</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>第二十八章：從基礎到專業的學習路線</strong></h4>
+<p>建議將半導體知識分成四個層次，讓學生逐漸從生活常識進入專業工程。</p>
+<p>第一層</p>
+<p><strong>生活科學：國小階段</strong></p>
+<ul>
+<li>
+<p>什麼是電？</p>
+</li>
+<li>
+<p>什麼是光？</p>
+</li>
+<li>
+<p>什麼是磁鐵？</p>
+</li>
+<li>
+<p>不同材料有什麼差異？</p>
+</li>
+<li>
+<p>為什麼手機會發熱？</p>
+<p>學習目標：建立對自然現象的好奇心。</p>
+</li>
+</ul>
+<p>第二層</p>
+<p><strong>電子與材料：國中階段</strong></p>
+<ul>
+<li>
+<p>電壓、電流與電阻。</p>
+</li>
+<li>
+<p>原子與電子。</p>
+</li>
+<li>
+<p>導體、絕緣體、半導體。</p>
+</li>
+<li>
+<p>二極體與電晶體。</p>
+</li>
+<li>
+<p>二進位與邏輯閘。</p>
+<p>學習目標：理解電子元件如何控制電流。</p>
+</li>
+</ul>
+<p>第三層</p>
+<p><strong>半導體物理與化學：高中階段</strong></p>
+<ul>
+<li>
+<p>能帶與能隙。</p>
+</li>
+<li>
+<p>PN 接面與摻雜。</p>
+</li>
+<li>
+<p>光電效應。</p>
+</li>
+<li>
+<p>電磁學與量子概念。</p>
+</li>
+<li>
+<p>化學反應與材料結構。</p>
+<p>學習目標：理解半導體為什麼具有特殊電性。</p>
+</li>
+</ul>
+<p>第四層</p>
+<p><strong>工程與製程：大學及專業階段</strong></p>
+<ul>
+<li>
+<p>MOSFET、FinFET、GAA。</p>
+</li>
+<li>
+<p>光微影、蝕刻與沉積。</p>
+</li>
+<li>
+<p>晶圓製造與製程整合。</p>
+</li>
+<li>
+<p>EDA 與 IC 設計。</p>
+</li>
+<li>
+<p>先進封裝與三維晶片。</p>
+<p>學習目標：了解如何設計與製造真正的半導體產品。</p>
+</li>
+</ul>
+<h4><strong>第二十九章：未來想從事半導體工作，可以學習哪些專業？</strong></h4>
+<p>半導體產業並不只有電子工程師。</p>
+<p>它其實需要非常多不同專業的人才。</p>
+<table border="1">
+<thead>
+<tr>
+<th>專業領域</th>
+<th>主要工作</th>
+<th>必要知識</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電子工程</td>
+<td>IC 設計、電路設計</td>
+<td>電子學、電路學</td>
+</tr>
+<tr>
+<td>電機工程</td>
+<td>電力、馬達、控制</td>
+<td>電磁學、控制理論</td>
+</tr>
+<tr>
+<td>材料工程</td>
+<td>半導體材料開發</td>
+<td>材料物理、材料化學</td>
+</tr>
+<tr>
+<td>化學工程</td>
+<td>薄膜、純化、蝕刻</td>
+<td>化學反應、熱力學</td>
+</tr>
+<tr>
+<td>機械工程</td>
+<td>設備、精密平台</td>
+<td>機械設計、流體力學</td>
+</tr>
+<tr>
+<td>光電工程</td>
+<td>微影、光學設備</td>
+<td>光學、電磁波</td>
+</tr>
+<tr>
+<td>物理</td>
+<td>元件原理、材料研究</td>
+<td>固態物理、量子力學</td>
+</tr>
+<tr>
+<td>資訊工程</td>
+<td>IC 軟體、EDA、AI</td>
+<td>演算法、程式設計</td>
+</tr>
+<tr>
+<td>工業工程</td>
+<td>生產管理、良率</td>
+<td>統計、最佳化</td>
+</tr>
+<tr>
+<td>環境工程</td>
+<td>廢水、廢氣、污染控制</td>
+<td>環境化學、流體力學</td>
+</tr>
+</tbody>
+</table>
+<p>這裡有一個很重要的觀念：</p>
+<p>如果一位學生喜歡機械，不代表他不能進入半導體產業。</p>
+<p>如果一位學生喜歡化學，也不代表他只能從事化學實驗。</p>
+<p>事實上，半導體製造設備、晶圓材料、化學製程與環境控制，都需要這些專業。</p>
+<h4><strong>第十篇：科學思考與課後練習</strong></h4>
+<h4><strong>第三十章：二十個值得思考的問題</strong></h4>
+<p>以下題目可以作為國小、國中與高中學生的課堂討論、閱讀測驗或科學報告題目。</p>
+<p><strong>半導體科學自我測驗</strong></p>
+<p>選擇適合的程度，先自己思考，再點開答案。</p>
+<p>全部國小國中高中</p>
+<p>已查看 0 / 20 題答案</p>
+<p>重設答案</p>
+<p>國小</p>
+<p>1. 為什麼銅適合做電線，而橡膠適合做電線外皮？</p>
+<p>查看答案</p>
+<p>國小</p>
+<p>2. 為什麼矽可以製造電腦晶片？</p>
+<p>查看答案</p>
+<p>國小</p>
+<p>3. 原子由哪些主要粒子組成？</p>
+<p>查看答案</p>
+<p>國小</p>
+<p>4. 什麼是半導體？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>5. 電壓、電流與電阻分別代表什麼？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>6. 為什麼電腦使用 0 與 1？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>7. 什麼是電晶體？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>8. 什麼是 N 型與 P 型半導體？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>9. PN 接面為什麼能製成二極體？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>10. 為什麼晶圓需要非常高的純度？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>11. 什麼是光微影？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>12. 為什麼先進微影需要 EUV？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>13. 為什麼晶圓廠需要無塵室？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>14. 為什麼晶片需要散熱？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>15. 為什麼使用單晶矽？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>16. 什麼是 FinFET？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>17. 什麼是 GAA？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>18. 為什麼晶片需要先進封裝？</p>
+<p>查看答案</p>
+<p>國中</p>
+<p>19. 為什麼半導體需要機械工程？</p>
+<p>查看答案</p>
+<p>高中</p>
+<p>20. 為什麼未來半導體不只是縮小電晶體？</p>
+<p>查看答案</p>
+<h4><strong>第三十一章：小型專題研究——如果我是半導體工程師</strong></h4>
+<p>學習科學最有價值的方式之一，就是自己提出問題並嘗試解決。</p>
+<p>以下可以作為學校科展、自然科學報告或跨領域 STEM 專題。</p>
+<table border="1">
+<thead>
+<tr>
+<th>專題名稱</th>
+<th>研究問題</th>
+<th>涉及科學</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>為什麼晶片會發熱？</td>
+<td>不同運算負載如何影響溫度？</td>
+<td>電子、熱力學</td>
+</tr>
+<tr>
+<td>哪種材料散熱較好？</td>
+<td>比較銅、鋁及其他材料</td>
+<td>材料、熱傳</td>
+</tr>
+<tr>
+<td>如何製造自動化晶圓搬運車？</td>
+<td>如何定位及控制移動？</td>
+<td>機械、程式</td>
+</tr>
+<tr>
+<td>光線如何影響感測器？</td>
+<td>光強度與電流有何關係？</td>
+<td>光學、半導體</td>
+</tr>
+<tr>
+<td>如何設計一個簡單 CPU？</td>
+<td>如何利用邏輯閘執行加法？</td>
+<td>數位電子、數學</td>
+</tr>
+<tr>
+<td>如何降低電路功耗？</td>
+<td>改變電壓及切換頻率的影響</td>
+<td>電機、物理</td>
+</tr>
+<tr>
+<td>如何利用感測器控制馬達？</td>
+<td>感測資料如何轉換成動作？</td>
+<td>電機、機械</td>
+</tr>
+<tr>
+<td>如何設計無塵室？</td>
+<td>如何控制微粒與空氣流動？</td>
+<td>流體、環境工程</td>
+</tr>
+<tr>
+<td>如何製造更好的散熱系統？</td>
+<td>比較風冷與液冷</td>
+<td>機械、熱力學</td>
+</tr>
+<tr>
+<td>如何利用 AI 辨識晶圓缺陷？</td>
+<td>如何訓練影像辨識模型？</td>
+<td>資訊、數學、AI</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>第十一篇：半導體科學辭典</strong></h4>
+<h4><strong>第三十二章：重要專業名詞中英文對照</strong></h4>
+<p>以下整理出閱讀半導體相關新聞、教科書及技術資料時，最常遇到的名詞。</p>
+<table border="1">
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+<th>簡單解釋</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半導體</td>
+<td>Semiconductor</td>
+<td>可以控制導電能力的材料</td>
+</tr>
+<tr>
+<td>晶片</td>
+<td>Chip</td>
+<td>將電子電路整合在一起的元件</td>
+</tr>
+<tr>
+<td>晶圓</td>
+<td>Wafer</td>
+<td>製造晶片的薄片基板</td>
+</tr>
+<tr>
+<td>矽</td>
+<td>Silicon</td>
+<td>常用半導體材料</td>
+</tr>
+<tr>
+<td>電子</td>
+<td>Electron</td>
+<td>帶負電的基本粒子</td>
+</tr>
+<tr>
+<td>電洞</td>
+<td>Hole</td>
+<td>半導體中的有效正電載子</td>
+</tr>
+<tr>
+<td>摻雜</td>
+<td>Doping</td>
+<td>加入少量元素改變電性</td>
+</tr>
+<tr>
+<td>電晶體</td>
+<td>Transistor</td>
+<td>電子開關或放大元件</td>
+</tr>
+<tr>
+<td>二極體</td>
+<td>Diode</td>
+<td>具有方向性導電特性的元件</td>
+</tr>
+<tr>
+<td>電壓</td>
+<td>Voltage</td>
+<td>電位差</td>
+</tr>
+<tr>
+<td>電流</td>
+<td>Current</td>
+<td>電荷流動率</td>
+</tr>
+<tr>
+<td>電阻</td>
+<td>Resistance</td>
+<td>阻礙電流的程度</td>
+</tr>
+<tr>
+<td>電容</td>
+<td>Capacitance</td>
+<td>儲存電荷的能力</td>
+</tr>
+<tr>
+<td>電感</td>
+<td>Inductance</td>
+<td>與磁場及電流變化相關的特性</td>
+</tr>
+<tr>
+<td>微影</td>
+<td>Lithography</td>
+<td>將電路圖案轉移到晶圓</td>
+</tr>
+<tr>
+<td>光阻</td>
+<td>Photoresist</td>
+<td>對光敏感的材料</td>
+</tr>
+<tr>
+<td>蝕刻</td>
+<td>Etching</td>
+<td>移除指定材料</td>
+</tr>
+<tr>
+<td>沉積</td>
+<td>Deposition</td>
+<td>在表面形成材料薄膜</td>
+</tr>
+<tr>
+<td>氧化</td>
+<td>Oxidation</td>
+<td>形成氧化物</td>
+</tr>
+<tr>
+<td>離子佈植</td>
+<td>Ion Implantation</td>
+<td>將摻雜離子植入材料</td>
+</tr>
+<tr>
+<td>退火</td>
+<td>Annealing</td>
+<td>透過熱處理改變材料結構與狀態</td>
+</tr>
+<tr>
+<td>原子層沉積</td>
+<td>ALD</td>
+<td>逐層沉積薄膜</td>
+</tr>
+<tr>
+<td>極紫外光</td>
+<td>EUV</td>
+<td>13.5 nm 微影光源</td>
+</tr>
+<tr>
+<td>鰭式電晶體</td>
+<td>FinFET</td>
+<td>使用鰭狀通道的電晶體</td>
+</tr>
+<tr>
+<td>環繞式閘極</td>
+<td>GAA</td>
+<td>閘極環繞通道的電晶體</td>
+</tr>
+<tr>
+<td>互補式電晶體堆疊</td>
+<td>CFET</td>
+<td>垂直堆疊 NMOS 與 PMOS</td>
+</tr>
+<tr>
+<td>先進封裝</td>
+<td>Advanced Packaging</td>
+<td>高密度整合不同晶片</td>
+</tr>
+<tr>
+<td>混合鍵合</td>
+<td>Hybrid Bonding</td>
+<td>以介電層與金屬直接鍵合</td>
+</tr>
+<tr>
+<td>晶片小晶粒</td>
+<td>Chiplet</td>
+<td>可整合成大型系統的功能晶粒</td>
+</tr>
+<tr>
+<td>高頻寬記憶體</td>
+<td>HBM</td>
+<td>透過堆疊提供高資料頻寬</td>
+</tr>
+<tr>
+<td>製程良率</td>
+<td>Yield</td>
+<td>合格產品占總產出的比例</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>結語：一顆晶片，其實就是人類科學知識的縮影</strong></h4>
+<p>回顧整份教材，我們從一顆原子開始，認識電子、質子與中子，接著理解矽的晶體結構、電子與電洞，逐步了解導體、絕緣體與半導體的差異。</p>
+<p>然後，我們進入電子工程，認識電壓、電流、電阻、二極體、電晶體與數位邏輯，了解電腦為什麼能夠利用 0 和 1 執行複雜運算。</p>
+<p>接下來，又從光學與化學出發，理解光微影、光阻、氧化、蝕刻、沉積及晶圓純化。</p>
+<p>我們也學習了材料科學，知道為什麼矽需要具有規則的晶體結構，為什麼晶片需要銅、鋁、陶瓷及特殊介電材料。</p>
+<p>最後，再將視野擴大到機械工程、精密定位、真空設備、機器手臂、熱傳導與先進封裝，理解一座現代晶圓廠其實是一個跨越許多科學領域的巨大工程系統。</p>
+<p>這裡有一個值得所有學生思考的問題：</p>
+<p><strong>為什麼人類可以利用一種從普通礦物中提煉出來的元素，製造出能夠閱讀文字、計算數學、播放音樂、控制飛機、駕駛汽車，甚至協助人類研究宇宙的機器？</strong></p>
+<p>答案並不是因為矽本身具有神奇力量，而是因為人類逐漸理解了自然界的規律，並且學會利用這些規律。</p>
+<p>物理學讓我們了解電子與光如何運作。</p>
+<p>化學讓我們知道如何改變物質。</p>
+<p>材料科學讓我們能夠選擇與設計更好的材料。</p>
+<p>數學讓我們能夠計算與預測。</p>
+<p>電機工程讓我們能夠控制電流與訊號。</p>
+<p>機械工程讓我們能夠製造精密設備。</p>
+<p>資訊科學則讓這些電子元件真正具備運算與思考的能力。</p>
+<p>這些知識彼此連結，才形成了今天的半導體文明。</p>
+<p>我認為，讓學生認識半導體，最重要的目的並不是要每個人都成為晶片工程師，而是讓學生明白：</p>
+<p><strong>科學不是課本裡彼此分開的科目，而是人類用來理解世界、解決問題及創造新科技的一套完整方法。</strong></p>
+<p>當一位小學生能夠從電池點亮一顆 LED 開始，逐漸理解電晶體、電腦與人工智慧；當一位高中生能夠把物理、化學與數學知識連結到晶片製造；他就已經開始具備跨領域科學思考的能力。</p>
+<p>這種能力，將比單純記住多少個半導體專業名詞更加重要。</p>
+<h4><strong>建議搭配的免費學習資源</strong></h4>
+<p>以下資源適合將本教材延伸成長期的自學課程。</p>
+<p><a href="https://images.openai.com/static-rsc-4/wqo67a8lDQe1fFhqgJAH4YFIj1ETemYkGa5Drc28W8tSF1T-uOEn00UwmDiCUIC1j7DT58UjXjyRPguOlFfDLKtomg-T4Up36Taf7m4E6LVtrrij-E1CAmwi8db-dNmEeoH9e8EJ4vcFoeNoojlLs6uu3e-272HwL2wnaUpN5xM?purpose=inline">PHYSICS 1 KHAN ACADEMY</a></p>
+<p><strong>Khan Academy</strong></p>
+<p>適合學習物理、化學、數學與電學基礎。</p>
+<p><a href="https://www.khanacademy.org/?utm_source=chatgpt.com">免費學習平台</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/V0pw_PxdXJJIFc2P-nt1aqLueEzfwAJ4aoTxlll8weqfJY3K5MV1wkwe8Lf0SGyTZxkFi_Zel63UjMPf1laktEcGQp90OpcvB2DZEPVsYgHPV9fPwpywQP1Tdnw9I49Vfp6ga9MmsiA9HLlPrm600Vz07E4bJRaVXGCk-qcyod8?purpose=inline">@phetsims.bsky.social on Bluesky</a></p>
+<p><strong>PhET Interactive Simulations</strong></p>
+<p>可以透過互動模擬學習電路、電磁學、原子與分子。</p>
+<p><a href="https://phet.colorado.edu/zh_TW/?utm_source=chatgpt.com">中文互動科學模擬</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/PwHvNr92aXCVcgQt7kkERbcW3WTdr27Gts4Cs9jP7wF8Hlg8VfdpG0IP_9aML8RcNZA49QgkAfWO7UKgWkH-wbacDLnlFmqPgtAbfZlhH60n-eMCOxPUf99ixmbl3kzO07sxpmgR68tYTXMLPdKhqpAvSWhh29-1Mu7SsGGYttg?purpose=inline">Lectures on Dynamic Systems and Control – Munther Dahleh Research Group</a></p>
+<p><strong>MIT OpenCourseWare</strong></p>
+<p>適合進一步學習半導體物理、電子學、材料科學及工程。</p>
+<p><a href="https://ocw.mit.edu/?utm_source=chatgpt.com">MIT 開放課程</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/4zJRi5_j_lNYpG_zuiHjWqhnj3dqdVxyC7fuLoX_26FK4aBgpJ3BJAjuRTkbZDz2ipS_S4VJw6_KFFvTprzy8Bdq3TnHpGFnv-e3aBsoLAuthFeqyWCjcsbiVaS2k2Zj0uDtCc9Zd38XRRp5M89pBx_tOyMqeQ2AXdDxxA9LP0A?purpose=inline">Nvidia, AMD, Broadcom Stocks Climb -- ASML Earnings Spark AI Chip Rally</a></p>
+<p><strong>ASML</strong></p>
+<p>了解光微影、EUV、High-NA 及半導體製造設備。</p>
+<p><a href="https://www.asml.com/en/technology?utm_source=chatgpt.com">半導體微影技術介紹</a></p>
+<p><a href="https://images.openai.com/static-rsc-4/Eu8GTJ8hoK6av6feAIeAUB4MdhFEk9P4wv6pbFHsfSu5J5NEQKhI5tBuTLyyGj_182erYfZQjSCaTDKOYrLfUTDi6wGXKfgBYzVQLXfJEvKRoszeARGC6BsWvodDgOQKfYA8YmkAZOarha65s_8v6Uv7kwuOwye18hGnElMbp5w?purpose=inline">Imec: world-leading research center for nano- and digital tech | Invest in Flanders</a></p>
+<p><strong>imec</strong></p>
+<p>了解未來電晶體、三維整合、材料與先進製程研究。</p>
+<p><a href="https://www.imec-int.com/en?utm_source=chatgpt.com">半導體前沿研究</a></p>
+<p><strong>教材使用建議：</strong> 國小學生可以先閱讀第一至第七章及實驗篇；國中學生可以完整閱讀前四篇；高中學生則適合閱讀全部內容，並搭配數學計算、電路實驗與半導體技術研究，作為一套跨領域 STEM 自主學習教材。</p>
+<hr>
+<h4>從一把沙到一顆晶片：半導體的科學之旅</h4>
+<h4>序章：口袋裡的奇蹟</h4>
+<p>你每天使用的手機、遊戲機、悠遊卡，甚至電鍋裡面，都藏著晶片。有些晶片只有指甲大小，卻裝了上百億個「開關」。如果每秒數一個，要數三百年以上才數得完一百億個。</p>
+<p>更神奇的是，做晶片的主要材料「矽」，就來自沙子裡常見的成分。一把沙怎麼變成會計算、會拍照、會聽懂你說話的晶片？答案需要物理、化學、材料、電子、電機、光學與機械一起合作。</p>
+<h4>第一章：電是什麼？</h4>
+<p><strong>萬物由原子組成。原子中心是帶正電的原子核，外圍是帶負電的電子。當大量電子朝同一方向移動，就形成電流</strong>。</p>
+<p>我們可以把電路想像成水管系統：</p>
+<ul>
+<li><strong>電壓</strong>像水壓，是推動電荷的力量。</li>
+<li><strong>電流</strong>像水流量，代表每秒通過多少電荷。</li>
+<li><strong>電阻</strong>像水管中的狹窄處，會阻礙流動。</li>
+</ul>
+<p>三者的關係稱為<strong>歐姆定律</strong>：V = I × R（電壓 = 電流 × 電阻）。例如 3 伏特的電壓接上 300 歐姆的電阻，電流就是 0.01 安培。</p>
+<p>電流通過電阻會發熱，所以手機玩久了會發燙。如何讓晶片算得快又不太熱，是工程師長年的挑戰。</p>
+<h4>第二章：半導體，聽話的材料</h4>
+<p>銅和鋁容易導電，稱為<strong>導體</strong>；橡膠和玻璃很難導電，稱為<strong>絕緣體</strong>。<strong>半導體</strong>介於兩者之間，而且它的導電能力可以被控制，這正是它珍貴的地方。</p>
+<p>秘密藏在電子的位置。矽原子最外層有 4 個電子，會和鄰居兩兩共用，手牽手排成整齊的晶體。物理學家用「能帶」來描述：電子平常待在「價帶」，好比坐滿的一樓；要能自由移動，得跳上「傳導帶」，好比空曠的二樓。兩層之間的距離叫<strong>能隙</strong>。導體幾乎不用爬樓梯，絕緣體的樓梯太高，半導體的高度則剛剛好，給一點熱、光或電壓就能改變狀況。</p>
+<p>科學家還會故意在矽裡加入極少量的其他原子，稱為<strong>摻雜</strong>：</p>
+<ul>
+<li>加入<strong>磷</strong>（最外層 5 個電子），會多出一個可以跑的電子，形成 <strong>N 型</strong>半導體。</li>
+<li>加入<strong>硼</strong>（最外層 3 個電子），會少一個電子，留下一個「電洞」，形成 <strong>P 型</strong>半導體。</li>
+</ul>
+<p>電洞就像停車場的空位：旁邊的車依序補位，看起來就像空位在移動。</p>
+<h4>第三章：二極體與電晶體</h4>
+<p>把 P 型和 N 型接在一起，就得到<strong>二極體</strong>。它像單向閥，電流容易從一個方向通過，反方向幾乎不通。<strong>LED 燈</strong>就是會發光的二極體：電子掉進電洞時，把能量變成光放出來。反過來，<strong>太陽能電池</strong>則是吸收光，產生電。</p>
+<p><strong>電晶體</strong>是晶片的主角。最常見的一種叫 <strong>MOSFET</strong>，有三個重要部位：源極（入口）、汲極（出口）和閘極（控制鈕）。在閘極加上電壓，會產生電場，在入口與出口之間吸引出一條通道，電流就能通過；拿掉電壓，通道消失。它就是一個沒有機械零件、每秒可以切換數十億次的開關。</p>
+<p>1947 年，美國貝爾實驗室發明第一個電晶體；1958 年，Jack Kilby 做出第一個<strong>積體電路</strong>，把多個元件做在同一塊材料上。1965 年，Gordon Moore 觀察到晶片上的元件數快速倍增，後來形成著名的「摩爾定律」：大約每兩年增加一倍。這是產業努力的目標，不是自然界的定律。</p>
+<h4>第四章：開關如何會思考？</h4>
+<p>電腦只認得兩種狀態：開是 1，關是 0。這叫<strong>二進位</strong>。例如二進位的 101，代表 4 + 0 + 1，也就是 5。</p>
+<p>把電晶體組合起來，可以做成<strong>邏輯閘</strong>：</p>
+<ul>
+<li><strong>AND（而且）</strong>：兩個條件都成立，才輸出 1。</li>
+<li><strong>OR（或者）</strong>：只要一個成立，就輸出 1。</li>
+<li><strong>NOT（相反）</strong>：輸入 1 就輸出 0。</li>
+</ul>
+<p>很多邏輯閘能組成加法器，加法器再和記憶體、控制電路組成處理器。就像樂高積木，單一積木很簡單，幾十億塊組在一起就能做出複雜的功能。CPU 擅長處理各式各樣的工作，GPU 擅長同時做大量相似的計算，因此常用於繪圖與人工智慧。</p>
+<h4>第五章：化學魔法，沙子變矽晶圓</h4>
+<p>石英砂的主要成分是二氧化矽（SiO₂）。第一步是在約 2000°C 的電爐中，用碳把氧搶走：</p>
+<p>SiO₂ + 2C → Si + 2CO</p>
+<p>這樣得到的矽純度約 99%，聽起來很高，做晶片卻遠遠不夠。接著讓矽與氯化氫反應，變成容易蒸餾純化的液體（三氯矽烷），再用氫氣把矽還原出來：</p>
+<p>Si + 3HCl → SiHCl₃ + H₂ SiHCl₃ + H₂ → Si + 3HCl</p>
+<p>最後純度可達 99.999999999%（11 個 9），相當於一千億個原子裡只有約一個雜質。</p>
+<p>接下來把矽熔化，放入一小顆「晶種」，一邊旋轉、一邊慢慢往上拉，讓原子照著晶種的排列長成一根大單晶，這叫<strong>柴可拉斯基法</strong>。再把晶柱切片、磨平、拋光，就得到像鏡子一樣的<strong>晶圓</strong>。常見的大尺寸晶圓直徑是 30 公分，約一片披薩大。</p>
+<h4>第六章：在晶圓上蓋一座城市</h4>
+<p>製作晶片很像蓋一座立體城市，要一層一層往上蓋：</p>
+<ol>
+<li><strong>沉積</strong>：鋪上一層很薄的材料。有些方法能一次只鋪一層原子。</li>
+<li><strong>上光阻</strong>：塗上一種照光後性質會改變的化學藥劑。</li>
+<li><strong>微影</strong>：讓光穿過或反射自「光罩」，把電路圖案縮小印上去，原理像沖洗照片。</li>
+<li><strong>顯影與蝕刻</strong>：洗出圖案，再用化學藥液或電漿挖掉不要的部分。</li>
+<li><strong>摻雜</strong>：把磷、硼等離子加速打進矽裡。</li>
+<li><strong>研磨</strong>：把表面磨平，才能繼續蓋下一層。</li>
+</ol>
+<p>這些步驟反覆進行，總共可達上千道，需要數個月。最後在晶圓上測試、切成一顆顆晶片，再<strong>封裝</strong>起來，保護它並接上電路板。</p>
+<h4>第七章：光學與機械的極限挑戰</h4>
+<p>1 <strong>奈米</strong>是十億分之一公尺，一根頭髮的直徑大約是 8 萬奈米。</p>
+<p>想畫細線，就要用細的筆。光的「筆尖」粗細和波長有關，可用一個公式表示：最小線寬 = k × λ ÷ NA。λ 是波長，NA 代表鏡頭收集光線的能力，k 與製程技巧有關。</p>
+<p>科學家因此不斷使用波長更短的光，也在鏡頭與晶圓間加水來提高解析度（浸潤式微影，台灣的林本堅是重要推手）。最先進的技術使用波長 13.5 奈米的<strong>極紫外光（EUV）</strong>：機器每秒用雷射轟擊約五萬顆小錫滴，產生光源。由於空氣會吸收這種光，整個光路必須在真空中，並用極平滑的反射鏡引導。</p>
+<p>機械工程同樣關鍵。晶圓平台要高速移動，停下的位置誤差卻只能有幾奈米以內，因此需要精密的馬達、感測器與避震系統。工廠是<strong>無塵室</strong>，工作人員穿著像太空衣的無塵衣，因為一粒灰塵落在晶片上，就像一塊巨石砸在城市裡。</p>
+<p>順帶一提，現在說的「3 奈米」「2 奈米」主要是技術世代的名稱，不代表晶片上某個零件剛好是那個尺寸。</p>
+<h4>第八章：材料科學與電機工程</h4>
+<p>晶片不是只有矽。二氧化矽和其他絕緣材料負責隔開電路；銅導線負責傳訊號；含鉿（ㄏㄚ）的材料幫助減少漏電。<strong>碳化矽</strong>和<strong>氮化鎵</strong>能承受較高電壓或快速切換，常用於電動車和快速充電器。</p>
+<p>當電晶體太小，電子可能直接「穿牆」而過，稱為<strong>量子穿隧</strong>。工程師於是改變形狀：從平面的電晶體，到像魚鰭立起來的 <strong>FinFET</strong>，再到閘極四面包住通道的 <strong>GAA</strong>，好比從單手按水管，變成整隻手握住水管，控制得更牢。</p>
+<p>電機工程師要負責供電、散熱與訊號傳送；電子工程師設計電路；軟體工程師寫程式指揮它。少了任何一環，晶片都無法發揮作用。</p>
+<h4>第九章：動手做科學</h4>
+<p><strong>實驗一：LED 的單向通行。</strong> 準備一顆 3V 鈕扣電池和一顆紅色 LED，讓 LED 兩腳夾住電池兩面。亮了之後把電池翻面，觀察有什麼不同。鈕扣電池誤吞非常危險，兒童必須由大人陪同操作。</p>
+<p><strong>實驗二：種鹽的晶體。</strong> 在大人協助下，用熱水溶解食鹽直到無法再溶，放涼過濾後靜置數天。觀察方形晶體，想一想它和「拉晶」有什麼相同與不同。</p>
+<p><strong>實驗三：紙上的邏輯閘。</strong> 畫兩個開關和一個燈泡。開關串聯就是 AND，並聯就是 OR。</p>
+<p>晶圓廠會使用氫氟酸等危險化學品，這些只能由受過訓練的專業人員處理，不可自行嘗試。</p>
+<h4>終章：下一位發明家</h4>
+<p>未來的晶片可能把電晶體上下堆疊，使用只有幾個原子厚的材料，或用光傳遞資料。這些題目還有許多難關，正等著人解決。</p>
+<p>台灣是全球晶片製造的重要基地，但半導體不只需要工程師，也需要化學家、物理學家、數學家、設計師和能把科學說清楚的老師。你今天問的每一個「為什麼」，都可能是明天新技術的起點。</p>
+<h4>想一想</h4>
+<ol>
+<li>為什麼半導體比單純的導體更適合做開關？</li>
+<li>二進位的 110 是十進位的多少？</li>
+<li>為什麼晶圓廠需要無塵室？</li>
+<li>如果你能設計一顆晶片，你想讓它解決什麼問題？</li>
+</ol>
+<p><strong>參考答案：</strong> ① 它的導電能力可以被控制。② 4 + 2 + 0 = 6。③ 微小灰塵就可能破壞電路。④ 沒有標準答案，歡迎發揮想像。</p>
+<nav class="page-navigation" aria-label="Page navigation">
+<div class="previous">&lt;&lt; <a href="%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%A3%BD%E7%A8%8B.html">Previous: 半導體製程</a></div>
+<div class="next"><a href="%E5%B0%8F%E8%A1%8C%E6%98%9F.html">Next: 小行星</a> &gt;&gt;</div>
+</nav>
+<script>
+(function(){
+  function restorePreNewlines(){
+    var nodes=document.querySelectorAll('pre');
+    for(var i=0;i<nodes.length;i++){
+      var pre=nodes[i], html=pre.innerHTML;
+      if(!html) continue;
+      var fixed=html.replace(/<br\s*\/?\s*(?:\s[^>]*)?>/gi,'\n').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+      if(fixed!==html) pre.innerHTML=fixed;
+    }
+  }
+  function run(){
+    restorePreNewlines();
+    if(!window.SyntaxHighlighter) return;
+    try{
+      if(SyntaxHighlighter.config){ SyntaxHighlighter.config.bloggerMode=true; SyntaxHighlighter.config.stripBrs=false; }
+      if(typeof SyntaxHighlighter.all==='function') SyntaxHighlighter.all();
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true});
+  else run();
+})();
+</script>
+</div><!-- /tipue_search_content -->
+
+<div class="container">
+  <div class="row pt-3 mx-auto">
+    <p>
+      Copyright &copy;<script>document.write(new Date().getFullYear());</script>
+      All rights reserved |
+      <i class="icon-heart" aria-hidden="true"></i>
+      by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+    </p>
+  </div>
+</div>
+
+</div><!-- /site-wrap -->
+
+<script src="./../static/chimper/js/jquery-migrate-3.0.1.min.js"></script>
+<script src="./../static/chimper/js/jquery-ui.js"></script>
+<script src="./../static/chimper/js/popper.min.js"></script>
+<script src="./../static/chimper/js/bootstrap.min.js"></script>
+<script src="./../static/chimper/js/owl.carousel.min.js"></script>
+<script src="./../static/chimper/js/jquery.stellar.min.js"></script>
+<script src="./../static/chimper/js/jquery.countdown.min.js"></script>
+<script src="./../static/chimper/js/jquery.magnific-popup.min.js"></script>
+<script src="./../static/chimper/js/bootstrap-datepicker.min.js"></script>
+<script src="./../static/chimper/js/aos.js"></script>
+<script src="./../static/chimper/js/main.js"></script>
+<script>
+async function copyShortUrl(id, button) {
+  const url = new URL('s/' + encodeURIComponent(id) + '/', document.baseURI).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    const old = button.textContent;
+    button.textContent = '已複製';
+    setTimeout(() => button.textContent = old || '複製短網址', 1800);
+  } catch (e) {
+    window.prompt('請複製短網址：', url);
+  }
+}
+</script>
+</body>
+</html>
