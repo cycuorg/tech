@@ -13816,6 +13816,9 @@ window.MathJax = {
 <h3 id="h000031">半導體教材</h3>
 <p><a href="/downloads/SemiconductorDevices.pdf">SemiconductorDevices.pdf</a></p>
 <p><a href="/downloads/chip-design-book.pdf">chip-design-book.pdf</a></p>
+<p><a href="/downloads/%E5%8D%8A%E5%B0%8E%E9%AB%94%E5%85%83%E4%BB%B6%E7%AF%87.pdf">半導體元件篇.pdf</a></p>
+<p><a href="/downloads/%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%A3%BD%E7%A8%8B.pdf">半導體製程.pdf</a></p>
+<p><a href="/downloads/%E7%94%A8%E7%A9%8D%E6%9C%A8%E4%BB%8B%E7%B4%B9%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%A3%BD%E7%A8%8B.pdf">用積木介紹半導體製程.pdf</a></p>
 <!-- MathJax Configuration -->
 <script>
 window.MathJax = {
